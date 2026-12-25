@@ -1,0 +1,23 @@
+orcad-ccbridge
+Copyright 2026 markgoob
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project is not affiliated with, sponsored by, or endorsed by Cadence
+Design Systems, Inc. Cadence manuals, application notes and help files are
+not distributed with it.
+
+Files that a user generates or places locally from a Cadence installation
+(docs/, modules/vendor/, api_index.json and indexes written under other
+names) contain Cadence material. They are not part of this product and are
+not covered by its license. Neither are the designs that a user opens or
+creates with it.
+
+Cadence, Allegro, OrCAD, PSpice and Sigrity are trademarks or registered
+trademarks of Cadence Design Systems, Inc.
+Espressif and ESP32 are trademarks or registered trademarks of Espressif
+Systems.
+Microsoft, Windows, Visual Studio and .NET are trademarks of the Microsoft
+group of companies.
+JLCPCB and LCSC are trademarks of their respective owners.
+All other trademarks are the property of their respective owners.

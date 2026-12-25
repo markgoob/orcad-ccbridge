@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>OrcadPageTool</AssemblyName>
+    <!-- 命名空間寫在每個檔案的 Namespace 區塊裡，這裡留空，避免變成 OrcadPageTool.OrcadPageTool -->
+    <RootNamespace></RootNamespace>
+    <OptionStrict>On</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <OptionCompare>Binary</OptionCompare>
+    <Version>1.3.0</Version>
+    <Product>OrCAD page tool</Product>
+    <Description>OrCAD Capture 批次刪頁工具（含 capbridge 自動部署）</Description>
+    <Copyright></Copyright>
+    <Company></Company>
+    <Authors></Authors>
+    <NeutralLanguage></NeutralLanguage>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- 決定性建置：同一份原始碼在任何路徑建置都得到相同位元組，二進位檔不含本機路徑 -->
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..'))=/_/</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- capbridge.tcl 不放在這個資料夾的原始碼裡。建置時先找專案資料夾往上兩層那份（把原始碼資料夾與
+       capbridge.tcl 放在同一層的打包方式；在 repo 裡這個位置是 standalone\capbridge.tcl，不存在），
+       再找 repo 根目錄那份。先看前者，打包出來的資料夾上層剛好也有一份時才不會拿到不相干的 capbridge.tcl。 -->
+  <PropertyGroup>
+    <CapbridgeTclZip>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..\capbridge.tcl'))</CapbridgeTclZip>
+    <CapbridgeTclRepo>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..\..\capbridge.tcl'))</CapbridgeTclRepo>
+    <CapbridgeTcl Condition="Exists('$(CapbridgeTclZip)')">$(CapbridgeTclZip)</CapbridgeTcl>
+    <CapbridgeTcl Condition="'$(CapbridgeTcl)' == '' and Exists('$(CapbridgeTclRepo)')">$(CapbridgeTclRepo)</CapbridgeTcl>
+  </PropertyGroup>
+
+  <Target Name="RequireCapbridgeTcl" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(CapbridgeTcl)' == ''"
+           Text="找不到 capbridge.tcl。打包時放在原始碼資料夾旁邊（$(CapbridgeTclZip)）；原始碼樹裡它在 repo 根目錄（$(CapbridgeTclRepo)）。把 capbridge.tcl 放到其中一個位置再建置。" />
+  </Target>
+
+  <ItemGroup>
+    <None Remove="page_tool_lib.tcl" />
+    <EmbeddedResource Include="page_tool_lib.tcl" LogicalName="page_tool_lib.tcl" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(CapbridgeTcl)' != ''">
+    <EmbeddedResource Include="$(CapbridgeTcl)" LogicalName="capbridge.tcl" Link="capbridge.tcl" />
+    <None Include="$(CapbridgeTcl)" Link="capbridge.tcl" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>orcad_page_tool</_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>OrcadPageTool.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

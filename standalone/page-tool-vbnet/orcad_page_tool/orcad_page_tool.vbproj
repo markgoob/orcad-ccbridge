@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>orcad_page_tool</AssemblyName>
+    <RootNamespace>OrcadPageToolCli</RootNamespace>
+    <StartupObject>OrcadPageToolCli.Program</StartupObject>
+    <OptionStrict>On</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <OptionCompare>Binary</OptionCompare>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Version>1.3.0</Version>
+    <Product>OrCAD page tool</Product>
+    <Description>OrCAD Capture 批次刪頁工具（命令列）</Description>
+    <Copyright></Copyright>
+    <Company></Company>
+    <Authors></Authors>
+    <NeutralLanguage></NeutralLanguage>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- 決定性建置 -->
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..'))=/_/</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OrcadPageTool\OrcadPageTool.vbproj" />
+  </ItemGroup>
+
+</Project>

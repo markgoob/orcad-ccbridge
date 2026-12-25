@@ -1,0 +1,42 @@
+# Copy this file to config.toml (same folder) and edit.  config.toml is git-ignored.
+# Precedence for every key: command-line option > environment variable OSG_<KEY> > this file > default.
+# Paths: forward slashes are fine on Windows.  An empty string means "use the default".
+# The values below are the defaults of a standard Cadence installation.
+
+# Capture / Allegro / pstswp / netrev 17.2 install root
+cadence_172_root = "C:/Cadence/Cadence_SPB_17.2-2016"
+# Capture 25.1 install root (only needed for the PDF export)
+cadence_251_root = "C:/Cadence/SPB_25.1"
+
+# Default: <cadence_172_root>/tools/bin/Capture.exe and <cadence_251_root>/tools/bin/Capture.exe
+capture_172_exe = ""
+capture_251_exe = ""
+
+# Folder with Discrete.olb / Connector.olb / capsym.olb.
+# Default: <cadence_172_root>/tools/capture/library
+capture_library = ""
+
+# Folder holding capbridge.py and capture_host.py (the root of the orcad-ccbridge repository).
+# Default: auto-detected as the repo root three levels above this scripts folder.
+capbridge_dir = ""
+# Port of the bridge running inside Capture 17.2
+capbridge_port = 9925
+
+# Output root.  Every run writes to <out_root>/<run>/ ; relative paths resolve against the current directory.
+out_root = "out"
+
+# Allegro 17.2 headless (optional).  Product used for -nograph runs on 17.2:
+allegro_product = "PCB_librarian_expert"
+# Private HOME for Allegro/netrev children.  Default: <out_root>/allegro_home (created on demand).
+# The scripts overwrite pcbenv/env and pcbenv/allegro.ilinit in this folder on every run.  Files there that they did not
+# write themselves (no marker on the first line) are left alone and the script stops.  Files without the marker line
+# count as theirs in one case only: allegro.ilinit is exactly what the scripts write, and env is missing, has the marker,
+# or has only the four lines they write.  The paths in those lines are not checked: they are replaced by the values of
+# this file.  Never point this at the HOME of your own Allegro.
+allegro_home = ""
+# Where build_fp writes .dra/.psm/.pad, over files of the same name.  Default: <out_root>/footprints
+footprint_dir = ""
+# Your own footprint library folders, ";" separated (psmpath / padpath / devpath of the private home)
+psm_path = ""
+pad_path = ""
+dev_path = ""

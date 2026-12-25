@@ -1,0 +1,2 @@
+# Never rewrite line endings on Tcl sources loaded by Capture.
+*.tcl -text

@@ -1,0 +1,5 @@
+# machine-local settings and generated output
+scripts/config.toml
+out/
+__pycache__/
+*.pyc

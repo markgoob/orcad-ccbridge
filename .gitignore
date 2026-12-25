@@ -1,0 +1,28 @@
+# Proof-of-life marker written by capbridgeInit.tcl at Capture startup.
+autoload.log
+
+# Scratch design artifacts. DboSession_CreateDesign writes a .DSNlck the moment
+# the design object is created, before any save.
+*.DSNlck
+
+__pycache__/
+*.pyc
+_*.txt
+_*.jsonl
+
+# Backup copies made before an edit. One glob, not one per prefix: a list of
+# *.bak_* and *.bak2_* lets a bak3_ file walk straight into a commit.
+*.bak*
+
+# Cadence material is not part of this repository. Each user generates or
+# places these locally from their own Cadence installation (see README):
+#   docs/            the Capture Tcl application note, converted to Markdown
+#   modules/vendor/  Cadence documents converted for the module views
+#   api_index.json   the API index that indexer.py builds, also under the other
+#                    names that --out can give it: any *_index.json, and any
+#                    .json in this folder with "index" in its name
+docs/
+modules/vendor/
+api_index.json
+*_index.json
+/*index*.json

@@ -1,0 +1,1302 @@
+{
+ "release": "SPB_17.2",
+ "provenance": "test-fixture",
+ "liveVerified": false,
+ "notes": {
+  "fixture": "Test fixture for mock/mcp_test.py, in the shape of api_index.json. The names, and the argument lists that a few entries carry, follow the public Capture Tcl API; there are no descriptions. It is not an API reference. Build the real index with indexer.py (see README)."
+ },
+ "count": 226,
+ "cisOnlySymbols": [],
+ "documentedButAbsent": [
+  "CISPartInst_GetOCount"
+ ],
+ "enumGlobals": [
+  "IterDefs_INSTS",
+  "IterDefs_SCHEMATICS"
+ ],
+ "symbols": [
+  "AddAccessoryMenu",
+  "AddCISCriteria",
+  "AddFileToOutputFolder",
+  "AddMemberToNetgroup",
+  "AddMenu",
+  "AddProperty",
+  "AskUserInput",
+  "BringForward",
+  "BringToFront",
+  "BundleReferenceCount_AddReferenceCount",
+  "CISDesignDataCacheScope_sGetEnableCache",
+  "COrPMInstanceIter_sNewPMInstanceIter",
+  "COrPMLibPackageIter_sNewPMLibPackageIter",
+  "COrPMLibSymbolIter_sNewPMLibSymbolIter",
+  "COrPMOccurrenceIter_sNewPMOccurenceIter",
+  "COrPMPageIter_sNewPMPageIter",
+  "CapCommHandleRemoteRequest",
+  "CapFindObjects",
+  "CapPdfAddMarkData",
+  "CapPdfAddMarkEnd",
+  "CapPdfAddMarkStart",
+  "CapPdfGetOption",
+  "CapPdfPrint",
+  "CapPdfSetOption",
+  "ClearSessionLog",
+  "ClearTempPackage",
+  "CloseProject",
+  "Copy",
+  "CreateTestBench",
+  "Cut",
+  "DboSession_CreateDesign",
+  "Delete",
+  "DeleteNetgroup",
+  "DeleteNetgroupMember",
+  "DeleteProperty",
+  "DisplayProperty",
+  "DisplayPropertyEx",
+  "Drag",
+  "DumpPage",
+  "DumpSessionLog",
+  "DumpSpreadsheet",
+  "DumpStatusBar",
+  "Duplicate",
+  "EnableAllButCurrentWindowCloseMenu",
+  "EnableAllWindowCloseMenu",
+  "EndPlace",
+  "Exit",
+  "FindBookMarks",
+  "FindDRCMarks",
+  "FindHierarchicalPorts",
+  "FindNets",
+  "FindOffPageConnectors",
+  "FindParts",
+  "FindPins",
+  "FindText",
+  "GetActiveOpjName",
+  "GetActivePM",
+  "GetActivePMDesign",
+  "GetActivePage",
+  "GetActiveView",
+  "GetDRCErrorMessage",
+  "GetDesignDumpFile",
+  "GetEnv",
+  "GetIniPath",
+  "GetInstanceOccurrence",
+  "GetLastMouseClickPointOnPage",
+  "GetLicenseString",
+  "GetMACAddresses",
+  "GetOccProperty",
+  "GetOptionBool",
+  "GetOptionString",
+  "GetOptionUInt",
+  "GetPMItemName",
+  "GetPMItemType",
+  "GetPageNumber",
+  "GetParent",
+  "GetProductVersion",
+  "GetProperty",
+  "GetSelectedObjects",
+  "GetSelectedPMItems",
+  "GetToolName",
+  "GoToAbsolute",
+  "GoToBookMark",
+  "GoToGridReference",
+  "GoToRelative",
+  "Group",
+  "IsDocModified",
+  "IsSchematicViewActive",
+  "IterDefs_INSTS",
+  "IterDefs_SCHEMATICS",
+  "LoadNetgroupUserData",
+  "MirrorHorizontal",
+  "MirrorVertical",
+  "ModifyProperty",
+  "Move",
+  "NDesign",
+  "NPage",
+  "NSchematic",
+  "OPage",
+  "Open",
+  "OpenStartPage",
+  "OpenURL",
+  "Paste",
+  "PlaceArc",
+  "PlaceBezier",
+  "PlaceBlock",
+  "PlaceBlockWithDialog",
+  "PlaceBookMark",
+  "PlaceBookMarkWithDialog",
+  "PlaceBus",
+  "PlaceBusEntry",
+  "PlaceEllipse",
+  "PlaceGround",
+  "PlaceGroundWithDialog",
+  "PlaceJunction",
+  "PlaceLine",
+  "PlaceNetAlias",
+  "PlaceNetAliasWithDialog",
+  "PlaceNetgroup",
+  "PlaceNetgroupBlock",
+  "PlaceNetgroupGround",
+  "PlaceNetgroupOffPage",
+  "PlaceNetgroupPort",
+  "PlaceNetgroupPower",
+  "PlaceNew",
+  "PlaceNextBezierPoint",
+  "PlaceNextPolygonPoint",
+  "PlaceNextPolylinePoint",
+  "PlaceNoConnect",
+  "PlaceOffPage",
+  "PlaceOffPageWithDialog",
+  "PlacePart",
+  "PlacePartEx",
+  "PlacePartToolTip",
+  "PlacePartWithDialog",
+  "PlacePicture",
+  "PlacePin",
+  "PlacePinWithDialog",
+  "PlacePolygon",
+  "PlacePolyline",
+  "PlacePort",
+  "PlacePortWithDialog",
+  "PlacePower",
+  "PlacePowerWithDialog",
+  "PlaceRectangle",
+  "PlaceText",
+  "PlaceTextWithDialog",
+  "PlaceTitleBlock",
+  "PlaceTitleBlockWithDialog",
+  "PlaceWire",
+  "PrintGrid",
+  "RefreshStartPage",
+  "RemoveDisplayProperty",
+  "RemoveOccProperty",
+  "RemoveProperty",
+  "RenameNetgroupMember",
+  "ReplacePart",
+  "Rotate",
+  "SelectAll",
+  "SelectBlock",
+  "SelectObject",
+  "SelectObjectById",
+  "SelectPMItem",
+  "SendBackward",
+  "SendToBack",
+  "SetAppWindowAsParent",
+  "SetColor",
+  "SetDesignDumpFile",
+  "SetDisplayType",
+  "SetEnv",
+  "SetFPViewerOption",
+  "SetFillStyle",
+  "SetFont",
+  "SetFontEx",
+  "SetHatchStyle",
+  "SetLineStyle",
+  "SetLineWidth",
+  "SetNetPropertySearch",
+  "SetOccProperty",
+  "SetOptionBool",
+  "SetOptionString",
+  "SetOptionUInt",
+  "SetProperty",
+  "SetUniqeNetgroupNaming",
+  "Shell",
+  "ShowAllNetgroups",
+  "ShowDialog",
+  "ShowSpreadsheet",
+  "SwitchTab",
+  "SyncNetgroupData",
+  "TclScript",
+  "TclSendKeys",
+  "UnSelectAll",
+  "UnSelectObject",
+  "Ungroup",
+  "ViewGrid",
+  "ViewGridReference",
+  "ViewNetgroup",
+  "ViewPalette",
+  "ViewStatusBar",
+  "ViewToolbar",
+  "ZoomAll",
+  "ZoomArea",
+  "ZoomIn",
+  "ZoomOut",
+  "ZoomScale",
+  "ZoomSelection",
+  "capBatchAnnotate",
+  "capCloseChildViews",
+  "capCloseChildViewsExceptCurrent",
+  "capDisplayMessageBox",
+  "capFindActivateWindow",
+  "capFindAddItem",
+  "capFindGetFindOption",
+  "capFindSaveInCSV",
+  "capFindSetFindOption",
+  "capFindSetHeader",
+  "capGetActiveDocument",
+  "capGetDRCErrorSymbol",
+  "capGetDRCList",
+  "capMoveMouseAndClick",
+  "capOnCustomDRCElectrical",
+  "capOnCustomDRCPhysical",
+  "capSaveCompleteProject",
+  "help",
+  "svsDiffDesigns"
+ ],
+ "userActions": {
+  "AddAccessoryMenu": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "AddFileToOutputFolder": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "AddMemberToNetgroup": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "AddMenu": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "AddProperty": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "AskUserInput": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "BringForward": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "BringToFront": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "COrPMInstanceIter_sNewPMInstanceIter": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "COrPMLibPackageIter_sNewPMLibPackageIter": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "COrPMLibSymbolIter_sNewPMLibSymbolIter": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "COrPMOccurrenceIter_sNewPMOccurenceIter": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "COrPMPageIter_sNewPMPageIter": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "CapCommHandleRemoteRequest": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "CapFindObjects": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "CapPdfAddMarkData": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "CapPdfAddMarkEnd": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "CapPdfAddMarkStart": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "CapPdfGetOption": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "CapPdfPrint": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "CapPdfSetOption": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ClearSessionLog": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ClearTempPackage": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "CloseProject": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "Copy": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "CreateTestBench": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "Cut": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "Delete": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "DeleteNetgroup": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "DeleteNetgroupMember": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "DeleteProperty": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "DisplayProperty": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "DisplayPropertyEx": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "Drag": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "DumpPage": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "DumpSessionLog": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "DumpSpreadsheet": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "DumpStatusBar": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "Duplicate": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "EnableAllButCurrentWindowCloseMenu": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "EnableAllWindowCloseMenu": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "EndPlace": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "Exit": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "FindBookMarks": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "FindDRCMarks": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "FindHierarchicalPorts": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "FindNets": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "FindOffPageConnectors": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "FindParts": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "FindPins": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "FindText": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetActiveOpjName": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetActivePM": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetActivePMDesign": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetActivePage": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetActiveView": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetDRCErrorMessage": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetDesignDumpFile": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetEnv": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetIniPath": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetInstanceOccurrence": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetLastMouseClickPointOnPage": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetLicenseString": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetMACAddresses": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetOccProperty": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetOptionBool": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetOptionString": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetOptionUInt": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetPMItemName": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetPMItemType": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetPageNumber": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetParent": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetProductVersion": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetProperty": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetSelectedObjects": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetSelectedPMItems": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GetToolName": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GoToAbsolute": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GoToBookMark": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GoToGridReference": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "GoToRelative": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "Group": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "IsDocModified": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "IsSchematicViewActive": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "LoadNetgroupUserData": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "MirrorHorizontal": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "MirrorVertical": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ModifyProperty": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "Move": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "NDesign": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "NPage": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "NSchematic": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "OPage": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "Open": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "OpenStartPage": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "OpenURL": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "Paste": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceArc": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceBezier": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceBlock": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceBlockWithDialog": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceBookMark": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceBookMarkWithDialog": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceBus": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceBusEntry": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceEllipse": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceGround": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceGroundWithDialog": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceJunction": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceLine": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceNetAlias": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceNetAliasWithDialog": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceNetgroup": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceNetgroupBlock": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceNetgroupGround": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceNetgroupOffPage": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceNetgroupPort": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceNetgroupPower": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceNew": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceNextBezierPoint": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceNextPolygonPoint": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceNextPolylinePoint": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceNoConnect": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceOffPage": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceOffPageWithDialog": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlacePart": {
+   "kind": "user-action",
+   "overloads": [
+    {
+     "args": [
+      "x",
+      "y",
+      "libName",
+      "pkgName",
+      "device",
+      "boolvalue6"
+     ],
+     "returns": null,
+     "params": [
+      "x: double",
+      "y: double",
+      "libName: string",
+      "pkgName: string",
+      "device: string",
+      "boolvalue6: bool"
+     ]
+    }
+   ]
+  },
+  "PlacePartEx": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlacePartToolTip": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlacePartWithDialog": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlacePicture": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlacePin": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlacePinWithDialog": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlacePolygon": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlacePolyline": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlacePort": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlacePortWithDialog": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlacePower": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlacePowerWithDialog": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceRectangle": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceText": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceTextWithDialog": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceTitleBlock": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceTitleBlockWithDialog": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "PlaceWire": {
+   "kind": "user-action",
+   "overloads": [
+    {
+     "args": [
+      "x1",
+      "y1",
+      "x2",
+      "y2"
+     ],
+     "returns": null,
+     "params": [
+      "x1: double",
+      "y1: double",
+      "x2: double",
+      "y2: double"
+     ]
+    }
+   ]
+  },
+  "PrintGrid": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "RefreshStartPage": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "RemoveDisplayProperty": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "RemoveOccProperty": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "RemoveProperty": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "RenameNetgroupMember": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ReplacePart": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "Rotate": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SelectAll": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SelectBlock": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SelectObject": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SelectObjectById": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SelectPMItem": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SendBackward": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SendToBack": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetAppWindowAsParent": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetColor": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetDesignDumpFile": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetDisplayType": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetEnv": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetFPViewerOption": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetFillStyle": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetFont": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetFontEx": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetHatchStyle": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetLineStyle": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetLineWidth": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetNetPropertySearch": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetOccProperty": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetOptionBool": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetOptionString": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetOptionUInt": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetProperty": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SetUniqeNetgroupNaming": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "Shell": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ShowAllNetgroups": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ShowDialog": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ShowSpreadsheet": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SwitchTab": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "SyncNetgroupData": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "TclScript": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "TclSendKeys": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "UnSelectAll": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "UnSelectObject": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "Ungroup": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ViewGrid": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ViewGridReference": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ViewNetgroup": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ViewPalette": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ViewStatusBar": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ViewToolbar": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ZoomAll": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ZoomArea": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ZoomIn": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ZoomOut": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ZoomScale": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "ZoomSelection": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capBatchAnnotate": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capCloseChildViews": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capCloseChildViewsExceptCurrent": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capDisplayMessageBox": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capFindActivateWindow": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capFindAddItem": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capFindGetFindOption": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capFindSaveInCSV": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capFindSetFindOption": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capFindSetHeader": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capGetActiveDocument": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capGetDRCErrorSymbol": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capGetDRCList": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capMoveMouseAndClick": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capOnCustomDRCElectrical": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capOnCustomDRCPhysical": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "capSaveCompleteProject": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "help": {
+   "kind": "user-action",
+   "overloads": []
+  },
+  "svsDiffDesigns": {
+   "kind": "user-action",
+   "overloads": []
+  }
+ },
+ "dbClasses": {
+  "DboBaseObject": {
+   "base": null,
+   "methods": []
+  },
+  "DboInstOccMapper": {
+   "base": null,
+   "methods": []
+  },
+  "DboLibObject": {
+   "base": "DboBaseObject",
+   "methods": []
+  },
+  "DboSchematic": {
+   "base": "DboView,DboInstOccMapper",
+   "methods": []
+  },
+  "DboSession": {
+   "base": "DboBaseObject",
+   "methods": [
+    "CreateDesign"
+   ]
+  },
+  "DboView": {
+   "base": "DboLibObject",
+   "methods": []
+  }
+ },
+ "dbMethods": {
+  "AddCISCriteria": {
+   "kind": "db-static",
+   "class": null,
+   "static": null,
+   "staticEvidence": "not-stated",
+   "overloads": [
+    {
+     "args": [
+      "pFieldName",
+      "pValue",
+      "TextColor",
+      "RowColor"
+     ],
+     "returns": "string",
+     "params": [
+      "pFieldName: string",
+      "pValue: string",
+      "TextColor: int",
+      "RowColor: int"
+     ]
+    }
+   ]
+  },
+  "BundleReferenceCount::AddReferenceCount": {
+   "kind": "db-method",
+   "class": "BundleReferenceCount",
+   "static": null,
+   "staticEvidence": "not-stated",
+   "overloads": [
+    {
+     "args": [],
+     "returns": "int",
+     "params": []
+    }
+   ]
+  },
+  "CISDesignDataCacheScope_sGetEnableCache": {
+   "kind": "db-static",
+   "class": "CISDesignDataCacheScope",
+   "static": true,
+   "staticEvidence": "fixture",
+   "overloads": [
+    {
+     "args": [],
+     "returns": "int",
+     "params": []
+    }
+   ]
+  },
+  "CISPartInst_GetOCount": {
+   "kind": "db-static",
+   "class": "CISPartInst",
+   "static": null,
+   "staticEvidence": "not-stated",
+   "overloads": [
+    {
+     "args": [],
+     "returns": "int",
+     "params": []
+    }
+   ]
+  },
+  "DboSession_CreateDesign": {
+   "kind": "db-static",
+   "class": "DboSession",
+   "static": null,
+   "staticEvidence": "not-stated",
+   "overloads": [
+    {
+     "args": [
+      "status",
+      "Name",
+      "RootName",
+      "RootType"
+     ],
+     "returns": "DboDesign",
+     "params": [
+      "status: DboState",
+      "Name: CString",
+      "RootName: CString",
+      "RootType: enum"
+     ]
+    },
+    {
+     "args": [
+      "status",
+      "Name",
+      "RootName"
+     ],
+     "returns": "DboDesign",
+     "params": [
+      "status: DboState",
+      "Name: CString",
+      "RootName: CString"
+     ]
+    },
+    {
+     "args": [
+      "Name",
+      "status"
+     ],
+     "returns": "DboDesign",
+     "params": [
+      "Name: CString",
+      "status: DboState"
+     ]
+    }
+   ]
+  }
+ }
+}
