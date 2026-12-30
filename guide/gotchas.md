@@ -2,7 +2,7 @@
 
 [← 回首頁](../README.md)
 
-日期標記（例如 `live 2026-08-01`）的意思見[驗證狀態](verification.md#證據等級)；app note 指 Cadence 的 Capture Tcl 應用說明。
+證據標記（例如 `live`）的意思見[驗證狀態](verification.md#證據等級)；app note 指 Cadence 的 Capture Tcl 應用說明。
 
 ## 動手之前要知道的六件事
 
@@ -27,7 +27,7 @@ active MDI child；從行程外面走 Win32 訊息的四步流程在 `topic="gui
 先找有沒有一個可見的、屬於 Capture 行程的 `#32770` 視窗，有就是對話框。沒有的話只能等，過一陣子再用
 `capture_status` 複查；腳本慢和迴圈卡死從外面分不出來，要不要結束 process 由使用者決定。
 
-對話框的情況 2026-08-01 那天發生四次，四次都這樣恢復，不用重開，也沒有丟掉工作。現在這一整套包在
+對話框的情況在一次真機 session 裡發生過四次，四次都這樣恢復，不用重開，也沒有丟掉工作。現在這一整套包在
 `capture_dialog` 裡：`action='read'` 把每個對話框的標題、內文與每個按鈕的 hwnd 列出來，
 `action='dismiss'` 要同時指名 hwnd 與按鈕才動手。先讀內文再按，是因為「無害的通知」和
 「即將覆寫東西的確認」在標題上長得一樣。
@@ -47,7 +47,7 @@ active MDI child；從行程外面走 Win32 訊息的四步流程在 `topic="gui
 
 **6. double free 會讓 Capture 直接消失，`catch` 擋不住。** 同一個 iterator handle 呼叫兩次
 typed destructor、或者手動 `sDeleteCPoint` 過的東西又被 `sReleaseAllCreatedPtrs` 掃一次，
-兩種都是 process 沒了而不是卡住（live 2026-08-03，各實測一次）。兩種釋放方式只能選一種。
+兩種都是 process 沒了而不是卡住（live，各實測一次）。兩種釋放方式只能選一種。
 
 ## 已知限制
 
@@ -72,7 +72,7 @@ typed destructor、或者手動 `sDeleteCPoint` 過的東西又被 `sReleaseAllC
   dry run 都一樣。不呼叫就每次都洩漏。單一序列化請求下兩害相權選了這個，不代表安全。
 * **走訪結束的代碼只在 Capture 17.2 量過。** `::ccbp::clearpages`、`tools/page_filter.tcl` 與
   `standalone/` 的刪頁工具，靠 DboState 的代碼 1022 分辨「走完了」和「中途失敗」。別的版本若用別的
-  代碼，它們會在刪頁之前中止，不會誤刪。2026-12-23 這三者在 17.2 的測試設計上都
+  代碼，它們會在刪頁之前中止，不會誤刪。這三者在 17.2 的測試設計上都
   走完並照常刪頁，沒有把走完誤判成失敗。
 * **索引的解析有已知的缺口，而離線測試照現況通過。** 寫在同一行的簽名不驗參數，預設值裡有逗號就會切錯；
   少數簽名會漏掉，例如 `CapCustomDRCElectricalAddItem`；找不到附錄標題時會改用寫死的行號（見[安裝第 5 步](install.md#5-本機的-cadence-材料)）。`mock/indexer_test.py` 把這些行為寫成斷言，全綠不代表沒有這些缺口。
@@ -87,7 +87,7 @@ typed destructor、或者手動 `sDeleteCPoint` 過的東西又被 `sReleaseAllC
   由 Python 以 UTF-8 讀。
 * **Session Log 每筆 request 一行**，整包帶著 percent-encoded 的 frame，由 stock 的
   `::capCommServer::ClientRequestHandler` 寫出。順帶確認了出貨走的是 stock dispatch 路徑，
-  不是 `::ccb::handleReq`（live 2026-08-01）。
+  不是 `::ccb::handleReq`（live）。
 * **Command Window 沒辦法從外部程式化驅動**（`tools/cap_cmdwin.ps1` 與 `tools/cap_type.ps1` 是
   失敗紀錄）：`WM_SETTEXT` 被 subclass 吃掉，`EM_REPLACESEL` 只改顯示的字，真實按鍵被繁中輸入法
   攔截。正解是 socket 加 autoload。

@@ -17,46 +17,51 @@ lists 147 documented commands that are absent from the 17.2 binaries.  (It was
 170 until the list was depolluted: 24 of them were bare method names whose
 class-qualified form IS in the binaries, sMakeCPoint and sGetConstCharPtr among
 them, i.e. calls this very file uses.)  That 147 was re-read out of
-api_index.json on 2026-08-01, not copied from a report -- but the index can be
+api_index.json, not copied from a report -- but the index can be
 rebuilt, so re-read it rather than quoting this line.
 
-READ THE DATE ON A "live" TAG.  The two sessions below are the ones the oldest
-recipes rest on, and they are not worth the same.  Individual topics carry other
-dates as well; each stands for what its own text says was run that day:
+READ WHICH WIRE PROTOCOL A "live" TAG RESTS ON.  Live runs over the old
+protocol and over the current one are not worth the same.  These are the marks;
+what each one covers is what the topic's own text says was run:
 
-    live, 2026-07-31   a Capture session that no longer exists, over wire
-                       protocol v1.  What those runs established about the
-                       Dbo* API still stands (the API did not change); what
-                       they established about the BRIDGE does not, because the
-                       protocol was rewritten to v2 the same day (verb-checked
-                       frames, non-blocking reads, one request per connection,
-                       a reentrancy refusal).
-    live, 2026-08-01   Capture 17.2 with a test project open, over wire
-                       protocol v2, through the capture_* tools themselves.
-                       THIS IS THE FIRST TIME the tools completed round trips
+    live（舊版通道 v1）  live over the old wire protocol v1, in a Capture
+                       session that no longer exists.  What those runs
+                       established about the Dbo* API still stands (the API did
+                       not change); what they established about the BRIDGE does
+                       not, because the protocol was then rewritten to v2
+                       (verb-checked frames, non-blocking reads, one request
+                       per connection, a reentrancy refusal).
+    live               live over wire protocol v2.  The first of these sessions
+                       was Capture 17.2 with a test project open, through the
+                       capture_* tools themselves.
+                       THAT WAS THE FIRST TIME the tools completed round trips
                        to a real Capture.  An earlier version of this docstring
                        said "no capture_* tool has ever completed a round trip
                        to a live Capture" -- that sentence was true when it was
                        written and is now FALSE; it is corrected here rather
                        than deleted so the change of state is visible.
+    offline            ran in Cadence tclsh 8.6 or a stock CPython, not in
+                       Capture; "stub 測試通過" above says what that proves
+    手冊 (manual)       read out of the app note or api_index.json, never
+                       executed; the same level as "app note only" above
 
-What 2026-08-01 actually covered, and nothing more: capture_inspect what =
-summary, designs, libs, schematics, pages, wires, parts, pins all ran live and
-read back correctly, and PlaceWire / PlacePort / PlacePart all took effect and
-were read back through capture_inspect.  STILL NOT EXERCISED LIVE, as of the
-end of that day: what = nets, hier, selection, props, and every write path in
-the `props` and `transactions` recipes.  Do not let one live tag two lines away
-lend credibility to an untested neighbour.
+What the first v2 session actually covered, and nothing more: capture_inspect
+what = summary, designs, libs, schematics, pages, wires, parts, pins all ran
+live and read back correctly, and PlaceWire / PlacePort / PlacePart all took
+effect and were read back through capture_inspect.  STILL NOT EXERCISED LIVE,
+as of the end of that session: what = nets, hier, selection, props, and every
+write path in the `props` and `transactions` recipes.  Do not let one live tag
+two lines away lend credibility to an untested neighbour.
 
 AN OFFLINE PASS IS NOT A CLAIM ABOUT CAPTURE, and nothing in this file should
 be read as one.  The stubs were written from the app note, so a wrong shared
 belief about a Dbo* call passes offline exactly as cleanly as a right one.
-Most of the 2026-08-01 protocol round (record escaping, the capture_command
+Most of the v2 protocol round (record escaping, the capture_command
 allow-list, the degraded status, the bounded socket reads) was still measured
 offline, in Cadence tclsh 8.6.0 and a stock CPython.  What remains unproven is
 listed in guide/verification.md〈沒有真機驗過的〉.
 
-The sharpest lesson of the live day is in `session`: capbridge shipped for a
+The sharpest lesson of that v2 session is in `session`: capbridge shipped for a
 day answering `#status ok` with ZERO ROWS for every design-reading view, while
 three wires sat visibly on screen, because GetActiveDesign returns NULL in the
 normal working state.  A wrong answer stamped success.  That is the failure
@@ -80,7 +85,7 @@ BASICS = """\
 迴圈 = Capture 永久卡死，而且**沒有任何辦法透過 bridge 救回來** ——
 事件迴圈本身就是被卡住的那個東西，所以 `after` 排的 watchdog 永遠不會觸發。
 
-2026-07-31 recon 就是這樣把 session 弄死的：private bytes 一路漲到超過整台機器的
+有一次 recon 就是這樣把 session 弄死的：private bytes 一路漲到超過整台機器的
 實體記憶體，port 9925 還是能 connect（15 ms）但永遠不回應，最後只能把整個
 process 砍掉。
 
@@ -112,7 +117,7 @@ loop**，只是你的 request 停在那一行等對話框關掉。所以 bridge 
 這兩種只有時間分得出來：先等一段時間，再用 `capture_status` 複查。
 要不要結束行程由使用者決定，結束就會丟掉還沒存檔的修改。
 
-**B 的解法（2026-08-01 實測，當天發生四次，四次都成功）：**
+**B 的解法（live 實測，發生過四次，四次都成功）：**
 
 ```
 找到那個可見的 #32770（owner = Capture 的 PID）
@@ -150,7 +155,7 @@ loop**，只是你的 request 停在那一行等對話框關掉。所以 bridge 
 capture_inspect what=summary   ->  schematic_view_active 那一列
 ```
 
-（live, 2026-08-01 實測：TEST.opj 開著、頁面在前景時，這一列是 1。）
+（live 實測：TEST.opj 開著、頁面在前景時，這一列是 1。）
 
 ## ★★★ 1d. 零列**不是**「這個設計沒有東西」的證明 —— `GetActiveDesign` 會在正常狀態下回 NULL
 
@@ -164,7 +169,7 @@ capture_inspect what=summary   ->  schematic_view_active 那一列
 | schematic page（**＝一般在畫圖的狀態**） | **NULL** | 有效 |
 | project manager / Start Page | 有效 | 有效 |
 
-2026-08-01 之前，`::ccbx::activeDesign` 在 NULL 時回空字串，而每個呼叫端都把空字串
+舊版的 `::ccbx::activeDesign` 在 NULL 時回空字串，而每個呼叫端都把空字串
 當成「就 return 吧」，於是 **schematics / pages / parts / pins / wires / nets /
 hier / props 全部回 `#status ok` 加零列** —— 而畫面上明明有三條 wire，
 直接對 `GetActivePage` 下 `NewWiresIter` 也找得到。**錯的答案被蓋上成功的章。**
@@ -219,11 +224,11 @@ set v [DboTclHelper_sGetConstCharPtr $b]
 recon 那次記憶體失控就是這樣來的。
 
 ☠ **但不要呼叫 `DboTclHelper_sDeleteCString`。一次都不要。**
-這一段在 2026-09-01 改寫過。舊版寫的是「配對 `sDelete*`，**或**最後呼叫
+這一段改寫過。舊版寫的是「配對 `sDelete*`，**或**最後呼叫
 `sReleaseAllCreatedPtrs`」—— 那個「或」讀起來像兩個可互換的選項，
 **實際上兩個一起用是致命的，而且你避不開第二個**。
 
-live 2026-09-01 逐步探測（每一步寫檔標記，全程沒有任何設計操作）：
+live 逐步探測（每一步寫檔標記，全程沒有任何設計操作）：
 
     A1 make -> A2 got _<addr>_p_CString -> A3 deleted individually -> [行程死亡]
 
@@ -234,7 +239,7 @@ A4 從來沒被寫出來，也就是 Capture 死在 `sReleaseAllCreatedPtrs` 裡
 為什麼避不開：`capture_inspect` 每次收尾都呼叫 `sReleaseAllCreatedPtrs`。
 所以「手寫腳本跑過一次 `sDeleteCString`」＝「下一個 `capture_inspect` 必死」，
 **中間隔了幾個 request 都一樣**。這個形狀非常難診斷：崩潰發生在一個看起來
-完全無辜的唯讀呼叫上，而真正下毒的那一行早就跑完了。2026-09-01 就因此把三次
+完全無辜的唯讀呼叫上，而真正下毒的那一行早就跑完了。本專案就因此把三次
 崩潰誤歸給 `DboSchematic::DeletePage`，寫進 cookbook 兩次都是錯的，直到做了一次
 「完全不碰資料庫」的對照實驗才找到真兇。
 
@@ -255,7 +260,7 @@ destructor 名字是 **iterator 的類別**，不是擁有者的類別：
 | `$page NewPartInstsIter` | `delete_DboPagePartInstsIter` |
 | `$page NewWiresIter` | `delete_DboPageWiresIter` |
 
-✅ **更新（live, 2026-08-01）：那次預檢涵蓋的 13 個 typed destructor 全部存在於
+✅ **更新（live）：那次預檢涵蓋的 13 個 typed destructor 全部存在於
 這個 build。** 舊版這裡寫著「一個都沒有對真實 build 執行過」，那句話已經**不成立**：
 `capture_inspect what=summary` 對當時的 15 個 cleanup 指令做 `info commands` 預檢，
 在當時那個 Capture session 上回 `cleanup_commands_missing = none`。名字是從 SWIG 的 C++ class
@@ -270,7 +275,7 @@ destructor 名字是 **iterator 的類別**，不是擁有者的類別：
 下次開真機時，`what=summary` 的 `cleanup_commands_missing` 就是最便宜的確認方式 ——
 如果那三個名字推錯了，它會直接把名字列出來。
 
-**而且它們一度是頭號嫌犯，現在已經洗清。** 2026-08-01 追一個記憶體洩漏時
+**而且它們一度是頭號嫌犯，現在已經洗清。** 追一個記憶體洩漏時
 先懷疑是 destructor 名字錯導致每次呼叫安靜洩漏，量下去才發現不是 —— 真兇是
 mcp_server 每次 `capture_inspect` 都把整個 helper library 重新推一遍
 （見 `inspect` 的坑）。**先量再修**，這一輪的教訓就是這個。
@@ -322,13 +327,13 @@ live 探測 > 手冊：索引目前列出 **147 個手冊有、17.2 binary 沒�
 （其中 140 個是 `TBase*Iter` 這種 SWIG template base）。
 
 但這條 ladder 現在**全部都還沒有 live 那一層**：`--live` 從來沒跑成功過，
-`api_index.json` 的 `liveVerified` 是 `false`（2026-08-01 直接讀檔確認，仍是
+`api_index.json` 的 `liveVerified` 是 `false`（直接讀檔確認，仍是
 `false`）。存在性目前來自 binary 裡的字串字面值 + 手冊交叉比對，不是
 `info commands`。
 
 ⚠ 但別把這句讀成「什麼都沒 live 驗過」。**個別**呼叫已經有 live 證據了 ——
 `capture_inspect` 的 8 個 what、`PlaceWire`/`PlacePart`/`PlacePort`、
-當時 15 個 cleanup 指令的 `info commands` 預檢，都在 2026-08-01 對真機 Capture 跑過
+當時 15 個 cleanup 指令的 `info commands` 預檢，都對真機 Capture 跑過
 （清單後來增為 18 個，新增的三個 net-symbol destructor 不在那次涵蓋範圍內）。
 沒有 live 那一層的是**索引整體**，不是每一條 recipe。要問某個名字在不在，
 最快的仍然是 `discovery` 那招，一次 round trip 就有這個 build 的權威答案。
@@ -382,8 +387,8 @@ def _listed(val):
     modules_io.parse returns a list only for a bullet body.  deploy's
     Signatures is indented code with a line of prose between two blocks, so it
     comes back as a str, and list() on a str splits it into characters: that is
-    how capture_cookbook served the section one character per line from
-    2026-08-05 to 2026-12-11.  render() prints a str as written.
+    how capture_cookbook once served the section one character per line.
+    render() prints a str as written.
     """
     return val if isinstance(val, str) else list(val)
 
@@ -412,18 +417,21 @@ def topics() -> str:
         "  3. capture_cookbook 這裡 — 非權威，但每條都有 verified 標記",
         "",
         "每條 recipe 的 verified 欄位會標明它是 live 實測、stub 測試、還是只有手冊。",
-        "⚠ 看 live 標記的日期。最早的兩次真機 session 價值不一樣"
-        "（各 topic 另有其他日期，涵蓋範圍以該 topic 寫的為準）：",
-        "  live, 2026-07-31  在**已經不存在**的 session、wire protocol v1 上量的。"
-        "Dbo* 的部分仍然成立，protocol 的部分不成立（v2 是同一天改寫的）。",
-        "  live, 2026-08-01  Capture 17.2 加一個測試專案，wire protocol v2，"
+        "⚠ 看 live 標記有沒有註明舊版通道，兩種真機紀錄價值不一樣"
+        "（涵蓋範圍以各 topic 寫的為準）：",
+        "  live（舊版通道 v1）  在**已經不存在**的 session、wire protocol v1 上量的。"
+        "Dbo* 的部分仍然成立，protocol 的部分不成立（之後改寫成 v2）。",
+        "  live  在 wire protocol v2 上量的。第一次是 Capture 17.2 加一個測試專案，"
         "而且是**透過 capture_* 工具本身**跑的。",
-        "2026-08-01 實際覆蓋到的：capture_inspect 的 summary / designs / libs / "
+        "  offline  在 Cadence tclsh 或 Python 上跑過，沒有進 Capture。"
+        "語法、控制流程與 framing 成立，Dbo* 的語意沒有證明。",
+        "  手冊（manual）  只從 app note 或 api_index.json 推得，沒有執行過。",
+        "第一次 v2 真機 session 實際覆蓋到的：capture_inspect 的 summary / designs / libs / "
         "schematics / pages / wires / parts / pins，以及 PlaceWire / PlacePort / PlacePart。",
         "**仍然沒有 live 證據的**：capture_inspect 的 nets / hier / selection / props，"
         "`transactions` recipe 的整個寫入路徑，以及 `props` recipe 裡改使用者既有物件、"
         "GUI session 寫入、undo。",
-        "另外實測過的：**ports** 只在 2026-11-17 那天用過（見 topic multisection）；私有 session "
+        "另外實測過的：**ports** 只在 topic multisection 的實測裡用過；私有 session "
         "寫 title block、placed instance 與它的 pin 的 property 實測過（見 topic props）。",
         "★ 這一輪最貴的教訓：`GetActiveDesign` 在正常工作狀態下回 NULL，"
         "害每個讀設計的 view 回「#status ok + 零列」—— 錯的答案蓋了成功的章。見 topic session。",

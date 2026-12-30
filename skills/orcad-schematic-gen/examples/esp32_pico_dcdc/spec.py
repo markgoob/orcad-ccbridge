@@ -376,8 +376,8 @@ NOTES = {
 
 
 # ------------------------------------------------------------------ BOM: LCSC (szlcsc.com) part numbers
-# Looked up on szlcsc.com 2026-12-01 and verified against datasheets / footprint
-# dumps / szlcsc stock the same day.  Swaps after verification: C15 ATE015 (stock 1) -> ATE025;
+# Looked up on szlcsc.com and verified against datasheets / footprint
+# dumps / szlcsc stock at the same time.  Swaps after verification: C15 ATE015 (stock 1) -> ATE025;
 # L1 XAL4020-222MEB (order-only) -> -MEC (in stock, same part); ANT1 C89334 (discontinued on szlcsc)
 # -> Johanson successor P/N 2450AT18A0100001E (order-only).
 # Part numbers and stock change: re-check every line before ordering.

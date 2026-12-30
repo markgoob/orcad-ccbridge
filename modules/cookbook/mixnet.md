@@ -9,7 +9,7 @@ tags: recipe, placement, array, mixed
 
 ## Verified
 
-實測通過 (live, 2026-08-06, Capture 17.2, 以 File > New > Design 新建的設計)，兩次：
+實測通過 (live, Capture 17.2, 以 File > New > Design 新建的設計)，兩次：
 
 1. **手寫版** → 頁 `VDD_MIX`：TRI_CAP(4 pad) 與 CAP NP(2 pin) 各放一批，
    線被自動斷成數百段、**空接腳 0**，而且兩種零件的電源腳都解析到**同一個 net 物件**、
@@ -23,10 +23,10 @@ tags: recipe, placement, array, mixed
 離線測試 `mock/tricap_test.py`（不需要 Capture）：ASCII 掃描、欄位規劃、列座標、
 **每一條 validation ABORT 路徑**，以及在替身上跑的零件庫檢查與存檔結果。
 
-`::ccbt::mixarray` 又在 2026-12-23 跑過（live，17.2，測試設計）：缺零件庫檔時在建頁之前回 `ABORT`，設計不變；
+`::ccbt::mixarray` 後來又跑過（live，17.2，測試設計）：缺零件庫檔時在建頁之前回 `ABORT`，設計不變；
 `CAP` 單欄與雙欄都建好，從磁碟重讀存出來的檔，零件與線都在。`TRI` 型別這次沒有測。
 ⚠ package 或符號缺少時的 `ABORT`，以及 `SAVE FAILED` 這種回覆，仍只有替身證據。
-2026-12-24 用 `::ccbt::version` 2 又跑過（live，17.2，測試設計）：上面的結果相同；電源與接地網名空白，或兩者不分大小寫相同，都回 `ABORT`，設計不變。之後加的補零位號處理（C008 之後接 C9、C010 之後接 C11）只用替身測過。
+之後用 `::ccbt::version` 2 又跑過（live，17.2，測試設計）：上面的結果相同；電源與接地網名空白，或兩者不分大小寫相同，都回 `ABORT`，設計不變。之後加的補零位號處理（C008 之後接 C9、C010 之後接 C11）只用替身測過。
 
 ## Signatures
 
@@ -75,7 +75,7 @@ return [::ccbt::mixarray VDD_MIX2 {{TRI 8 2.2u C0402} {CAP 100 1u C0402}} \
 #           instance 原點 (50+200c+10, 200+80r)，rot=0
 #           腳 hot 的 x：左 50+200c、右 150+200c
 #           腳 hot 的 y 依符號而定：照 libpart 建的是 y+20、y+40，
-#           2026-08-06 量的那一顆是 y+10、y+30；軌的長度兩種都蓋得到
+#           量過的那一顆（見 topic tricap）是 y+10、y+30；軌的長度兩種都蓋得到
 #   CAP 欄：電源軌 x=50+200c，接地軌 x=+30，列距 20（每 10 列空一格）
 #           instance 原點 (50+200c+10, y-10)，rot=1，y=140+20r+20*(r/10)
 #           腳 hot：pin1 (50+200c, y)、pin2 (80+200c, y)
@@ -87,7 +87,7 @@ return [::ccbt::mixarray VDD_MIX2 {{TRI 8 2.2u C0402} {CAP 100 1u C0402}} \
 ## Gotchas
 
 - ★★★ **「新欄位加在 list 最後，`lassign` 會忽略多餘元素」對「讀」成立，對「重建」不成立 —— 而重建那一處會靜默吃掉欄位。**
-  2026-08-06 把 `type` 加進 `::ccbp::caparray` 的 spec（VERSION 10）時實際踩到：
+  把 `type` 加進 `::ccbp::caparray` 的 spec（VERSION 10）時實際踩到：
   八個 `lassign $g pre num qty val fp` 讀取點全部不用改、照常運作，但自動編號那一段是
   **`lappend newgroups [list $pre $num $qty $val $fp]`** —— 它重建記錄，把 type 丟掉。
   結果：**一批穿心電容被當成一般電容擺出來**，數量對、refdes 對、報告顯示成功，
@@ -124,7 +124,7 @@ return [::ccbt::mixarray VDD_MIX2 {{TRI 8 2.2u C0402} {CAP 100 1u C0402}} \
   如果各自用自己那型的第一顆當基準，就算兩條 net 其實是分開的也會全部「通過」。
   這個檢查會失效的方式很安靜，設計時就要想清楚基準取在哪。
 - ★★ **兩種零件用腳數分辨最省事**：`NewPinsIter` 數出來 4 隻就是 TRI_CAP、2 隻就是 CAP NP。
-  比對 `GetSourceLibName` 便宜也安全得多 —— 後者是 2026-08-06 那批把 Capture
+  比對 `GetSourceLibName` 便宜也安全得多 —— 後者是那批把 Capture
   打掛的可疑呼叫之一（見 `libpart`）。
 - ★★ **`.tcl` 一律寫成純 ASCII。** `source` 是用**系統碼頁**（例如繁體中文 Windows 上的 Big5）解碼的，
   不是 UTF-8。中文註解目前沒出事，但一個被誤解碼的位元組對理論上能終止大括號或引號。
@@ -142,14 +142,14 @@ return [::ccbt::mixarray VDD_MIX2 {{TRI 8 2.2u C0402} {CAP 100 1u C0402}} \
   PM 焦點自然落在它身上 —— 這次幾頁的 OPage 都是這樣成功的。
   root schematic 也必須叫 `SCHEMATIC1`：改過名的設計，頁面會存檔但沒有接線。
 - ★★★ **只有一欄時不要畫橫向幹線。** 只有一欄時，橫幹線的起點和終點相同，
-  Capture 17.2 當掉兩次，拿掉那條線後同樣步驟正常（live, 2026-12-23）；單獨畫一條零長度的線沒有另外測。
+  Capture 17.2 當掉兩次，拿掉那條線後同樣步驟正常（live）；單獨畫一條零長度的線沒有另外測。
   `mixarray` 只有一欄時不畫這條線；
   自己寫的時候，畫線前先比對兩端座標。
 - ★★★ **用 `PlaceWire` 畫的線，要先 `MarkAllLibForSave` 再 `SaveDesign` 才會寫進檔案**
-  （live, 2026-12-23，17.2）。少了前者，`SaveDesign` 照樣回 `OK=1`，檔案裡卻一條線都沒有；補上後線就在。
+  （live，17.2）。少了前者，`SaveDesign` 照樣回 `OK=1`，檔案裡卻一條線都沒有；補上後線就在。
   驗法是從磁碟重讀那份檔再數線，不要看回傳值，也不要在同一個 session 裡數。
 - ★★ **產生完之後頁面視窗還開著，關它時 Capture 可能問 `Save changes to Schematic Page …?`。**
-  按「否」時 Capture 當掉過一次（live, 2026-12-23，17.2，當在它自己的關頁流程裡）。
+  按「否」時 Capture 當掉過一次（live，17.2，當在它自己的關頁流程裡）。
   先在那一頁 `Menu "File::Save"` 再關，就不會問。
 - ★ **存兩次**：零件放完先 `MarkAllLibForSave`、`SaveDesign` 一次，拉完線再標記一次、再存一次，
   第二次少了標記，線不會進檔案（見上面那條）。零件放完那次存檔成功之後才當掉，最多丟當頁的線；

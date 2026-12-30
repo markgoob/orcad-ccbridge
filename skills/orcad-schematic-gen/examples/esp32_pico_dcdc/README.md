@@ -33,5 +33,5 @@ Also check the polarity of the built-in diode, LED and MOSFET symbols against th
 
 ## BOM data
 
-The LCSC part numbers, manufacturer part numbers and stock in `spec.py` were looked up on 2026-12-01.  Numbers go
+The LCSC part numbers, manufacturer part numbers and stock in `spec.py` were looked up on szlcsc.com.  Numbers go
 stale: re-check each line before ordering.

@@ -22,8 +22,8 @@
 # not noticed either.
 #
 # WHY
-#   Deleting a page whose view is still open crashes Capture (live 2026-09-01,
-#   and 2026-08-05 before that).  The fix is to close the page windows FIRST --
+#   Deleting a page whose view is still open crashes Capture (live,
+#   seen more than once).  The fix is to close the page windows FIRST --
 #   but WM_CLOSE is asynchronous, so a fixed Start-Sleep is a race.  This polls.
 #
 #   .\capclosepages.ps1              # close every page window, wait, report

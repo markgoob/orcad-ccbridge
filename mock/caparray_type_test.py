@@ -35,8 +35,8 @@ def check(name, cond, detail=""):
         fails.append(name)
 
 
-# NOTE on the codepage rule: caparray allows non-ASCII in COMMENTS (it has used
-# star and warning glyphs there since 2026-08-03) and forbids it only in strings
+# NOTE on the codepage rule: caparray allows non-ASCII in COMMENTS (it uses
+# star and warning glyphs there) and forbids it only in strings
 # that get returned.  That scan already exists as
 # caparray_math_test.py::check_ascii_runtime_strings and is not duplicated here
 # -- a second implementation of the same rule is how the two drift apart.  An
@@ -88,7 +88,7 @@ check("a full CAP column plus its ground symbol fits A1 height",
       (lastc + 30) / 100.0 < 23.386, f"bottom = {(lastc + 30) / 100.0}in")
 
 print("\nTEST 5: every place that BUILDS a group record carries the type")
-# THE BUG THIS EXISTS FOR (live, 2026-08-06).  Group records are lists and the
+# THE BUG THIS EXISTS FOR (live).  Group records are lists and the
 # type was appended last, on the theory that `lassign $g pre num qty val fp`
 # ignores extras -- true for every READER, false for the auto-numbering block,
 # which REBUILDS the record.  It dropped the type, so the feed-through caps were

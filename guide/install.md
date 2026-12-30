@@ -2,7 +2,7 @@
 
 [← 回首頁](../README.md)
 
-日期標記（例如 `live 2026-08-01`）的意思見[驗證狀態](verification.md#證據等級)；app note 指 Cadence 的 Capture Tcl 應用說明。
+證據標記（例如 `live`）的意思見[驗證狀態](verification.md#證據等級)；app note 指 Cadence 的 Capture Tcl 應用說明。
 
 `<repo>` 都換成你自己的 clone 位置，工具訊息裡的路徑也一樣。`<Cadence 安裝>` 指你的 Cadence SPB 安裝目錄，例如 `C:\Cadence\SPB_17.2`。
 
@@ -51,7 +51,7 @@ JSON 裡的反斜線要寫成兩個；嫌麻煩就一律用斜線，例如 `D:/t
 source {<repo>/capbridge.tcl}
 ```
 
-**自動載入**（live 2026-08-01 端對端驗過），唯一有效的位置是安裝樹（使用者自有目錄與幾種 `CDS_SITE`
+**自動載入**（live 端對端驗過），唯一有效的位置是安裝樹（使用者自有目錄與幾種 `CDS_SITE`
 佈局都實測過，Capture 不會從那裡 autoload）：
 
 ```

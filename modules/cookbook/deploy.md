@@ -9,7 +9,7 @@ tags: recipe
 
 ## Verified
 
-實測通過 (live, 2026-08-01 安裝 / 2026-08-05 由另一個安裝程式重做一次)：`capAutoLoad` 是**唯一**有效的位置，另外十個候選位置全部實驗否證；shim 兩行式安裝在真機上重啟後 `autoload.log` 有新的 loaded-from 紀錄。
+實測通過 (live；另一個安裝程式也重做過一次)：`capAutoLoad` 是**唯一**有效的位置，另外十個候選位置全部實驗否證；shim 兩行式安裝在真機上重啟後 `autoload.log` 有新的 loaded-from 紀錄。
 
 ## Signatures
 
@@ -60,10 +60,10 @@ tags: recipe
 - ★ 安裝根目錄要從**執行中的 Capture** 反推（`MainModule.FileName` 往上兩層）。多版本並存時這是唯一能確定「使用者實際啟動的是哪一套」的方法；沒在執行時才退回掃 `C:\Cadence\SPB_*`。
 - ⚠ 幾個 .tcl 不要搞混：`capbridgeInit.tcl` 是 autoload 的入口（寫 `autoload.log`，再載入同資料夾的 `capbridge.tcl`），`capbridge.tcl` 是**socket 伺服器**（沒有它就沒有 port，什麼都連不上），`capbridge_caparray.tcl` 是**產生器**（透過 socket 每次 source 進去）。產生器能自動部署的前提是 socket 伺服器已經裝好。
 - ★★ **shim 只裝在 17.2 的話，25.1 就沒有 bridge**：`capture_*` 工具碰不到 25.1，`capture_launch` 也不會選它。真的要在 25.1 做事（例如 17.2 匯不出 PDF，見 `pdfexport`），不是經使用者同意把 shim 裝進 25.1 的 `capAutoLoad`，就是用 Command Window `source` 腳本。注意 `Capture.exe <script.tcl>` 會被 DDE 送進已經在跑的那個 Capture（見 `gui`）。
-- ★ **User Guide 寫 schema 在 `tclscripts\capdb\dsn.xsd`，實際資料夾是 `capDB`**（live, 2026-12-01，25.1）。Windows 檔案系統不分大小寫，平常沒影響；用字串直接比對路徑、或把路徑交給大小寫敏感的工具時才會踩到。
-- ★ **cookbook 改了之後，已經在跑的 capture MCP 服務還是給舊的主題清單**（離線新起的服務讀得到新主題）。改完 cookbook 要重啟 MCP 服務才會生效。（live, 2026-11-17）
-- ★★★ **從 Claude 桌面 app（MSIX 封裝）裡啟動的程式，寫到 `%LOCALAPPDATA%`／`%APPDATA%` 的新檔會被悄悄轉到 `%LOCALAPPDATA%/Packages/Claude_*/LocalCache/...`。**app 裡的 shell、子代理、從 app 啟動的 Capture／Allegro 看得到這些檔，使用者自己開的 Capture 看不到（實例：pip --user 裝的套件在使用者開的 Allegro 裡 import 失敗）。如果 clone（`capbridgeInit.tcl` 與 `capbridge.tcl`）放在 AppData 底下，而且是從 Claude app 裡寫的，使用者開的 Capture 會 source 不到，而 shim 被 catch 包著，什麼錯都不報。Cadence 工具要讀的檔放在 AppData 以外，或從 app 外面安裝。（live, 2026-09-18、2026-09-26、2026-10-12）
-- ★★ **退回掃 `C:/Cadence/SPB_*` 會挑錯安裝。**`SPB_17.2` 這類資料夾可能存在卻沒有可用的執行檔，真正的安裝在另一個名稱的資料夾。找安裝時逐一驗證候選目錄裡真的有 exe 與 `tools/capture`，優先用執行中行程的模組路徑；.NET `GetFullPath` 會把 8.3 短檔名展開。（live, 2026-11-18）
-- ★★ **Cadence 安裝樹不一定是信任邊界。**安裝資料夾（連同底下的 `capAutoLoad`）可能從上層繼承寬鬆的寫入權限（例如 `Authenticated Users:(M)`），是不是安裝程式的預設沒有查，自己的機器先用 icacls 唯讀看一次。這樣任何本機帳號都能在 `capAutoLoad` 放 shim 或換掉執行檔，等於以你的身分在 Capture 裡跑程式。要收緊時先問使用者再改 ACL。（live, 2026-09-18，icacls 唯讀檢查）
-- ★ **`capAutoLoad` 裡已經有別人的 `capbridgeInit.tcl` 時，page-tool 的 `prune --root`（不帶 `--ephemeral`）會拒絕執行（exit 2）**：它照上面「不要覆蓋別人的 `capbridgeInit.tcl`」那條，不覆蓋別人的 shim。`prune --root <安裝根目錄> --ephemeral` 不寫常駐 shim：每次啟動寫一個一次性的 autoload 檔，bridge 回應後刪掉；遇到既有的 `capbridgeInit.tcl` 怎麼處理，見 `standalone/page-tool/README.md` 的分類表。（live, 2026-11-24）
-- ★ **Capture 17.x 內嵌的 Tcl 8.6.0 對 bridge 的 `::ccb` proc 回空的 `info body`**，沒辦法從 Capture 裡面判斷載入的是哪一版 bridge；改成對磁碟上的 `capAutoLoad` shim 與被 source 的腳本算 hash。（live, 2026-11-24）
+- ★ **User Guide 寫 schema 在 `tclscripts\capdb\dsn.xsd`，實際資料夾是 `capDB`**（live，25.1）。Windows 檔案系統不分大小寫，平常沒影響；用字串直接比對路徑、或把路徑交給大小寫敏感的工具時才會踩到。
+- ★ **cookbook 改了之後，已經在跑的 capture MCP 服務還是給舊的主題清單**（離線新起的服務讀得到新主題）。改完 cookbook 要重啟 MCP 服務才會生效。（live）
+- ★★★ **從 Claude 桌面 app（MSIX 封裝）裡啟動的程式，寫到 `%LOCALAPPDATA%`／`%APPDATA%` 的新檔會被悄悄轉到 `%LOCALAPPDATA%/Packages/Claude_*/LocalCache/...`。**app 裡的 shell、子代理、從 app 啟動的 Capture／Allegro 看得到這些檔，使用者自己開的 Capture 看不到（實例：pip --user 裝的套件在使用者開的 Allegro 裡 import 失敗）。如果 clone（`capbridgeInit.tcl` 與 `capbridge.tcl`）放在 AppData 底下，而且是從 Claude app 裡寫的，使用者開的 Capture 會 source 不到，而 shim 被 catch 包著，什麼錯都不報。Cadence 工具要讀的檔放在 AppData 以外，或從 app 外面安裝。（live）
+- ★★ **退回掃 `C:/Cadence/SPB_*` 會挑錯安裝。**`SPB_17.2` 這類資料夾可能存在卻沒有可用的執行檔，真正的安裝在另一個名稱的資料夾。找安裝時逐一驗證候選目錄裡真的有 exe 與 `tools/capture`，優先用執行中行程的模組路徑；.NET `GetFullPath` 會把 8.3 短檔名展開。（live）
+- ★★ **Cadence 安裝樹不一定是信任邊界。**安裝資料夾（連同底下的 `capAutoLoad`）可能從上層繼承寬鬆的寫入權限（例如 `Authenticated Users:(M)`），是不是安裝程式的預設沒有查，自己的機器先用 icacls 唯讀看一次。這樣任何本機帳號都能在 `capAutoLoad` 放 shim 或換掉執行檔，等於以你的身分在 Capture 裡跑程式。要收緊時先問使用者再改 ACL。（live，icacls 唯讀檢查）
+- ★ **`capAutoLoad` 裡已經有別人的 `capbridgeInit.tcl` 時，page-tool 的 `prune --root`（不帶 `--ephemeral`）會拒絕執行（exit 2）**：它照上面「不要覆蓋別人的 `capbridgeInit.tcl`」那條，不覆蓋別人的 shim。`prune --root <安裝根目錄> --ephemeral` 不寫常駐 shim：每次啟動寫一個一次性的 autoload 檔，bridge 回應後刪掉；遇到既有的 `capbridgeInit.tcl` 怎麼處理，見 `standalone/page-tool/README.md` 的分類表。（live）
+- ★ **Capture 17.x 內嵌的 Tcl 8.6.0 對 bridge 的 `::ccb` proc 回空的 `info body`**，沒辦法從 Capture 裡面判斷載入的是哪一版 bridge；改成對磁碟上的 `capAutoLoad` shim 與被 source 的腳本算 hash。（live）

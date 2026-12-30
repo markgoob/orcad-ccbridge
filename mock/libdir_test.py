@@ -6,7 +6,7 @@ generator opens.  Getting it wrong does not fail loudly: it places parts from
 the WRONG RELEASE and stamps the run ok, which is this project's worst failure
 mode wearing yet another hat.
 
-WHAT WAS MEASURED, AND WHY IT NEEDS A TEST AT ALL.  Live 2026-08-31, on a
+WHAT WAS MEASURED, AND WHY IT NEEDS A TEST AT ALL.  Live, on a
 machine carrying BOTH installs while RUNNING 17.2:
 
     C:/Cadence/Cadence_SPB_17.4-2019/tools/capture/library
@@ -24,8 +24,8 @@ offline, on any machine, forever.
 
 WHAT THIS CANNOT PROVE.  _pickLib is pure, so everything below is real.  But
 libDir's I/O half -- `exec cds_root`, the glob, [file exists] -- is NOT
-exercised here: it depends on the machine.  That half was verified live on
-2026-08-31 (cds_root returned C:\\Cadence\\Cadence_SPB_17.2-2016 inside the
+exercised here: it depends on the machine.  That half was verified live
+(cds_root returned C:\\Cadence\\Cadence_SPB_17.2-2016 inside the
 running session, and its tools/capture/library held both Discrete.olb and
 capsym.olb).  The GetLib/GetPackage acceptance on top of it is STILL UNPROVEN.
 """
@@ -92,7 +92,7 @@ for path, want in [
     check(f"_release {path!r} -> {want!r}", got == want, f"got {got!r}")
 
 print("\nTEST 3: THE MEASURED CASE -- 17.4 present, 17.2 running")
-# This is the exact pair read off the live machine on 2026-08-31.
+# This is the exact pair read off the live machine.
 got = pick([L42, L22], "17.2")
 check("picks the 17.2 tree, not the alphabetically-larger 17.4", got == L22,
       f"got {got!r}")
@@ -131,7 +131,7 @@ check("a known release still wins over 'newest' when one is given",
 print("\nTEST 7: runtime output stays ASCII")
 # `source` decodes this file with the SYSTEM codepage, not UTF-8, so a
 # non-ASCII literal in a RETURNED string comes back mangled over the bridge
-# (measured 2026-08-05). Comments are exempt; LIBWHY is not -- it is returned
+# (measured). Comments are exempt; LIBWHY is not -- it is returned
 # inside the caparray ABORT message.
 # LIBWHY is set by libDir, whose I/O half cannot run here, so the literals are
 # read out of the source -- which is what a caller would actually receive.

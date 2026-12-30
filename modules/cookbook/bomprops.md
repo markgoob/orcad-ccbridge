@@ -9,7 +9,7 @@ tags: recipe, bom, lcsc, property, write, browser
 
 ## Verified
 
-實測通過 (live, 2026-12-01): Capture 17.2-2016 S083。(1) 探針設計放兩顆 `R`，在私有 session 對 placed instance `SetEffectivePropStringValue` 寫 `LCSC` / `MPN` / `Manufacturer`，每次回 `OK=1`；`SaveDesign` 後用**新的**私有 session `GetDesignAndSchematics` 開，`GetEffectivePropStringValue` 讀回原值，`NewEffectivePropsIter` 列出的名字含這三個。(2) 一份數頁、約百顆零件的設計寫入料號屬性（有料號的零件各寫三個，不上件的零件寫 `DNP=YES`），經過 GUI `PlaceWire` 與逐頁 `File::Save` 後，從 DSN 複本讀回的全部零件與 spec 0 差異（重做兩次都一樣）。(3) 對同一份設計跑 `pstswp`，pstxprt.dat / pstchip.dat 裡沒有 `LCSC` 也沒有料號字串。(4) 整份 BOM 逐行在 szlcsc.com 用 Claude in Chrome 查料號；之後以原廠 datasheet、footprint dump、szlcsc 庫存逐行驗證，換掉其中幾顆（見坑）。
+實測通過 (live): Capture 17.2-2016 S083。(1) 探針設計放兩顆 `R`，在私有 session 對 placed instance `SetEffectivePropStringValue` 寫 `LCSC` / `MPN` / `Manufacturer`，每次回 `OK=1`；`SaveDesign` 後用**新的**私有 session `GetDesignAndSchematics` 開，`GetEffectivePropStringValue` 讀回原值，`NewEffectivePropsIter` 列出的名字含這三個。(2) 一份數頁、約百顆零件的設計寫入料號屬性（有料號的零件各寫三個，不上件的零件寫 `DNP=YES`），經過 GUI `PlaceWire` 與逐頁 `File::Save` 後，從 DSN 複本讀回的全部零件與 spec 0 差異（重做兩次都一樣）。(3) 對同一份設計跑 `pstswp`，pstxprt.dat / pstchip.dat 裡沒有 `LCSC` 也沒有料號字串。(4) 整份 BOM 逐行在 szlcsc.com 用 Claude in Chrome 查料號；之後以原廠 datasheet、footprint dump、szlcsc 庫存逐行驗證，換掉其中幾顆（見坑）。
 
 ## Signatures
 
@@ -94,13 +94,13 @@ return [join $out "\n"]
 ## Gotchas
 
 - ★★★ **在外部網站查料，等於把 BOM 告訴別人。**逐行搜尋會把整份設計用的型號送到 szlcsc，瀏覽器有登入帳號時還可能跟那個帳號連在一起。設計還沒公開、或有保密約定時，先問過使用者可不可以查、可以查哪些，再動手；不能外送的料號由使用者自己找。
-- ★★★ **`pstswp` 不會把零件的自訂屬性帶進 Allegro netlist**（live, 2026-12-01）：`LCSC`、`MPN`、`Manufacturer` 寫進設計、存檔、重開都讀得到，但 pstxprt.dat / pstchip.dat 裡完全沒有。BOM 要從 .DSN 本身讀（上面第 3 段），不要從 netlist 撈。
-- ★★ **寫入路徑可用，而且 GUI 存檔不會洗掉**（live, 2026-12-01）：私有 session 寫在 placed instance 的屬性，經過 GUI 的 `PlaceWire` 與逐頁 `Menu "File::Save"` 之後還在（全部零件的屬性 0 差異）。**測過的順序是：GUI 還沒開這份設計時由私有 session 寫入並存檔，之後 GUI 才開檔拉線存檔。** GUI 已經開著同一份 .DSN 時再由私有 session 寫入，GUI 記憶體裡是舊的那份，之後 GUI 存檔可能把新屬性蓋掉；這個情況沒有測，寫入前先在 GUI 關掉那份設計。
+- ★★★ **`pstswp` 不會把零件的自訂屬性帶進 Allegro netlist**（live）：`LCSC`、`MPN`、`Manufacturer` 寫進設計、存檔、重開都讀得到，但 pstxprt.dat / pstchip.dat 裡完全沒有。BOM 要從 .DSN 本身讀（上面第 3 段），不要從 netlist 撈。
+- ★★ **寫入路徑可用，而且 GUI 存檔不會洗掉**（live）：私有 session 寫在 placed instance 的屬性，經過 GUI 的 `PlaceWire` 與逐頁 `Menu "File::Save"` 之後還在（全部零件的屬性 0 差異）。**測過的順序是：GUI 還沒開這份設計時由私有 session 寫入並存檔，之後 GUI 才開檔拉線存檔。** GUI 已經開著同一份 .DSN 時再由私有 session 寫入，GUI 記憶體裡是舊的那份，之後 GUI 存檔可能把新屬性蓋掉；這個情況沒有測，寫入前先在 GUI 關掉那份設計。
 - ★★ **讀回時開 .DSN 的複本**：GUI 可能還開著同一份設計；把檔案複製到輸出資料夾，再用新的私有 session `GetDesignAndSchematics` 開複本，讀完 `RemoveDesign`。
 - ★★ **從搜尋頁只取回需要的欄位**（型號、品牌、封裝、C 編號、參數），用 `JSON.stringify(物件)` 回傳，欄位分得清楚也好解析。不要回傳網址參數、cookie 或整頁內容；瀏覽器工具擋下某個結果時，先看擋的是什麼，不需要的欄位就拿掉。
-- ★★ **szlcsc 搜尋結果怎麼判讀**（live, 2026-12-01）：依「品牌 / 封裝 / 编号 C\d+」切欄位最穩；結果出現「型号与搜索内容不一致」代表是模糊匹配到別的型號（例如搜某個電感型號，回的是同系列另一個尺寸的型號），要當成「沒找到」；直接搜 C 編號會回那一顆，可拿來確認；頁面偶爾還沒載完，`main` 是 null，等 2 秒再讀（上面的腳本這時回 `not loaded`；不要退而讀 `document.body`，那樣回的是空陣列，會被當成「查無此料」）。庫存數字大的會縮寫成 `11K+`、`3KK+`（K＝千），只認 `^\d+$` 的解析會把它們當成空白，要另外處理。
+- ★★ **szlcsc 搜尋結果怎麼判讀**（live）：依「品牌 / 封裝 / 编号 C\d+」切欄位最穩；結果出現「型号与搜索内容不一致」代表是模糊匹配到別的型號（例如搜某個電感型號，回的是同系列另一個尺寸的型號），要當成「沒找到」；直接搜 C 編號會回那一顆，可拿來確認；頁面偶爾還沒載完，`main` 是 null，等 2 秒再讀（上面的腳本這時回 `not loaded`；不要退而讀 `document.body`，那樣回的是空陣列，會被當成「查無此料」）。庫存數字大的會縮寫成 `11K+`、`3KK+`（K＝千），只認 `^\d+$` 的解析會把它們當成空白，要另外處理。
 - ★★ **找不到料時**：先當成沒找到 → 用料號家族或規格關鍵字再搜（例如「轻触开关 3.9x2.9」）→ 對原廠料表確認 → 還是沒有就讓 `LCSC` 留空。BOM 匯出要把沒有料號、又沒被列為例外（純測試點、未定值的 DNP）的零件列出來，不要默默漏掉。
-- ★★ **選料要對原廠表、footprint 與庫存，不能只對 footprint 上的文字**（live, 2026-12-01 驗證）：spec 寫的電感型號在原廠料表裡根本不存在（那個系列沒有這個感值，同感值的是另一個尺寸、同一個 land 的系列）；同一顆料不同包裝字尾庫存差很多（一個字尾只能訂貨，另一個有現貨）；某顆鉭電容只剩個位數庫存，同系列換一個 ESR 字尾就有數百顆；某顆晶片天線在 szlcsc 標「商品已停售」，原廠有接替料號。逐行把封裝尺寸、腳位順序、極性標記對過 footprint dump（作法見 `headless`）。
+- ★★ **選料要對原廠表、footprint 與庫存，不能只對 footprint 上的文字**（live 驗證；庫存會變動，用前請再查）：spec 寫的電感型號在原廠料表裡根本不存在（那個系列沒有這個感值，同感值的是另一個尺寸、同一個 land 的系列）；同一顆料不同包裝字尾庫存差很多（一個字尾只能訂貨，另一個有現貨）；某顆鉭電容只剩個位數庫存，同系列換一個 ESR 字尾就有數百顆；某顆晶片天線在 szlcsc 標「商品已停售」，原廠有接替料號。逐行把封裝尺寸、腳位順序、極性標記對過 footprint dump（作法見 `headless`）。
 - ★ **值字串要跟著實際料號改**：選到額定電壓較高的電容（例如 0.1µF 選 50V 的料），schematic 上的 Value 也改成 50V，不然 BOM 的 Comment 跟料號對不上。料號相同、Value 寫法不同的零件（例如 `10K` 與 `10K 1%`）依料號分組時會併成一行，但 Comment 會變成 `10K / 10K 1%`，統一寫法。
 - ★ **BOM 依「料號 + footprint + DNP」分組，不要依 Value 分組**：RESET 與 BOOT 兩顆開關 Value 不同但是同一個料號，依 Value 分會變兩行。沒有料號的零件以 Value 代替料號，footprint 與 DNP 仍是分組鍵。
 - ★★ **多段式零件每一段都是一個 placed instance，讀回會有多列**：一顆多腳連接器放成四段（作法見 `multisection`），讀回是 `J1-1`…`J1-4` 四列，netlist 裡卻只有一顆 `J1`。照列數計數，BOM 會把它算成四顆。計數前先依不含 section 後綴的編號合併；官方 Tcl 文件把兩者分成 `GetReference`（`J1`）與 `GetReferenceDesignator`（含 section）。上面的設計沒有多段式零件，這個合併沒有實測。（推論，依多段式零件的讀回與 Cadence 的 Capture Tcl 應用說明）

@@ -19,7 +19,7 @@
 # <repo> 換成你 clone 這個 repo 的位置（正斜線）。
 #
 # -encoding utf-8 不能省。Capture 的 [encoding system] 是 cp950，直接 source
-# 會把這個檔的中文訊息讀成亂碼（實測 2026-09-01）。
+# 會把這個檔的中文訊息讀成亂碼（實測）。
 #     ::pgf::main {^KEEP_}                        ;# 掃描並回傳報表文字
 #     ::pgf::keep                                 ;# 只要符合的頁名 list
 #     ::pgf::drop                                 ;# 只要不符合的頁名 list
@@ -98,7 +98,7 @@ proc ::pgf::sameDesign {pA pB} {
 # --- 名稱（CString out-parameter）------------------------------------------
 # ☠ 這裡**絕對不能**呼叫 DboTclHelper_sDeleteCString。
 #
-# live 2026-09-01 逐步探測（每步寫檔標記）：
+# live 逐步探測（每步寫檔標記）：
 #     A1 make -> A2 got _<addr>_p_CString -> A3 deleted individually -> [行程死亡]
 # A4 從來沒被寫出來，也就是 Capture 死在 sReleaseAllCreatedPtrs 裡面。
 #
@@ -176,7 +176,7 @@ proc ::pgf::release {} {
 # iterator 往前一步。回傳物件；正常走完回空字串；其他情況報錯。
 #
 # 「回 NULL」有兩種意思：走完了，或這一步失敗了。Capture 17.2 連正常走完都會寫
-# OK=0、Code=1022（訊息是 At normal end of iteration，實測 2026-08-03），所以只看
+# OK=0、Code=1022（訊息是 At normal end of iteration，實測），所以只看
 # OK 會把每一份正常的設計都當成失敗，要看的是代碼：
 #   * OK=1，或 Code 是 1022          -> 正常走完
 #   * 讀不到 Code                    -> 改比對訊息裡的 ORDBDLL-1022 或
@@ -446,7 +446,7 @@ proc ::pgf::count {pPage pNew pNext pDelete pGuard pCountVar} {
 
 # --- 刪除（唯一會改設計的部分）----------------------------------------------
 #
-# 批次刪頁可以用，條件是先把頁面視窗全部關掉。2026-09-01 在一份設計的複本上
+# 批次刪頁可以用，條件是先把頁面視窗全部關掉。在一份設計的複本上
 # （Capture 17.2）端到端驗收過：不符合 pattern 的頁全刪、存檔後從磁碟重讀，保留頁的
 # 零件數與 wire 數和原檔逐頁相同。完整流程見 capture_cookbook topic='pagedelete'。
 #
@@ -546,7 +546,7 @@ proc ::pgf::pruneRun {pPat pWant pGuard pCommit pLimit pMark} {
         error "pattern '$pPat' 一頁都沒比中 -- 拒絕刪除（否則整份設計會被清空）"
     }
 
-    # ☠ view 開著就拒絕。live 2026-09-01：把某一頁的 view 用 OPage 開起來
+    # ☠ view 開著就拒絕。live：把某一頁的 view 用 OPage 開起來
     # （IsSchematicViewActive=1）再對「那一頁」DeletePage，呼叫回 OK=1、request 也
     # 正常返回，**然後 Capture 就死了**。查不到答案時也拒絕，不當成沒有開著。
     #
@@ -560,7 +560,7 @@ proc ::pgf::pruneRun {pPat pWant pGuard pCommit pLimit pMark} {
         if {$lVA ne "0"} {
             error "IsSchematicViewActive 回 '$lVA'，不是 0：有 schematic view 是作用中的，或無法確認 --\
                    拒絕刪除。對「view 還開著」的頁做 DeletePage 會讓 Capture 當掉\
-                   （live 2026-09-01 實測）。請先 Window > Close All 把所有頁面\
+                   （live 實測）。請先 Window > Close All 把所有頁面\
                    視窗關掉再執行。"
         }
     }

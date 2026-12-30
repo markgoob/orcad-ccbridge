@@ -2,7 +2,7 @@
 
 [← 回首頁](../README.md)
 
-日期標記（例如 `live 2026-08-01`）的意思見[驗證狀態](verification.md#證據等級)；app note 指 Cadence 的 Capture Tcl 應用說明。
+證據標記（例如 `live`）的意思見[驗證狀態](verification.md#證據等級)；app note 指 Cadence 的 Capture Tcl 應用說明。
 
 Capture 內建 Cadence 官方的 Communication Server（Tcl socket 伺服器），Cadence 的 Capture Tcl 應用說明有專章介紹。因為有這個現成的框架，
 orcad-ccbridge 走 TCP。同屬 Cadence 的 Allegro 沒有對應的 ipc* SKILL family，那邊只能走命令列加檔案輪詢。
@@ -45,7 +45,7 @@ Capture，包括會改設計的，server 最多等約 630 秒才結束。所以�
 
 其他：所有由 bridge 自己產生的失敗都以 `capbridge: ` 開頭，client 據此丟 `BridgeError` 而不是
 `CaptureError`；request frame 要在 15 秒內到齊；frame 上限 4 MB（percent-encoding 約 1.77 倍
-膨脹，`capbridge_lib.tcl` 編碼後大約只佔上限的二十分之一，2026-08-04 量；這個檔案會長，要用的時候
+膨脹，`capbridge_lib.tcl` 編碼後大約只佔上限的二十分之一；這個檔案會長，要用的時候
 重量不要抄）；helper library 一個 Capture session 只推
 一次，用 library 文字的 sha256 當守衛，所以改了 `capbridge_lib.tcl` 就算版本字串沒動也會讓快取
 失效；埠被佔住時 `source` 不再中斷，會給出 `netstat` / `tasklist` 指令與替代埠寫法。
@@ -75,7 +75,7 @@ Capture，包括會改設計的，server 最多等約 630 秒才結束。所以�
 `documentedButAbsent` 有 147 筆是手冊記載但 17.2 binary 裡找不到的名字，其中 140 筆是
 `TBase*Iter` 這類 SWIG template base。
 
-> 上面每個數字是 2026-08-04 從一份用 17.2 建出的 `api_index.json` 直接讀出來的。你自己建的索引
+> 上面每個數字是從一份用 17.2 建出的 `api_index.json` 直接讀出來的。你自己建的索引
 > 會隨安裝版本與 app note 轉換方式而不同，引用之前讀你自己的那一份，不要抄這一段。
 
 `provenance` 欄寫明索引用了哪些來源：`binary+appnote`；沒有 app note 時是 `binary-only`，存在性只來自

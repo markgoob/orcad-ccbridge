@@ -203,8 +203,8 @@ def gen_vendor(force: bool) -> list:
     unverified claim gets quoted as if it were measured.
 
     NOT INCLUDED, deliberately: doc/scap_tcl_commands.  It is the ALLEGRO
-    SYSTEM CAPTURE command reference -- a different product.  Probed live on
-    2026-08-03: of its 328 command names, `info commands` in this OrCAD Capture
+    SYSTEM CAPTURE command reference -- a different product.  Probed live:
+    of its 328 command names, `info commands` in this OrCAD Capture
     found exactly ONE, `grid`, and that is Tk's geometry manager, not the
     documented command.  Controls in the same probe (PlaceWire, DboState,
     GetActivePMDesign, ...) all existed, so the probe worked.  Importing it

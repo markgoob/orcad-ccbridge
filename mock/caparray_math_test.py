@@ -57,7 +57,7 @@ def check_ascii_runtime_strings() -> None:
 
     `source` decodes this file with the SYSTEM codepage (Big5 on a Traditional
     Chinese Windows), not UTF-8, so a non-ASCII literal that is RETURNED arrives
-    mangled over the bridge -- measured 2026-08-05, a Chinese report line came
+    mangled over the bridge -- measured: a Chinese report line came
     back as mojibake.
     Worse, the caller pattern-matches on a marker: when that marker was "!!" in
     a non-ASCII form, a mangled decode would have made the match silently never

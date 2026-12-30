@@ -1,7 +1,7 @@
 # /////////////////////////////////////////////////////////////////////////////
 #  capbridgeInit.tcl - Capture autoload hook for the capbridge IPC server.
 #
-#  Verified end to end on Capture 17.2 (2026-08-01): with the shim below
+#  Verified end to end on Capture 17.2: with the shim below
 #  installed and Capture restarted, this file wrote its "loaded from:" line to
 #  autoload.log and the bridge answered on 127.0.0.1:9925 without anyone
 #  typing a `source` command into the Command Window.
@@ -41,12 +41,12 @@
 #  Recorded so nobody re-runs them. Every attempt used the same criterion that
 #  eventually succeeded above: does autoload.log get a "loaded from:" line.
 #
-#  User-owned locations (2026-07-31): this file was placed in six plausible
+#  User-owned locations: this file was placed in six plausible
 #  user-owned locations, including <HOME>\capture\tclscripts\capAutoLoad, and
 #  written before Capture was started. None fired: ::capbridge_source never
 #  existed in the live interpreter and the log was never created.
 #
-#  CDS_SITE layouts (2026-08-01), with CDS_SITE set on the launched process,
+#  CDS_SITE layouts, with CDS_SITE set on the launched process,
 #  none fired:
 #      <site>\capAutoLoad
 #      <site>\tclscripts\capAutoLoad

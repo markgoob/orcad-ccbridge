@@ -49,7 +49,7 @@
 #
 # Buttons are pressed by CONTROL ID, not by label, so this file stays pure
 # ASCII and does not depend on PowerShell 5.1's ANSI .ps1 decoding.  The ids on
-# a Chinese-locale Capture are the standard ones (live 2026-09-01):
+# a Chinese-locale Capture are the standard ones (live):
 #     1 = OK      2 = Cancel      6 = Yes      7 = No
 #
 #   .\capwatch.ps1                                  # 5 min, 3 s interval, only logs
@@ -125,7 +125,7 @@ public class CapWatch {
   }
 
   // WM_COMMAND is the reliable route; BM_CLICK does not move the crash dialog
-  // (cookbook winread, live 2026-08-06).
+  // (cookbook winread, live).
   public static bool Press(long dlg, int ctrlId){
     IntPtr d = new IntPtr(dlg);
     if (!IsWindow(d)) return false;

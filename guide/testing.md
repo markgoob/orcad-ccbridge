@@ -2,11 +2,11 @@
 
 [← 回首頁](../README.md)
 
-日期標記（例如 `live 2026-08-01`）的意思見[驗證狀態](verification.md#證據等級)；app note 指 Cadence 的 Capture Tcl 應用說明。
+證據標記（例如 `live`）的意思見[驗證狀態](verification.md#證據等級)；app note 指 Cadence 的 Capture Tcl 應用說明。
 
 ## 先把 `CAPBRIDGE_PORT` 指到一個死埠
 
-live 2026-08-01 發生過：Capture 在跑的時候用預設埠跑 `mock/mcp_test.py`，它把自己的
+live 發生過：Capture 在跑的時候用預設埠跑 `mock/mcp_test.py`，它把自己的
 allow-case（`info commands *exit*`、`set exitCode 1`、`puts "exit"`）真的派送進活的 session，
 而且有 5 條斷言失敗，因為它們假設沒人在聽。`mcp_test.py` 現在會替它起的每個 server 另外指定埠，先設好
 這個變數是多一層保險：

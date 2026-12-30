@@ -11,7 +11,7 @@ is open.  Every tool must still return something useful and must never raise
 out of dispatch(), because a dead MCP server looks to the user like a broken
 product.
 
-WHAT WAS MISSING FROM *THIS FILE* (2026-07-31), AND WHAT CHANGED
+WHAT WAS MISSING FROM *THIS FILE*, AND WHAT CHANGED
   The old suite claimed "garbage-input survival" while only ever feeding
   INVALID JSON LINES -- which main() has always skipped harmlessly.  It never
   sent a type-wrong tool ARGUMENT, which is what an LLM client actually emits
@@ -27,8 +27,8 @@ WHAT WAS MISSING FROM *THIS FILE* (2026-07-31), AND WHAT CHANGED
   (measured at 15 ms to connect, no reply ever), and it is the only way to hold
   a tool call in flight offline.
 
-  TEST 15-18 cover four defects measured on 2026-07-31 against the files as
-  they were then: `eval exit` passed capture_command's guard end to end and
+  TEST 15-18 cover four defects measured against the files as they
+  were before the fix: `eval exit` passed capture_command's guard end to end and
   terminated a Capture process; a field value containing a
   newline rewrote the #status header; the string "capbridge_lib loaded"
   rendered as a successful one-row table; and a 1-2 s tool timeout on a port
@@ -148,8 +148,8 @@ def check(what: str, cond: bool, detail: str = "") -> None:
         print(f"  [FAIL] {what}" + (f"\n         {detail}" if detail else ""))
 
 
-# "Capture is UNAVAILABLE" used to be an assumption about the machine, and on
-# 2026-08-06 the machine broke it: with a Capture session open, every server
+# "Capture is UNAVAILABLE" used to be an assumption about the machine, and
+# the machine once broke it: with a Capture session open, every server
 # this file spawned without a CAPBRIDGE_PORT of its own inherited the DEFAULT
 # port -- the one the live bridge listens on.  TEST 9's `capture_eval return 1`
 # was EVALUATED BY THE USER'S REAL SESSION, TEST 10's ZoomAll precheck asked

@@ -9,7 +9,7 @@ tags: recipe
 
 ## Verified
 
-**實測 (live, 2026-08-03, Capture 17.2)**：在一份使用者的大型設計上，以一條電源 net 加一個 footprint 查詢，回兩組 value 的列，合計與同一輪用手寫 Tcl 獨立掃出來的零件逐一相符；設計裡幾組結構相同的電路分別查詢，數字也彼此一致。stub 測試 `mock/lib_test.tcl` TEST 22 共 9 組情境全過 (325/325, FAIL=0)。
+**實測 (live, Capture 17.2)**：在一份使用者的大型設計上，以一條電源 net 加一個 footprint 查詢，回兩組 value 的列，合計與同一輪用手寫 Tcl 獨立掃出來的零件逐一相符；設計裡幾組結構相同的電路分別查詢，數字也彼此一致。stub 測試 `mock/lib_test.tcl` TEST 22 共 9 組情境全過 (325/325, FAIL=0)。
 
 ## Signatures
 
@@ -53,7 +53,7 @@ return [string map [list  "  |  "] [::ccbx::netparts]]
 - ★ **空的 net 名字會被跳過**，而且這是必要的：Tcl 的 `string match * ""` 是 **true**，預設 `net=*` 會把每一支沒接的腳都掃進來，把每個數字都灌大。被跳過幾支會寫在 note 裡。
 - ★ 所有 filter 都是 **glob**（`*`、`?`、`[a-z]`）而且**不分大小寫**。注意 `C02*` **不會**匹配 `C0402`（開頭是 C04），要一起抓請用 `C0*` —— 這是寫測試時自己先踩過的一次。
 - ★ pattern 是用 `mcp_server.py` 的 `tcl_str()` 包成 Tcl 雙引號字面值再送進去的，所以 `[exit]` 這種東西會以**文字**抵達 `string match`，不會被執行。已用真的 tclsh 對 16 種 pattern 做過 round-trip 比對。
-- ★★ **看到 `degraded` 就要當真，並且讀 note。** 2026-08-03 量到這個 build 正常走完迭代時會寫 `OK=0`、Code 1022（Message 是 `ERROR(ORDBDLL-1022): At normal end of iteration`），當時每個 view 都因此亮 `degraded`。現在 1022 已當成正常結束，不會再亮。所以 `degraded` 代表真的出了狀況，通常是有東西沒讀到、數字會偏小；也可能是讀不到作用中的設計而改用別的開著的設計，或是清理沒成功。是哪一種，note 會寫明。`truncated` 一樣要當真：那代表 budget 用完，**這個數字是下限，不是答案**。
-- ★★ **手寫 pin 迴圈時，迭代和 getter 不要共用同一顆 DboState。** 2026-08-03 量到：對沒接的腳呼叫 `sGetNetName` 會在 state 寫下 `OK=0`、Code 1043（`ERROR(ORDBDLL-1043): This object is not connected to any Net`），而 `NextPin` 走完時不寫 state，於是上一支腳的 1043 被讀成 `NextPin` 失敗，印出一堆不成立的 degrade note。現在這個 view 的 getter 用自己的一顆 state（`::ccbx::gstate`），不會再這樣。同一次也量到：成功的 advance 會把 state 寫回 OK=1（**不是 sticky**）。
-- ★ `tally` 模式是走完才吐列的（列是整趟的彙總），所以 view-scope 的 `iterStop` 不能在迴圈裡問 raise-或-degrade —— 那個時刻答案必定是「還沒有列」，會把一個已經數對的結果變成硬錯誤。2026-08-03 真的發生過，已改成「先 flush 列、再讓 iterStop 判」，回歸測試在 `lib_test.tcl` TEST 22(i)。
-- ★ **跟 netlist 對數字時注意：`pstswp` 把沒接的 pin 和設了 no-connect 的 pin 都放進一條叫 `'NC'` 的 net**（`C_SIGNAL='NC'`，live, 2026-12-01；使用者既有專案的 pstxnet.dat 也有）。這裡的查詢把沒接的 pin（空 net 名）跳過、只在 note 裡記支數，不會有 `NC` 那樣的一列；跟 netlist 比對時要另外算。
+- ★★ **看到 `degraded` 就要當真，並且讀 note。** 實測這個 build 正常走完迭代時會寫 `OK=0`、Code 1022（Message 是 `ERROR(ORDBDLL-1022): At normal end of iteration`），舊版的每個 view 都因此亮 `degraded`。現在 1022 已當成正常結束，不會再亮。所以 `degraded` 代表真的出了狀況，通常是有東西沒讀到、數字會偏小；也可能是讀不到作用中的設計而改用別的開著的設計，或是清理沒成功。是哪一種，note 會寫明。`truncated` 一樣要當真：那代表 budget 用完，**這個數字是下限，不是答案**。
+- ★★ **手寫 pin 迴圈時，迭代和 getter 不要共用同一顆 DboState。** 實測：對沒接的腳呼叫 `sGetNetName` 會在 state 寫下 `OK=0`、Code 1043（`ERROR(ORDBDLL-1043): This object is not connected to any Net`），而 `NextPin` 走完時不寫 state，於是上一支腳的 1043 被讀成 `NextPin` 失敗，印出一堆不成立的 degrade note。現在這個 view 的 getter 用自己的一顆 state（`::ccbx::gstate`），不會再這樣。同一次也量到：成功的 advance 會把 state 寫回 OK=1（**不是 sticky**）。
+- ★ `tally` 模式是走完才吐列的（列是整趟的彙總），所以 view-scope 的 `iterStop` 不能在迴圈裡問 raise-或-degrade —— 那個時刻答案必定是「還沒有列」，會把一個已經數對的結果變成硬錯誤。真的發生過，已改成「先 flush 列、再讓 iterStop 判」，回歸測試在 `lib_test.tcl` TEST 22(i)。
+- ★ **跟 netlist 對數字時注意：`pstswp` 把沒接的 pin 和設了 no-connect 的 pin 都放進一條叫 `'NC'` 的 net**（`C_SIGNAL='NC'`，live；使用者既有專案的 pstxnet.dat 也有）。這裡的查詢把沒接的 pin（空 net 名）跳過、只在 note 裡記支數，不會有 `NC` 那樣的一列；跟 netlist 比對時要另外算。

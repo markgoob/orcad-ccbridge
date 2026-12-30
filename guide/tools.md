@@ -2,7 +2,7 @@
 
 [← 回首頁](../README.md)
 
-日期標記（例如 `live 2026-08-01`）的意思見[驗證狀態](verification.md#證據等級)；app note 指 Cadence 的 Capture Tcl 應用說明。
+證據標記（例如 `live`）的意思見[驗證狀態](verification.md#證據等級)；app note 指 Cadence 的 Capture Tcl 應用說明。
 
 server name 是 `capture`，所以工具叫 `mcp__capture__capture_*`。十一個工具的完整說明在
 `modules/tools/*.md`，那些檔案就是執行期真正送給模型的描述與 schema。
@@ -76,7 +76,7 @@ capture_eval(code="return [info commands DboTclHelper_sMake*]")
 
 ## `capture_netparts`
 
-`what=pins` 每個 part 的每個 pin 都吐一列。live 2026-08-03 在一份約百頁、數千個 part instance
+`what=pins` 每個 part 的每個 pin 都吐一列。live 在一份約百頁、數千個 part instance
 的真實設計上量過：那個問題會有約二十萬列，答案出現之前就超過 row cap 與 iteration budget，
 而回來的東西看起來仍像個答案。
 
@@ -99,7 +99,7 @@ listener，任何本機行程都能繞過整個 MCP 層。這一層能擋的，�
 `Exit` 大小寫不分全擋 → `*WithDialog` 用 pattern 擋 → 34 個 script-evaluating builtin 精確
 大小寫拒絕 → allow-list。索引讀不到就 fail closed，不會安靜退化成 deny-list。
 
-2026-08-04 以出貨的 `refuse_command()` 對索引裡 220 個 user action 全掃：**203 個會送出、
+以出貨的 `refuse_command()` 對索引裡 220 個 user action 全掃：**203 個會送出、
 17 個被拒絕、0 個誤拒**。被拒的 17 個是 11 個 `*WithDialog`、`Exit`、`ShowDialog`、
 `AskUserInput`、`capDisplayMessageBox`、`TclSendKeys`、`capMoveMouseAndClick`。
 
@@ -117,7 +117,7 @@ listener，任何本機行程都能繞過整個 MCP 層。這一層能擋的，�
 
 ## `modules/` 是執行期的真實來源
 
-2026-08-03 之後，工具描述、schema 與 cookbook 內容都從 `modules/` 底下的 Markdown 讀取，
+工具描述、schema 與 cookbook 內容都從 `modules/` 底下的 Markdown 讀取，
 不再寫死在 Python 裡。改一個 module 就是改 server 下次啟動的行為。
 
 | 目錄 | 誰在用 | 內容 |
@@ -137,5 +137,5 @@ python modules_build.py --index
 `capture_cookbook` 的 `basics` topic 仍然寫在 `cookbook.py` 裡，其餘 recipe 從 modules 載入；
 載入失敗會 raise，因為「沒有這條 recipe」跟「我讀不到 recipe」是兩個不同的答案。
 
-兩個模組彼此矛盾時的採信順序：`## Verified` 寫 live 加日期的 cookbook 條目 → `capture_api` 對
+兩個模組彼此矛盾時的採信順序：`## Verified` 寫 live 的 cookbook 條目 → `capture_api` 對
 執行中的 Capture 的探測 → view module 的欄位清單 → vendor 模組。

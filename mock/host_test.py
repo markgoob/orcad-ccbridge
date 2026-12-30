@@ -9,7 +9,7 @@ dialogs_detailed() and click() are NOT exercised: they read the filesystem,
 spawn a process and talk to Win32, and a test that needs two Cadence installs
 and a modal dialog on screen is a test that never runs.
 
-THE CASE THIS PINS.  Live 2026-08-31, a machine with two installs carried:
+THE CASE THIS PINS.  Live, a machine with two installs carried:
 
     C:\\Cadence\\Cadence_SPB_17.2-2016   shim=yes   <- the one that was running
     C:\\Cadence\\Cadence_SPB_17.4-2019   shim=no

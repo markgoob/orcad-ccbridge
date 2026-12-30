@@ -94,18 +94,18 @@ source {<repo>/capbridge.tcl}
 
 在 Capture 17.2 上跑過，並把結果讀回來對過：
 
-- 讀取：`capture_netparts`（一份約百頁的真實設計），以及 `capture_inspect` 的 8 種 view。這 8 種是 2026-08-01 目視比對的，之後程式改過兩次，還沒重跑。
+- 讀取：`capture_netparts`（一份約百頁的真實設計），以及 `capture_inspect` 的 8 種 view。這 8 種是目視比對的，之後程式改過兩次，還沒重跑。
 - 寫入：畫線、放零件、放 port、建頁、存檔。電容頁產生器也驗過，但驗的是較早的排版。
 - 刪頁：兩版刪頁工具，存檔後從磁碟重讀驗收。
 
 ### 還沒驗過的
 
-- `capture_inspect` 的 `nets`、`hier`、`selection`、`props` 四種 view；`ports` 只用過一天。
+- `capture_inspect` 的 `nets`、`hier`、`selection`、`props` 四種 view；`ports` 只在驗證多段式連接器時用過。
 - 有重複階層 block 的設計，輸出可能有錯而不會提示。
 - 在 Claude Code 裡實際載入這個 MCP server，目前只用測試程式模擬過。
 - 獨立的安全稽核。
 
-日期、環境、做法與完整清單，見[驗證狀態](guide/verification.md)。
+環境、做法與完整清單，見[驗證狀態](guide/verification.md)。
 
 ## 文件
 

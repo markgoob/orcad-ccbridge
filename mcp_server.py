@@ -570,7 +570,7 @@ def refuse_command(verb: str) -> str | None:
                "from outside the process in seconds (find the visible #32770 "
                "owned by Capture, PostMessage BM_CLICK 0x00F5 to its button, "
                "or WM_COMMAND IDOK 1 / IDCANCEL 2 to the dialog -- measured "
-               "live 2026-08-01, the bridge answered 15 ms later). That is the "
+               "live, the bridge answered 15 ms later). That is the "
                "remedy when one has already appeared; it is not a reason to "
                "open one on purpose, because the abandoned request still runs "
                "when the dialog clears. Read the dialog and ask the user "
@@ -724,7 +724,7 @@ def tool_command(args: dict) -> str:
 
     cap = cap_client(timeout)
 
-    # A FAILED `Open` moves the process cwd (measured 2026-09-01 --
+    # A FAILED `Open` moves the process cwd (measured --
     # an absolute path that opened nothing still moved it to %TEMP%), while a
     # successful one does not.  `Open` resolves relative paths against cwd, so
     # the next relative path is then measured from somewhere nobody chose.
@@ -824,7 +824,7 @@ def visible_dialogs() -> tuple[list, str]:
     need different responses.  A dialog is a ten-second fix from outside the
     process.  With no dialog up, wait and check again with capture_status: only
     time tells the other two apart, and whether to end the process is the
-    user's decision.  Live on 2026-08-01 a dialog held the bridge
+    user's decision.  Live, a dialog held the bridge
     four times (capOpenProject with no args, `Open` given an object path,
     PlacePart with a device name not in the library twice) and each recovery
     was: PostMessage BM_CLICK 0x00F5 to the dialog's button, or WM_COMMAND
@@ -936,7 +936,7 @@ def tool_status(_args: dict) -> str:
 
     # probe 3: is a modal dialog holding the main thread?
     #
-    # This is the line that would have saved hours on 2026-08-01.  It is only
+    # This is the line that would once have saved hours.  It is only
     # meaningful NEXT TO the bridge line above, so read them together:
     #   bridge silent  + a #32770 owned by Capture -> almost certainly the
     #                    dialog, and it clears from outside in seconds
@@ -975,8 +975,8 @@ def tool_status(_args: dict) -> str:
                 # show_field, not !r.  A dialog title is very often a PATH
                 # ("ERROR(ORCAP-19005): c:\\SCHEMATIC1\\PAGE1 was not found")
                 # and Python's repr doubles every backslash in it -- the exact
-                # display bug that made what=designs print a wrong path on
-                # 2026-08-01. show_field escapes only what would be ambiguous.
+                # display bug that once made what=designs print a wrong path.
+                # show_field escapes only what would be ambiguous.
                 lines.append(f'              hwnd 0x{hwnd:08X} (PID {pid}) '
                              f'"{show_field(title)}"')
             if okp:
@@ -1003,7 +1003,7 @@ def tool_status(_args: dict) -> str:
                              "seconds without restarting Capture: PostMessage "
                              "BM_CLICK (0x00F5) to the dialog's button hwnd, or "
                              "PostMessage WM_COMMAND with IDOK (1) or IDCANCEL "
-                             "(2) to the dialog. Measured live 2026-08-01: the "
+                             "(2) to the dialog. Measured live: the "
                              "bridge answered again 15 ms later. Read the "
                              "dialog and ask the user before pressing "
                              "anything: a button press can discard unsaved "
@@ -1035,8 +1035,8 @@ def tool_status(_args: dict) -> str:
             lines.append(f"schem view  : could not check "
                          f"({type(exc).__name__}: {str(exc).splitlines()[0]})")
         else:
-            # A FAILED `Open` moves the process cwd -- measured
-            # 2026-09-01, an absolute path that opened nothing still moved it
+            # A FAILED `Open` moves the process cwd -- measured:
+            # an absolute path that opened nothing still moved it
             # from the install's tools/bin to %TEMP%. `Open` resolves relative
             # paths against cwd, so after that a relative path is measured from
             # somewhere nobody chose, and the bad case is not a miss but a hit
@@ -1794,8 +1794,8 @@ def show_field(v: str) -> str:
 
     Backslash is escaped only where leaving it alone would make one of those
     escapes ambiguous, i.e. immediately before n, r, x or another backslash.
-    Escaping it unconditionally was measured against live Capture on
-    2026-08-01 and is far too costly on Windows: EVERY path doubles, so
+    Escaping it unconditionally was measured against live Capture
+    and is far too costly on Windows: EVERY path doubles, so
     what=designs rendered the open design as
         <folder>\\TEST.DSN
     with every separator of the folder doubled, while the value on the wire and in the parsed record was the correct
@@ -1986,7 +1986,7 @@ def lib_call(call: str, cap_iter: int, timeout: float, setup: str = "") -> str:
 
     # Push the library ONCE per Capture session, not once per request.
     #
-    # Measured against live Capture 17.2 on 2026-08-01, 20 calls per
+    # Measured against live Capture 17.2, 20 calls per
     # round, 4 rounds each:
     #     plain `return 1` through the bridge ......... +0.000 MB/call
     #     push the library, call ::ccbx::version only .. +0.26..0.31 MB/call
@@ -2057,7 +2057,7 @@ def tool_netparts(args: dict) -> str:
         raise ToolError(f"unknown mode={mode!r}. Valid: tally, parts")
     limit = int(narg(args, "max_rows", 100, 1, MAX_ROWS))
     # Default is the CAP, not 5000. This view exists to sweep a whole design --
-    # measured live 2026-08-03, one large real design (about a hundred pages, a
+    # measured live, one large real design (about a hundred pages, a
     # few thousand part instances) spent more advances than the inspect default
     # of 5,000 answering a footprint-filtered question, so that default would
     # have truncated the very query this tool is for, and a truncated COUNT

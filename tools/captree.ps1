@@ -22,7 +22,7 @@
 # .opj edit?" without asking a human to look.  A library entry that Capture
 # silently ignored looks IDENTICAL in the file on disk to one it accepted -- and
 # on the next CloseProject the ignored one is quietly stripped.  The tree is the
-# only readable place where Capture's own model is visible.  Measured 2026-08-06:
+# only readable place where Capture's own model is visible.  Measured:
 # the nested-in-(Folder "Library") spelling produced an empty Library node in a
 # 17.2 session, which is what proved it wrong.
 #

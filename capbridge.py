@@ -29,13 +29,14 @@ a non-zero code raises CaptureError. So "the bridge refused you" never
 masquerades as "your script was wrong".
 
 CAVEATS PROVEN AGAINST THE LIVE SESSION:
-  * (live, 2026-07-31) There is NO server-side execution timeout, no cancel
-    channel and no watchdog for a request that has already STARTED. Requests
+  * (live, over the old wire protocol v1) There is NO server-side execution
+    timeout, no cancel channel and no watchdog for a request that has already
+    STARTED. Requests
     run on Capture's single main thread. One non-terminating loop in submitted
     Tcl wedges Capture PERMANENTLY -- this actually happened during recon and
     cost the session. Nothing in this file, and nothing in Capture, can
     interrupt it; the event loop is the thing that is blocked.
-  * (live, 2026-08-01) A MODAL DIALOG blocks the bridge too, and it is NOT the
+  * (live) A MODAL DIALOG blocks the bridge too, and it is NOT the
     same problem even though it is INDISTINGUISHABLE from here: connect
     succeeds, no reply arrives, ever. It is recoverable in seconds from
     OUTSIDE the process -- no restart, no lost work. Seen four times in one
@@ -190,15 +191,15 @@ class Capture:
                 "find the VISIBLE window of class #32770 owned by the Capture "
                 "process, then PostMessage BM_CLICK (0x00F5) to its button "
                 "hwnd, or PostMessage WM_COMMAND with IDOK (1) or IDCANCEL (2) "
-                "to the dialog. Measured 2026-08-01: the bridge answered again "
+                "to the dialog. Measured live: the bridge answered again "
                 "15 ms later. Read the dialog and ask the user first: pressing "
                 "a button can discard unsaved work.\n"
                 "  3. WEDGED. A non-terminating loop in previously submitted "
                 "Tcl. This one is NOT recoverable -- there is no server-side "
                 "timeout, no cancel channel and no watchdog, and the event "
                 "loop is the thing that is blocked, so nothing can interrupt a "
-                "request that has already started. It cost an entire session "
-                "on 2026-07-31.\n"
+                "request that has already started. It has cost an entire "
+                "session.\n"
                 "TELLING 2 FROM 3 IS THE WHOLE GAME, and it is one look: is "
                 "there a visible #32770 window owned by the Capture process? "
                 "If yes, it is the dialog -- dismiss it as above. If no, it is "
@@ -345,7 +346,7 @@ class Capture:
                     "by the Capture process. If one is up, PostMessage BM_CLICK "
                     "(0x00F5) to its button hwnd, or PostMessage WM_COMMAND "
                     "with IDOK (1) or IDCANCEL (2) to the dialog; measured "
-                    "2026-08-01, the bridge answered again 15 ms later. Read "
+                    "live, the bridge answered again 15 ms later. Read "
                     "the dialog and ask the user first: pressing a button can "
                     "discard unsaved work.\n"
                     "  STILL RUNNING, or a RUNAWAY LOOP: no #32770 is up. A "

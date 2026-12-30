@@ -9,7 +9,7 @@ tags: recipe
 
 ## Verified
 
-實測通過 (live, 2026-09-01, Capture 17.2, 一份使用者專案設計的複本，數十頁、數十 MB 等級)：**批次刪頁走 Dbo 層是可行的，而且端到端驗收過。**同一天為了查清楚，在複本上做了完整的對照實驗，過程中弄死 Capture 四次。
+實測通過 (live, Capture 17.2, 一份使用者專案設計的複本，數十頁、數十 MB 等級)：**批次刪頁走 Dbo 層是可行的，而且端到端驗收過。**為了查清楚，在複本上做了完整的對照實驗，過程中弄死 Capture 四次。
 
 **最終驗收（全部在複本上，使用者原檔 md5 全程未變）：**
 
@@ -23,7 +23,7 @@ tags: recipe
 | 重開 Capture、從磁碟重讀存好的檔 | 只剩保留頁，全部符合 pattern，沒有不符合的頁 |
 | 保留頁逐頁比對 parts/wires 與 pristine | **保留頁全部完全相同**，無多餘頁、無遺漏頁 |
 
-⚠ 上表的 `prune` 是 2026-09-01 的版本。現在的 `prune` 另外要求 `-design`、會判別走訪是不是正常結束、刪完會核對頁名，連同下面 Code 的四段流程，在 2026-12-23 真機跑過（live，17.2，測試設計）：不帶 `-design` 或給錯都拒絕，三頁刪掉、三頁保留，保留頁的零件數與線數不變，第 4 段存檔回 `OK=1`。四段流程存出來的檔沒有另外從磁碟重讀；同一天 `standalone/` 的刪頁工具兩版重讀過，正好剩保留的三頁，零件數與線數不變。走訪中途失敗、刪後頁名不符這些錯誤路徑，仍只在替身上測過（`mock/page_filter_test.tcl`）。2026-12-24 用當時的 Code 又跑過一次（live，17.2，測試設計）：四段流程結果相同，`changed` 與 `missing` 都是空的；`-limit abc`、`-limit 0`、`-limit` 沒給值、`-mark yes` 都在刪除之前就報錯，六頁都還在。`missing` 真的列出缺頁的情況，以及「刪頁結果不明就停」，只在替身上測過。那次之後，第 1～3 段加了核對：第 1 段要在報表裡找得到 design 那一行，第 2 段的 pattern 與設計要和最近一次預覽相同，第 3 段要接在沒有報錯的第 2 段之後（`failed` 不是 0 不會被擋，要自己看），而且讀到的是同一份設計。這些核對只在 tclsh 用替身測過，沒有在真機跑過；核對通過時，送給 Capture 的呼叫與順序沒有變。
+⚠ 上表的 `prune` 是較早的版本。現在的 `prune` 另外要求 `-design`、會判別走訪是不是正常結束、刪完會核對頁名，連同下面 Code 的四段流程，在真機跑過（live，17.2，測試設計）：不帶 `-design` 或給錯都拒絕，三頁刪掉、三頁保留，保留頁的零件數與線數不變，第 4 段存檔回 `OK=1`。四段流程存出來的檔沒有另外從磁碟重讀；`standalone/` 的刪頁工具兩版則重讀過，正好剩保留的三頁，零件數與線數不變。走訪中途失敗、刪後頁名不符這些錯誤路徑，仍只在替身上測過（`mock/page_filter_test.tcl`）。之後用當時的 Code 又跑過一次（live，17.2，測試設計）：四段流程結果相同，`changed` 與 `missing` 都是空的；`-limit abc`、`-limit 0`、`-limit` 沒給值、`-mark yes` 都在刪除之前就報錯，六頁都還在。`missing` 真的列出缺頁的情況，以及「刪頁結果不明就停」，只在替身上測過。那次之後，第 1～3 段加了核對：第 1 段要在報表裡找得到 design 那一行，第 2 段的 pattern 與設計要和最近一次預覽相同，第 3 段要接在沒有報錯的第 2 段之後（`failed` 不是 0 不會被擋，要自己看），而且讀到的是同一份設計。這些核對只在 tclsh 用替身測過，沒有在真機跑過；核對通過時，送給 Capture 的呼叫與順序沒有變。
 
 **兩個會殺掉 session 的坑，都在下面的 Gotchas。第一個跟刪頁完全無關，卻害我把三次崩潰誤診成 `DeletePage` 的錯，寫錯 cookbook 兩次。**
 
@@ -37,7 +37,7 @@ tags: recipe
 - `QUESTION(ORCAP-1680)`                     # 崩潰後重開會問要不要存回，是=6 否=7，**先問使用者**（見坑）
 - `source -encoding utf-8 {path}`            # 例如繁體中文 Windows 上 Capture 的 [encoding system] 是 cp950
 
-工具（`tools/`，2026-09-01 實測過當時的版本；`page_filter.tcl` 在 2026-12-23 又實測過）。⚠ 這三支都作用在執行中的 Capture 上：`capwatch.ps1 -Mode auto` 會按對話框、`capclosepages.ps1` 會關視窗、`prune -commit 1` 會刪頁。只對複本或可以丟掉的 session 使用：
+工具（`tools/`，實測過的是較早的版本；`page_filter.tcl` 之後又實測過）。⚠ 這三支都作用在執行中的 Capture 上：`capwatch.ps1 -Mode auto` 會按對話框、`capclosepages.ps1` 會關視窗、`prune -commit 1` 會刪頁。只對複本或可以丟掉的 session 使用：
 
 - `page_filter.tcl`   — regex 篩頁（要保留的頁名 pattern 必須自己給）、`prune` 刪頁（預設 dry run；`-commit 1` 必須帶 `-design <設計的完整路徑>`，和作用中的設計不同就拒絕）、`pagestats` 驗收。參數不成對、`-commit`／`-mark` 不是 0 或 1、`-limit`／`-guard` 不是正整數，都會在讀設計之前報錯；不給 `-limit` 就沒有上限。刪頁結果不明時停止刪後面的頁、列出該頁已消失或仍在，並以錯誤結束
 - `capwatch.ps1`      — 每 N 秒掃一次 `#32770`，**預設只記錄，不按任何鈕**；加 `-Mode auto` 才會按允許清單上的框。存檔詢問與 `ORCAP-1680` 在兩種模式都只標 BLOCKED，留給人決定。只支援同時開著一個 Capture
@@ -147,15 +147,15 @@ return "SaveDesign OK=$::pd_ok"             ;# 要是 1
 
 ## Gotchas
 
-- ★★★ **坑一，而且它跟刪頁一點關係都沒有：手寫腳本呼叫 `DboTclHelper_sDeleteCString` 會下毒給整個行程。**`sDeleteCString` 釋放了 CString 卻沒把它從行程層級的「已建立指標」清單移除，之後任何 `sReleaseAllCreatedPtrs` 都會 double free。而 `capture_inspect` **每次收尾都呼叫 `sReleaseAllCreatedPtrs`** —— 所以腳本跑過一次就等於下一個 `capture_inspect` 必死，中間隔幾個 request 都一樣。逐步探測（全程不碰資料庫）：`A1 make → A2 got handle → A3 deleted individually → [程序死亡]`，A4 從沒寫出來。**全部交給 `sReleaseAllCreatedPtrs`，個別的 `sDelete*` 一次都不要碰。**詳見 `basics` 第 4 點（同日改寫）。
-- ★★★ **這個坑的診斷形狀是本專案最貴的一種：崩潰發生在一個完全無辜的唯讀呼叫上，真正下毒的那行早就跑完了。**2026-09-01 因此把三次崩潰誤歸給 `DboSchematic::DeletePage`，並且**把錯的結論寫進 cookbook 兩次**。破解的方法只有一個：做一次「完全不碰目標 API」的對照實驗。當「沒刪任何東西也照樣崩潰」的那一次跑出來，歸因立刻就清楚了。**懷疑 X 的時候，先證明「沒有 X 就不會發生」。**
-- ★★★ **坑二，這個才是刪頁真正的坑：刪掉「view 還開著」的那一頁，Capture 會死。**live 2026-09-01 T4：用**已經修好 CString 紀律**的腳本，`OPage` 把其中一頁開起來（`IsSchematicViewActive=1`），對那一頁 `DeletePage` → 回 `OK=1`、request 正常返回 → **然後 Capture 就死了**。這獨立確認了 `caparray` 2026-08-05 的那條坑，兩者是不同的原因。`page_filter.tcl` 的 `prune` 因此在 commit 前檢查 `IsSchematicViewActive`，不是 0 或查不到就拒絕；它只看得到作用中的 view，所以還是要先把頁面視窗全部關掉。
+- ★★★ **坑一，而且它跟刪頁一點關係都沒有：手寫腳本呼叫 `DboTclHelper_sDeleteCString` 會下毒給整個行程。**`sDeleteCString` 釋放了 CString 卻沒把它從行程層級的「已建立指標」清單移除，之後任何 `sReleaseAllCreatedPtrs` 都會 double free。而 `capture_inspect` **每次收尾都呼叫 `sReleaseAllCreatedPtrs`** —— 所以腳本跑過一次就等於下一個 `capture_inspect` 必死，中間隔幾個 request 都一樣。逐步探測（全程不碰資料庫）：`A1 make → A2 got handle → A3 deleted individually → [程序死亡]`，A4 從沒寫出來。**全部交給 `sReleaseAllCreatedPtrs`，個別的 `sDelete*` 一次都不要碰。**詳見 `basics` 第 4 點。
+- ★★★ **這個坑的診斷形狀是本專案最貴的一種：崩潰發生在一個完全無辜的唯讀呼叫上，真正下毒的那行早就跑完了。**先前就因此把三次崩潰誤歸給 `DboSchematic::DeletePage`，並且**把錯的結論寫進 cookbook 兩次**。破解的方法只有一個：做一次「完全不碰目標 API」的對照實驗。當「沒刪任何東西也照樣崩潰」的那一次跑出來，歸因立刻就清楚了。**懷疑 X 的時候，先證明「沒有 X 就不會發生」。**
+- ★★★ **坑二，這個才是刪頁真正的坑：刪掉「view 還開著」的那一頁，Capture 會死。**live T4：用**已經修好 CString 紀律**的腳本，`OPage` 把其中一頁開起來（`IsSchematicViewActive=1`），對那一頁 `DeletePage` → 回 `OK=1`、request 正常返回 → **然後 Capture 就死了**。這獨立確認了 `caparray` 記的那條坑，兩者是不同的原因。`page_filter.tcl` 的 `prune` 因此在 commit 前檢查 `IsSchematicViewActive`，不是 0 或查不到就拒絕；它只看得到作用中的 view，所以還是要先把頁面視窗全部關掉。
 - ★★★ **`capture_*` 工具會自動重啟 Capture，於是崩潰可以偽裝成一次成功的讀取。**T4 之後 `capture_inspect what=pages` 回了一份看起來很正常的頁面清單，我差點據此下結論說「`DeletePage` 靜默失敗、頁沒被刪掉」。真相是 Capture 在 T4 之後就死了（對話框守衛的紀錄顯示它在 `[Capture]` 的 quit unexpectedly 框上按下 id 2），auto-launch 開了一個**新行程**、從磁碟重讀，那些列是新行程讀到的檔案內容。**PID 變了就不是同一個 session** —— 破壞性實驗的每一步前後都要看 `capture_status` 的 PID，不要只看回傳值。
 - ★★ **驗收要比對內容，不要只數頁數。**`pagestats` 回每頁的 `{零件數 wire數}`，跟 pristine 逐頁比對才叫驗收。這次保留頁的零件數與 wire 數全部逐頁吻合，頁數相同但內容壞掉是完全可能的。
-- ★★ **存檔前的「不呼叫 SaveDesign」是最有價值的護欄。**2026-09-01 四次崩潰、零損失，靠的就是改動只在記憶體裡，崩潰等於自動 rollback。加上事前 md5 量過的 byte-identical 備份，兩層。`$design IsModified $st` 呼叫得到，但存檔後有時讀到 1、有時讀到 0（見 `tricap`、`multisection`），不能拿來判斷有沒有寫進磁碟，要看磁碟檔的 md5。
+- ★★ **存檔前的「不呼叫 SaveDesign」是最有價值的護欄。**對照實驗裡四次崩潰、零損失，靠的就是改動只在記憶體裡，崩潰等於自動 rollback。加上事前 md5 量過的 byte-identical 備份，兩層。`$design IsModified $st` 呼叫得到，但存檔後有時讀到 1、有時讀到 0（見 `tricap`、`multisection`），不能拿來判斷有沒有寫進磁碟，要看磁碟檔的 md5。
 - ★★ **崩潰後重開的 `QUESTION(ORCAP-1680)`「要不要存回」，先問使用者再按。**按「是」(6) = 把復原出來的狀態寫回 .DSN，如果崩潰當下那份已經改壞，前面所有保護一次作廢；按「否」(7) = 磁碟上的檔不動，但放棄復原的內容，使用者崩潰前還沒存的修改也跟著沒了。在可以丟掉的複本上做刪頁實驗時才適合直接按否。`capwatch.ps1` 不回答這一類，只標 BLOCKED —— 會決定使用者檔案內容的問句不應該有自動化捷徑。
 - ★★ **`Select Project Type` 會建 `.opj`，不是「偵測框」。**沒有 .opj 的設計每次 `Open` 都會問。按 Cancel 設計照樣開得起來，但**沒有專案管理員**，於是 `OPage` 會失敗（`Cannot Obtain ActivePM`）。要用 `OPage` 就得建 .opj —— 那是會在使用者資料夾留檔的決定。
 - ★ **存檔會自動產生 `<設計名>_0.DBK`**，內容是存檔前的舊版。它可能是修改前唯一的一份，不要當成垃圾順手刪：先重開新存的 .DSN 確認內容沒問題，再由使用者決定要不要清。
 - ★ **`.DSNlck` 不會自己消失**，崩潰後留在原地。一定要先確認 process 真的不在了再刪 —— Capture 崩潰時會停在對話框上，`Get-Process` 還看得到它。
 - ★ **`source` 沒加 `-encoding utf-8` 會讓中文訊息變亂碼**（例如繁體中文 Windows 上 `[encoding system]` 是 cp950）。安全閥的錯誤訊息看不懂，等於沒有安全閥。
-- ★ **大量刪頁的速度依版本差很多**：約百頁的設計，17.2 整個 prune 不到一分鐘，17.4 要十分鐘上下，bridge／client 的 timeout 要依版本設。`SaveDesign` 會把開著的設計直接寫回原檔（上面 Verified 的檔案縮小就是寫回的結果；文件只有 `SaveDesignAs` 寫了 Replace 旗標），寫回後就沒有舊版，所以動手前自己備份：Capture 開著該 .DSN 時一般的檔案複製（`File.Copy`）照樣成功，可以在刪頁（`prune`／`clearpages`）前做一份時間戳備份。（live, 2026-09-01、2026-11-17、2026-11-24）
+- ★ **大量刪頁的速度依版本差很多**：約百頁的設計，17.2 整個 prune 不到一分鐘，17.4 要十分鐘上下，bridge／client 的 timeout 要依版本設。`SaveDesign` 會把開著的設計直接寫回原檔（上面 Verified 的檔案縮小就是寫回的結果；文件只有 `SaveDesignAs` 寫了 Replace 旗標），寫回後就沒有舊版，所以動手前自己備份：Capture 開著該 .DSN 時一般的檔案複製（`File.Copy`）照樣成功，可以在刪頁（`prune`／`clearpages`）前做一份時間戳備份。（live）

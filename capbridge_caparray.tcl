@@ -1,7 +1,7 @@
 # capbridge_caparray.tcl -- ::ccbp::caparray
 #
 # One-call decoupling-cap page generator for the LIVE Capture session.
-# Everything it does was measured live 2026-08-03 (cookbook topic `caparray`);
+# Everything it does was measured live (cookbook topic `caparray`);
 # this file only packages that recipe behind up-front validation.
 #
 # USAGE (via capture_eval, two requests):
@@ -27,7 +27,7 @@
 #   * 6th field is the type: CAP (default), TRI (4-pad feed-through) or RES
 #     (VERSION 15: Discrete.olb R between the net and the ground net; it shares
 #     the net's pages with the caps but is never counted in a capacitance total)
-#   * COLUMN RULE (user, 2026-08-05; replaced the 2026-08-03 row-major fill):
+#   * COLUMN RULE (set by the user; replaced the earlier row-major fill):
 #     caps always fill COLUMN-MAJOR, top to bottom, and a change of value,
 #     footprint OR type starts a new column -- one column is always one
 #     (value, footprint, type) stack. A column holds ::ccbp::_rowsFor rows:
@@ -47,7 +47,7 @@
 #   * optional args 2/3/4: default footprint (C0201), ground net (VSS), expect
 #     (no default design: empty means unchecked, see USAGE)
 #
-# CANVAS: A1 landscape (33110 x 23386 mils; user-standardized 2026-08-03,
+# CANVAS: A1 landscape (33110 x 23386 mils; user-standardized,
 # previously A4).  Array grid: 15 columns x 60 rows = 900 caps per page
 # (VERSION 14; it was 15 x 90 = 1350, which filled the
 # canvas). Same pitches and 10-row grouping as the original A4-era 5x30
@@ -86,7 +86,7 @@
 #     50 apart; other releases' R is not guaranteed to match.
 #   * saves after parts and again after wires, per page. A crash after the
 #     parts save of a page succeeded loses at most that page's wires; a crash
-#     before that loses that page's parts too (lesson: 2026-08-03 crashes).
+#     before that loses that page's parts too (lesson from real crashes).
 #     Every save's returned DboState is read (VERSION 14); a failed one is
 #     reported.
 
@@ -198,7 +198,7 @@ proc ::ccbp::_rowsFor {type} {
     # TRI: 24 (0.8" pitch; the floor is the Value display prop at y+44, not the
     #      0.6" body -- 0.2" pitch would stack the text of adjacent rows)
     # RES: 60, same as CAP (adjacent Reference/Value text does not overlap at
-    #      the 0.2" pitch -- measured live 2026-11-17).
+    #      the 0.2" pitch -- measured live).
     switch -- $type {
         TRI     { return 24 }
         RES     { return 60 }
@@ -218,7 +218,7 @@ proc ::ccbp::_rowYFor {type r} {
 proc ::ccbp::_railGapFor {type} {
     # Distance from the power rail to the ground rail of the same column.
     # RES: 50 -- Discrete.olb R rot=1 has pin1 at (origin-10,+10) and pin2 at
-    # (origin+40,+10) (measured live 2026-11-17), 20 wider than CAP NP.
+    # (origin+40,+10) (measured live), 20 wider than CAP NP.
     switch -- $type {
         TRI     { return 100 }
         RES     { return 50 }
@@ -229,7 +229,7 @@ proc ::ccbp::_railGapFor {type} {
 # The helpers below hold the other per-type literals the page builder used to
 # carry inline. Each has an explicit arm for TRI, RES and CAP; anything else
 # gets the CAP value (the spec parser never lets an unknown type this far).
-# RES carries the same numbers as CAP today (measured live 2026-11-17:
+# RES carries the same numbers as CAP today (measured live:
 # R rot 1 is a lying-down 2-pin part like CAP NP).
 
 proc ::ccbp::_gndDropFor {type} {
@@ -292,7 +292,7 @@ proc ::ccbp::_placeFor {type c y} {
 # the session's release; the glob is only a fallback.
 #
 # ★ WHY THE FALLBACK IS RELEASE-MATCHED, NOT "NEWEST".  MEASURED LIVE
-# 2026-08-31 on a machine carrying BOTH installs at once:
+# on a machine carrying BOTH installs at once:
 #     C:/Cadence/Cadence_SPB_17.4-2019/tools/capture/library
 #     C:/Cadence/Cadence_SPB_17.2-2016/tools/capture/library
 # with the RUNNING tool being 17.2.  The `lsort -decreasing` this used to carry
@@ -485,18 +485,18 @@ proc ::ccbp::version {} { return $::ccbp::VERSION }
 #     source of the auto-numbering high-water marks.
 # A failed FIRST advance made all of them pass on an answer nobody read.
 #
-# OBSERVED, 2026-08-01: DboSchematic::NewPagesIter returned an iterator whose
+# OBSERVED live: DboSchematic::NewPagesIter returned an iterator whose
 # FIRST NextPage gave NULL with [$st OK] == 0, on a design whose PAGE1 was
 # provably present in the saved bytes.
 #
-# ENDCODE -- MEASURED live 2026-08-03, Capture 17.2, on a design of about a
+# ENDCODE -- MEASURED live, Capture 17.2, on a design of about a
 # hundred pages. This build ends EVERY container iteration by writing a FAILED
 # state:
 #     fresh / after a successful advance ... OK=1 Code=0    Msg ''
 #     NextPage     at normal exhaustion .... OK=0 Code=1022
 #     NextPartInst at normal exhaustion .... OK=0 Code=1022
 #     NextPart / NextDevice of a package ... OK=0 Code=1022 (Discrete.olb R and
-#                                            CAP NP, 17.2, live 2026-11-17)
+#                                            CAP NP, 17.2, live)
 #     Msg 'ERROR(ORDBDLL-1022): At normal end of iteration'
 # So OK alone cannot end a loop: reading OK=0 as failure would make EVERY real
 # design report a failed scan. The CODE is the discriminator -- Severity is 2
@@ -610,7 +610,7 @@ unread design be treated as an empty one -- $::ccbp::ITERERR"
 # never land on the wrong design.
 #
 # ★ WHY THIS EXISTS: a Capture session holds MANY designs at once (measured
-# 2026-08-05 with three open: TEST.DSN, DESIGN1.DSN, DESIGN2.DSN) and every
+# with three open: TEST.DSN, DESIGN1.DSN, DESIGN2.DSN) and every
 # proc here targets whichever one is ACTIVE. Without a check, a `clearpages`
 # aimed at a fresh scratch design would happily delete every page of the real
 # one if focus moved in between.
@@ -859,7 +859,7 @@ proc ::ccbp::designinfo {} {
 # ::ccbp::clearpages -- delete EVERY page of the root schematic, then save.
 #
 # ★★★ DELETING A PAGE WHOSE SCHEMATIC VIEW IS STILL OPEN CRASHES CAPTURE.
-# Reproduced deliberately 2026-08-05: two pages were generated (so OPage had
+# Reproduced deliberately: two pages were generated (so OPage had
 # left their views open), clearpages was called without closing them, the reply
 # "deleted 2" came back, and then Capture died with its own
 # "This application has quit unexpectedly" dialog.
@@ -896,7 +896,7 @@ whether a schematic view is still open.\nNOTHING was deleted."
         }
         if {$active} {
             return "ERR a schematic view is still open -- close every schematic window first.\
-Deleting a page whose view is open crashes Capture (measured 2026-08-05).\
+Deleting a page whose view is open crashes Capture (measured live).\
 Call [list ::ccbp::clearpages 1 $expect] only if you are certain no schematic view is open."
         }
     }
@@ -1019,9 +1019,9 @@ proc ::ccbp::caparray {spec {footprint C0201} {gndnet VSS} {expect ""} {tricapli
     if {$tricaplib eq ""} { set tricaplib [file join $::ccbp::HOME TRI_CAP.OLB] }
     # ---- constants: A1 canvas (mils), layout grid (DB units = 1/100") ----
     # A1 landscape 841 x 594 mm = 33.110" x 23.386".  Was A4 (11693 x 8268)
-    # until 2026-08-03; the user standardized every cap page on A1.
+    # before the user standardized every cap page on A1.
     set PAGE_W 33110 ; set PAGE_H 23386
-    # A1-filling grid (user, 2026-08-03: "canvas is A1 but the array is
+    # A1-filling grid (user: "canvas is A1 but the array is
     # still A4-sized"): same 2.0" column pitch, 0.2" row pitch and 10-row
     # grouping as the approved A4 layout, extended to fill the canvas.
     # 15 cols: last ground rail x = 0.5+2*14+0.3 = 28.8", legend at 29.2".
@@ -1112,7 +1112,7 @@ proc ::ccbp::caparray {spec {footprint C0201} {gndnet VSS} {expect ""} {tricapli
     }
 
     # page-count planner -- must agree exactly with the column builder below.
-    # COLUMN BUILD (user, 2026-08-05): caps always fill a column top-to-bottom
+    # COLUMN BUILD (user): caps always fill a column top-to-bottom
     # and a change of EITHER value OR footprint starts a new column, so one
     # column is always one (value, footprint) pair and the page reads as a set
     # of labelled stacks. A column holds _rowsFor rows; a page holds COLS.
@@ -1218,7 +1218,7 @@ proc ::ccbp::caparray {spec {footprint C0201} {gndnet VSS} {expect ""} {tricapli
         foreach g $groups($net) {
             # ★ This block REBUILDS each group record, so it is the one place
             # where "append new fields at the end and lassign ignores them" does
-            # NOT hold. Measured 2026-08-06: forgetting `type` here dropped it
+            # NOT hold. Measured live: forgetting `type` here dropped it
             # silently -- 30 TRI caps were placed as ordinary CAP NP, with the
             # right count and the right refdes, and the only visible symptom was
             # a column count of 3 instead of 4. Any future field must be added
@@ -1324,14 +1324,14 @@ proc ::ccbp::caparray {spec {footprint C0201} {gndnet VSS} {expect ""} {tricapli
     # ★ MEMORY DISCIPLINE -- read this before touching the loop below.
     # sMake* allocations are raw C++ with no GC, and this proc makes ~3 per cap
     # (CPoint + name CString + refdes CString). Holding them all until one
-    # release at the very end is what KILLED Capture on 2026-08-05: 900 caps in
+    # release at the very end is what KILLED Capture: 900 caps in
     # one request was fine, 1450 in one request took the process down. So the
     # working set is now released ONCE PER PAGE, and everything that is an
     # sMake* allocation -- or a handle obtained by passing one -- is re-fetched
     # at the top of each page. NOTHING allocated before the release may be used
     # after it. Do not hoist these back out of the loop.
     # (And never mix per-item sDelete* with sReleaseAllCreatedPtrs: that is a
-    # double free, which crashed Capture on 2026-08-03.)
+    # double free, which has crashed Capture.)
 
     # Caps and resistors are counted apart: the SUMMARY header says "caps" for
     # the first and adds "resistors" only when there are some.
@@ -1512,8 +1512,8 @@ or its root schematic is not named SCHEMATIC1."
         incr nWarn $clipped
         # ★ ASCII ONLY in runtime output. `source` decodes this file with the
         # SYSTEM codepage (Big5 on a Traditional Chinese Windows), not UTF-8, so
-        # any non-ASCII literal comes back mangled over the bridge -- measured
-        # 2026-08-05, the Chinese version of these very lines arrived as
+        # any non-ASCII literal comes back mangled over the bridge -- measured:
+        # the Chinese version of these very lines arrived as
         # "<n> 銵æ閬". Comments are safe
         # (never emitted); STRINGS THAT GET RETURNED MUST BE ASCII, and so must
         # any marker a caller pattern-matches on.
@@ -1543,8 +1543,8 @@ or its root schematic is not named SCHEMATIC1."
         # ---- COLUMN BUILD ----
         # Fill each column top-to-bottom; a change of value OR footprint starts
         # a new column, so every column is one (value, footprint) pair. Pages
-        # take COLS columns each. This replaced the old row-major fill on
-        # 2026-08-05 at the user's request -- one stack per part type is what
+        # take COLS columns each. This replaced the old row-major fill
+        # at the user's request -- one stack per part type is what
         # makes the page readable, and it is also what makes the top-right
         # legend's first/last refdes meaningful.
         set pageCols {}
@@ -1739,7 +1739,7 @@ or its root schematic is not named SCHEMATIC1."
             } elseif {[catch {OPage SCHEMATIC1 $pname} e]} {
                 # ★ This is NOT a cosmetic failure: the caps are placed but no
                 # wires exist, so the page looks populated and has ZERO
-                # connectivity. Measured 2026-08-05: OPage answers
+                # connectivity. Measured: OPage answers
                 # "Page doesn't Exist" when the target design is not the one the
                 # Project Manager has focus on, even though the page really is
                 # there. Callers must treat ⚠ as failure, not as a note.
@@ -1784,7 +1784,7 @@ already exists, so delete it first."
                 # It used to walk `cols`, which after the column split visits
                 # C1, C16, C31 ... so the "last" refdes it reported was whatever
                 # the traversal happened to end on -- the range was wrong even
-                # though the count was right (user report, 2026-08-05). Walking
+                # though the count was right (user report). Walking
                 # the flat page list keeps first/last honest, and the count is
                 # cross-checked against the placement tally below.
                 set flat {}

@@ -165,8 +165,8 @@ if os.path.isdir(os.path.join(MODULES, "vendor")):
 else:
     print(f"  [SKIP] vendor checks: {os.path.join(MODULES, 'vendor')} is absent "
           f"(local Cadence material, not shipped; see README, install step 5)")
-# scap_tcl_commands is Allegro System Capture, a DIFFERENT product: probed live
-# 2026-08-03, only one of its several hundred command names existed in a 17.2
+# scap_tcl_commands is Allegro System Capture, a DIFFERENT product: probed live,
+# only one of its several hundred command names existed in a 17.2
 # install, and
 # that one was Tk's `grid`.  Importing it would add hundreds of pages of
 # plausible, wrong API.
@@ -234,8 +234,8 @@ print("\nTEST 8: a Signatures / Gotchas body that is not '- ' bullets is served 
 # starts with "- ".  Any other body comes back as ONE str: deploy's Signatures
 # is indented code with a line of prose between two blocks.  cookbook.py used
 # to pass that str through list(), which splits it into characters, so
-# capture_cookbook served deploy's Signatures one character per line from
-# 2026-08-05 until 2026-12-11.  No test failed, because none of the tests above
+# capture_cookbook served deploy's Signatures one character per line.
+# No test failed, because none of the tests above
 # loads a topic through cookbook.py and renders it.
 #
 # Part 1 runs the real loader and the real render on a synthetic module, so the

@@ -18,7 +18,7 @@ CAPBRIDGE_TRICAP in the environment overrides which capbridge_tricap.tcl is
 loaded, so this suite can be pointed at an older copy and shown to FAIL there.
 
 It CANNOT prove anything about geometry landing correctly in Capture.  That was
-measured live on 2026-08-06 (one page with both part types, 0 floating pins,
+measured live (one page with both part types, 0 floating pins,
 both types on the same net object) with the hand-written form of this geometry.
 
 THE ASCII SCAN IS NOT COSMETIC.  `source` decodes the .tcl with the system code

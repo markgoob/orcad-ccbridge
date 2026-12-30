@@ -12,8 +12,8 @@ eleven.  That is this project's worst failure mode -- authoritative and
 silently wrong -- reached through the one file that had no suite at all: before
 this file, mock/ held nine suites and none of them imported indexer.py.
 
-WHAT WAS MEASURED, AND AGAINST WHAT.  Every number pinned below was produced on
-2026-09-04 by running the parser in-process against the app note
+WHAT WAS MEASURED, AND AGAINST WHAT.  Every number pinned below was produced
+by running the parser in-process against the app note
 (docs/OrCAD_Capture_TclTk_Script.md, 37,704 lines), with bin_dir pointed at a
 directory that does not exist:
 
@@ -501,7 +501,7 @@ try:
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
-print("\nTEST 14: the appnote-parse FINGERPRINT (measured 2026-09-04)")
+print("\nTEST 14: the appnote-parse FINGERPRINT (measured)")
 # These five numbers are the whole parser in one line.  Any regression in the
 # wrap handling, the class routing, the appendix boundaries or the dedupe moves
 # at least one of them, and nothing else in this repo would notice.  They need
@@ -790,7 +790,7 @@ finally:
         I.live_symbols = _real_live
 
 print("\nTEST 18: WHICH INSTALL -- the probe refuses to guess")
-# WHAT WAS MEASURED.  2026-09-04, a machine with BOTH installs, each holding
+# WHAT WAS MEASURED.  A machine with BOTH installs, each holding
 # all six modules indexer.py reads:
 #
 #     C:\Cadence\Cadence_SPB_17.2-2016\tools\bin

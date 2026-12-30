@@ -1,4 +1,4 @@
-# Expected results of the example (last verified run, 2026-12-01)
+# Expected results of the example (last verified run)
 
 The numbers below come from the last complete rebuild in Capture 17.2-2016 and Allegro 17.2.
 
@@ -11,7 +11,7 @@ The numbers below come from the last complete rebuild in Capture 17.2-2016 and A
 | BOM properties written (phase B) | 218 |
 | wires per page (phase C) | POWER 56, MCU 154, IO 46 (256 in total) |
 | net aliases per page | POWER 19, MCU 56, IO 0 (75 in total) |
-| phase D, per page | `bad=0`, `onpage` at least the wire count above (PlaceWire splits a wire where it passes a pin, so the decoupling rails add segments: the 2026-12-01 rebuild read POWER 78/56, MCU 166/154, IO 46/46), final `saved` |
+| phase D, per page | `bad=0`, `onpage` at least the wire count above (PlaceWire splits a wire where it passes a pin, so the decoupling rails add segments: the last complete rebuild read POWER 78/56, MCU 166/154, IO 46/46), final `saved` |
 
 These counts are also asserted offline: `tests/run_offline.py` regenerates all Tcl of phases A to D from `spec.py` and
 compares it with the recorded run.

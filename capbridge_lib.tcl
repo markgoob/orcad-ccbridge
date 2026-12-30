@@ -9,7 +9,7 @@
 #    (was) prepended to every capture_inspect request .... +0.18 MB/call, forever
 #    (now) pushed once per Capture session ............... +0.000 MB/call
 #
-#  Measured on live Capture 17.2 on 2026-08-01, 20 calls per round, 4 rounds.
+#  Measured on live Capture 17.2, 20 calls per round, 4 rounds.
 #  The cost tracked the PUSH, not the Dbo* work: a request that pushed this file
 #  and then called only ::ccbx::version leaked MORE (+0.26..0.31 MB/call) than a
 #  full inspect, while a plain `return 1` through the bridge leaked nothing.
@@ -124,7 +124,7 @@ namespace eval ::ccbx {
     variable MAX 5000
     # DboState::Code value that MEANS "there is nothing left", not "I failed".
     #
-    # MEASURED live 2026-08-03, Capture 17.2, on a design of about a hundred
+    # MEASURED live, Capture 17.2, on a design of about a hundred
     # pages.
     # This build ends EVERY container iteration by writing a FAILED state:
     #     fresh / after a successful advance ... OK=1 Code=0    Msg ''
@@ -166,7 +166,7 @@ namespace eval ::ccbx {
     # settles it in one round trip, before anything has been allocated.
     #
     # PROVENANCE, and it is NOT uniform across this list.  The live pre-flight
-    # on 2026-08-01 reported cleanup_commands_missing = none, but that run
+    # reported cleanup_commands_missing = none, but that run
     # covered the names as they stood THEN.  The three page net-symbol
     # destructors on the last two lines were added with what=ports afterwards
     # and have NEVER been checked against a live build -- they are SWIG's
@@ -303,7 +303,7 @@ proc ::ccbx::step {} {
 # passed one and then NEVER READ IT, so a NULL return meant BOTH "no more
 # items" and "the call failed" -- and the second one rendered as `#status ok`
 # with zero rows.  That is the same shape as the activeDesign bug this library
-# exists to close, and it was observed directly on 2026-08-01 before the
+# exists to close, and it was observed directly, before the
 # session was lost: DboSchematic::NewPagesIter returned an iterator whose FIRST
 # NextPage gave NULL with [$st OK] == 0, on a design whose PAGE1 was provably
 # present in the saved bytes.
@@ -643,7 +643,7 @@ proc ::ccbx::state {} {
 # THE GETTER STATE.  Every getter that takes a DboState must be handed THIS
 # one, never the state an iterator is walking with.
 #
-# Measured live 2026-08-03: `DboPortInst_sGetNetName` on an
+# Measured live: `DboPortInst_sGetNetName` on an
 # unconnected pin writes OK=0 / Code 1043 into the state it is given.  The pins
 # and netparts views were handing it the SAME state their pin iterator used, so
 # an unconnected pin left the iteration state failed -- and because NextPin does
@@ -679,8 +679,8 @@ proc ::ccbx::gstate {} {
 # $::IterDefs_SCHEMATICS and $::IterDefs_INSTS are SWIG enum globals from
 # orDb_Dll_Tcl64.dll.  The app note's own examples use both of them verbatim.
 #
-# CORRECTED 2026-08-01: this comment used to say api_index.json does not list
-# them.  It does.  The index rebuilt on 2026-08-01 carries 576 enumGlobals and
+# CORRECTED: this comment used to say api_index.json does not list
+# them.  It does.  The rebuilt index carries 576 enumGlobals and
 # IterDefs_SCHEMATICS, IterDefs_INSTS, IterDefs_ALL and IterDefs_TOP are all
 # among them -- which is what the ::ccbx::newNetSymIter comment at line 1216
 # already said, so the file was contradicting itself.
@@ -726,7 +726,7 @@ proc ::ccbx::session {} {
 }
 
 # DboSession::GetActiveDesign IS NOT ENOUGH ON ITS OWN, and this was measured
-# against live Capture 17.2 on 2026-08-01, not reasoned about:
+# against live Capture 17.2, not reasoned about:
 #
 #     project manager / Start Page is the active MDI child
 #         $session GetActiveDesign -> a valid DboDesign
@@ -1063,7 +1063,7 @@ proc ::ccbx::parts {} {
                     # So this column CANNOT be the whole story when it reads
                     # >1, and that is the only honest thing to say about it
                     # until a live fixture produces the differing pair (the run
-                    # that would have was lost to the crash on 2026-08-01).
+                    # that would have was lost to a crash).
                     # DboPartInst inherits DboInstOccMapper, so the count is
                     # reachable on the very object this loop already holds; it
                     # takes NO arguments, unlike almost everything else here.
@@ -1188,7 +1188,7 @@ proc ::ccbx::pins {} {
 # hundred thousand rows or more that way on a large design, so it blows both
 # the row cap and the shared iteration budget long before the count appears,
 # and what comes back is a truncated table that looks like an answer.
-# Measured live on 2026-08-03 against a design of about a hundred pages and a
+# Measured live against a design of about a hundred pages and a
 # few thousand part instances, more than half of them small caps, where a few
 # large connector parts carry hundreds of pins EACH.  Walking every pin of
 # every part is the expensive path; walking the pins of only the parts that
@@ -1285,7 +1285,7 @@ proc ::ccbx::netparts {} {
         # the question while the answer is guaranteed to be "no rows" and turns
         # a COMPLETE, CORRECT COUNT into a hard error.
         #
-        # Measured live 2026-08-03 on Capture 17.2: that is not hypothetical.
+        # Measured live on Capture 17.2: that is not hypothetical.
         # This build sets DboState OK=0 on the advance that ENDS the view
         # iteration, with Message "ERROR(ORDBDLL-1022): At normal end of
         # iteration" -- exactly the case ::ccbx::next's header flags as

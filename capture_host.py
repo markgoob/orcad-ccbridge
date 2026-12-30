@@ -8,7 +8,7 @@ WHICH Capture install are we talking about?
   2. How do we start it, and how do we know it came up?
   3. When it stops answering, what does the modal dialog actually SAY?
 
-WHY "WHICH INSTALL" IS NOT A DETAIL.  Measured 2026-08-31 on a machine where
+WHY "WHICH INSTALL" IS NOT A DETAIL.  Measured on a machine where
 TWO installs are present,
 
     C:\\Cadence\\Cadence_SPB_17.2-2016     <- the one that was running
@@ -222,9 +222,9 @@ def running_pids() -> tuple:
 
     ON THE ANSI ENTRY POINTS, so nobody has to re-litigate it: kernel32 exports
     Process32First/Process32Next (ANSI) alongside the W pair -- both resolve on
-    this build, checked 2026-09-01 -- and PROCESSENTRY32 below is the matching
-    ANSI layout (szExeFile as c_char). Verified against Get-Process the same
-    day: identical PID. The A variant mangles non-ASCII image names, which does
+    this build (checked) -- and PROCESSENTRY32 below is the matching
+    ANSI layout (szExeFile as c_char). Verified against Get-Process:
+    identical PID. The A variant mangles non-ASCII image names, which does
     not reach "Capture.exe".
     """
     if not sys.platform.startswith("win"):
@@ -396,18 +396,18 @@ def click(hwnd: int, dialog_hwnd: int = 0, settle_s: float = 1.5) -> tuple:
     ★ WHAT settle_s IS FOR, AND THE FALSE NEGATIVE THAT PUT IT HERE.
     PostMessage is ASYNCHRONOUS.  The first version of this function posted
     BM_CLICK and asked whether the dialog had closed in the same breath, which
-    reports failure for every success.  Measured 2026-09-01 against a real
+    reports failure for every success.  Measured against a real
     ORCAP-1240 box on Capture 17.2, that misread was compounded by a second
     fact: dismissing an OrCAD dialog OPENS THE NEXT ONE (here, "... contains an
     incorrect path"), so the bridge stayed blocked after the first box really
     had closed.  Together those two looked exactly like "the click does not
     work".  It does.
 
-    BM_CLICK ALONE HAS BEEN SUFFICIENT EVERY TIME IT HAS BEEN MEASURED -- twice
-    on 2026-09-01, both reporting "dialog closed" without the fallback firing.
+    BM_CLICK ALONE HAS BEEN SUFFICIENT EVERY TIME IT HAS BEEN MEASURED -- twice,
+    both reporting "dialog closed" without the fallback firing.
 
-    THE WM_COMMAND FALLBACK IS ALSO MEASURED, not merely written.  On
-    2026-09-01 the BM_CLICK post was intercepted and swallowed (reported as
+    THE WM_COMMAND FALLBACK IS ALSO MEASURED, not merely written.  In
+    one run the BM_CLICK post was intercepted and swallowed (reported as
     sent, doing nothing) against a real ORCAP-1240 box, and WM_COMMAND closed
     it on its own.
 

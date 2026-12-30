@@ -2,13 +2,13 @@
 
 [← 回首頁](../README.md)
 
-日期標記（例如 `live 2026-08-01`）的意思見[驗證狀態](verification.md#證據等級)；app note 指 Cadence 的 Capture Tcl 應用說明。
+證據標記（例如 `live`）的意思見[驗證狀態](verification.md#證據等級)；app note 指 Cadence 的 Capture Tcl 應用說明。
 
 ![一次呼叫產生 SUMMARY 頁與每條電源網一組的電容頁](images/caparray.svg)
 
 圖裡的位置、編號與文字，取自產生器在離線替身上的實際輸出，只畫出頁面的局部；零件與接地符號是示意。
 
-`capbridge_caparray.tcl` 把 2026-08-03 量出來的建頁 recipe 包成一次呼叫。它不透過 MCP 工具
+`capbridge_caparray.tcl` 把量出來的建頁 recipe 包成一次呼叫。它不透過 MCP 工具
 註冊，用 `capture_eval` 送兩個 request：
 
 ```tcl
@@ -52,8 +52,8 @@ spec 是 `{netName refdesStart qty value ?footprint? ?type?}` 的列表，`type`
 畫布是 A1 橫式（33110 × 23386 mils）。`NewPage` 出來的頁預設是 1100 × 850 mils，內容放在頁界外
 時 ZoomAll 看起來像壞掉，其實是頁太小。
 
-⚠ 目前程式碼裡的每頁欄數與列數寫在 `capbridge_caparray.tcl` 開頭的註解。2026-08-03 live 驗過的
+⚠ 目前程式碼裡的每頁欄數與列數寫在 `capbridge_caparray.tcl` 開頭的註解。live 驗過的
 是較早的 5 欄 × 30 列格局：超過一頁的自動編號溢出成兩頁、數百顆混用 footprint 排成多欄多頁、
-四種 validation abort、`DeletePage` 清理，都在那次量過。
+四種 validation abort、`DeletePage` 清理，都是在那個格局下量的。
 
 完整簽名、坑與兩次讓 Capture 直接消失的寫法，在 `capture_cookbook(topic="caparray")`。

@@ -102,7 +102,7 @@ CIS_MODULES = [
 #
 # and that directory does not exist.  THE INSTALL DIRECTORY IS NAMED BY THE
 # INSTALLER, NOT BY THE RELEASE: a 17.2 tree lands in Cadence_SPB_17.2-2016.
-# Measured 2026-09-04 on a machine that carries both, each
+# Measured on a machine that carries both, each
 # holding all six modules this file reads:
 #
 #     C:\Cadence\Cadence_SPB_17.2-2016\tools\bin

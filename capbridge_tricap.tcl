@@ -26,7 +26,7 @@
 # are kept ASCII so neither can happen.  Chinese prose lives in the cookbook
 # module `tricap`, which Python reads as UTF-8.
 #
-# LIVE VERIFIED 2026-08-06 (Capture 17.2, a scratch design), twice:
+# LIVE VERIFIED (Capture 17.2, a scratch design), twice:
 #   1. hand-written form of this geometry -> one page with both part types,
 #      0 floating pins, both types on the SAME power net object and the SAME
 #      ground net object.
@@ -443,7 +443,7 @@ proc ::ccbt::mixarray {net spec {gndnet VSS} {expect ""} {tricaplib ""}} {
         set lastC [expr {[llength $colInfo] - 1}]
         # The horizontal trunk joins the columns. With one column it would start and
         # end at the same point: Capture 17.2 went down twice on single-column runs
-        # that drew it, and the same steps ran normally without it (2026-12-23). A
+        # that drew it, and the same steps ran normally without it. A
         # zero-length wire drawn on its own was not tested separately.
         if {$lastC > 0} {
             set xr [format %.2f [expr {(50 + $COLPITCH*$lastC)/100.0}]]
@@ -477,8 +477,8 @@ proc ::ccbt::mixarray {net spec {gndnet VSS} {expect ""} {tricaplib ""}} {
             set y [expr {$y + 0.25}]
         }
         # Mark again before this save. SaveDesign writes what is marked: without it
-        # the call answers OK=1 and the wires are not in the file (measured
-        # 2026-12-23: 0 of 10 wires on disk, all 10 with it).
+        # the call answers OK=1 and the wires are not in the file (measured:
+        # 0 of 10 wires on disk, all 10 with it).
         set okLib  [::ccbt::_tryState {$s MarkAllLibForSave $d}]
         set okSave [::ccbt::_tryState {$s SaveDesign $d}]
         if {!($okLib && $okSave)} { lappend saveBad "after wires" }

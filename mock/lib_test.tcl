@@ -263,7 +263,7 @@ proc dispatch {pSelf pMethod args} {
 # iternext can flip it.
 # DboState::Code is modelled because ::ccbx::next's END-OF-ITERATION test is
 # built on it, and a stub that answered "" for Code could not tell the fix from
-# its absence.  Measured live 2026-08-03 on Capture 17.2 and reproduced here:
+# its absence.  Measured live on Capture 17.2 and reproduced here:
 #     fresh / after a successful advance ... OK=1  Code=0
 #     a container advance at NORMAL EXHAUSTION  OK=0  Code=1022
 #     sGetNetName on an unconnected pin ....... OK=0  Code=1043
@@ -376,7 +376,7 @@ proc mkiter {pItems} {
 
 # gInfLimit is a TEST ARTEFACT, not API behaviour.  A real iterator whose
 # termination test never matches just keeps returning objects until the process
-# dies -- that is what pinned Capture's main thread on 2026-07-31.  Raising
+# dies -- that is what once pinned Capture's main thread.  Raising
 # here instead turns "the suite hangs forever" into "the suite fails and says
 # which loop was uncapped", which is the only way this case is runnable.
 set ::gInfCalls 0
@@ -422,7 +422,7 @@ proc iternext {pIt {pStatus ""}} {
             return [lindex $lItems 2]
         }
         ENDIT {
-            # THIS BUILD's normal exhaustion, measured live 2026-08-03: the
+            # THIS BUILD's normal exhaustion, measured live: the
             # advance that ends the walk returns NULL and writes a FAILED state
             # carrying Code 1022 "At normal end of iteration".  Indistinguishable
             # from FAILNULL by OK alone -- which is exactly why the library must
@@ -513,7 +513,7 @@ proc DboPortInst_sGetNetName {pPin pSt} {
     set lB [DboTclHelper_sMakeCString $::gData($pPin)]
     set lNet [dict get $::gData($pPin) net]
     set ::gCStr($lB) $lNet
-    # MEASURED live 2026-08-03: on an UNCONNECTED pin this getter writes
+    # MEASURED live: on an UNCONNECTED pin this getter writes
     # OK=0 / Code 1043 into the state it is handed.  Modelling that is the whole
     # point -- a stub that left the state alone could not fail a library that
     # hands its pin ITERATOR the same state, and that defect produced
@@ -999,7 +999,7 @@ rename __dtor_parked2 delete_DboWireAliasesIter
 array unset ::gLive
 
 puts "TEST 14a: GetActiveDesign NULL with a design OPEN falls back, and says so"
-# THE LIVE BUG THIS PINS DOWN (2026-08-01, Capture 17.2).
+# THE LIVE BUG THIS PINS DOWN (Capture 17.2).
 # DboSession::GetActiveDesign tracks the PROJECT MANAGER window, not "which
 # design is loaded".  With a schematic page as the active MDI child -- the
 # normal working state -- it returns NULL while GetActivePMDesign returns the
@@ -1663,7 +1663,7 @@ set ::gActiveDesign $dsn
 array unset ::gLive
 
 puts "TEST 21: an iterator that FAILS is not an iterator that is EMPTY"
-# FOUND LIVE 2026-08-01, IN CODE, BEFORE THE CRASH: every object-iterator site
+# FOUND LIVE, IN CODE, BEFORE THE CRASH: every object-iterator site
 # passed a DboState to Next<Thing> and then NEVER READ IT, so a NULL return
 # meant BOTH "no more items" and "the call failed". It was observed directly:
 # DboSchematic::NewPagesIter returned an iterator whose first NextPage gave NULL
@@ -1682,7 +1682,7 @@ puts "TEST 21: an iterator that FAILS is not an iterator that is EMPTY"
 #                    assertion below cannot check, because against the pre-fix
 #                    library the counter reports [n/a]. It was itself written
 #                    down wrong once -- as 23/22 -- which is exactly the trap
-#                    this whole block exists to close, so: measured 2026-08-01
+#                    this whole block exists to close, so: measured
 #                    by regex over an earlier copy of capbridge_lib.tcl,
 #                    22 bracketed [$var Next<Thing> ...] sites of which one is
 #                    NextEffectiveProp. Re-measure, do not copy.)
@@ -1781,7 +1781,7 @@ if {$lLibSrc ne ""} {
     }
     # Only meaningful for a library that HAS the helper; the pre-fix file
     # predates it entirely and would report 0 for a reason already covered.
-    # 25 -> 29 and 26 -> 30 when ::ccbx::netparts was added on 2026-08-03: it
+    # 25 -> 29 and 26 -> 30 when ::ccbx::netparts was added: it
     # opens four nested iterators of its own (views, pages, part insts, pins).
     # These numbers are meant to be edited when the library gains a walk -- what
     # they defend is that a NEW advance cannot be added without someone looking
@@ -2038,8 +2038,8 @@ set npFreeBefore $::gDoubleFree
 ok "nothing left live after netparts"     {[array size ::gLive] == 0}
 ok "no double free"                       {$::gDoubleFree == $npFreeBefore}
 
-# (i) THE BUG THIS VIEW SHIPPED WITH, caught on live Capture 17.2 on
-# 2026-08-03 and reproduced here.  This build sets DboState OK=0 on the advance
+# (i) THE BUG THIS VIEW SHIPPED WITH, caught on live Capture 17.2
+# and reproduced here.  This build sets DboState OK=0 on the advance
 # that ENDS a view iteration -- "ERROR(ORDBDLL-1022): At normal end of
 # iteration" -- which ::ccbx::next correctly reports as `fail`.  Every other
 # view has already emitted its rows by then, so ::ccbx::iterStop sees a
@@ -2084,7 +2084,7 @@ set ::gActiveDesign $npSaveDsn
 array unset ::gLive
 
 puts "TEST 23: end-of-iteration is not a failure, and the guard survives"
-# THE FIX THIS TEST EXISTS FOR.  Live 2026-08-03 measured that this build ends
+# THE FIX THIS TEST EXISTS FOR.  Measured live: this build ends
 # every container iteration by writing OK=0 / Code 1022 "At normal end of
 # iteration".  ::ccbx::next read that as `fail`, so EVERY view degraded on EVERY
 # real design and every note claimed rows were MISSING when none were -- a
@@ -2276,7 +2276,7 @@ set ::gStateUAF 0
 #
 # The stub does the whole job already: FAILNULL is NULL with OK=0 / Code 9999
 # (a genuine failure) and ENDIT is NULL with OK=0 / Code 1022 (this build's
-# NORMAL exhaustion, measured live 2026-08-03). Keeping both is the point --
+# NORMAL exhaustion, measured live). Keeping both is the point --
 # a fix that reads OK=0 as failure would turn every real design into an error,
 # and TEST 26b is what would catch that.
 set CAPGEN [file join [file dirname [info script]] .. capbridge_caparray.tcl]
@@ -2294,7 +2294,7 @@ proc capPage {pName pPartsIter} {
 
 set capSave $::gActiveDesign
 
-puts "\nTEST 26a: the FIRST NextPage returns NULL with OK=0 (observed 2026-08-01)"
+puts "\nTEST 26a: the FIRST NextPage returns NULL with OK=0 (observed live)"
 set ::gActiveDesign [capDesign [list FAILNULL 0 {}]]
 set capR [::ccbp::designinfo]
 ok "it does NOT answer 'pages 0'"      {![string match "*pages 0*" $capR]}
