@@ -1,59 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 392" width="960" height="392" role="img" aria-labelledby="t d" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC','Segoe UI',sans-serif">
 <title id="t">刪頁工具的流程</title>
 <desc id="d">備份、開設計並關掉頁面視窗、列出要刪的頁、在記憶體裡刪、逐頁比對、存檔、重開 Capture 從磁碟再比一次。前五步任何一步失敗都不存檔。dry run 在列出清單後結束。</desc>
-<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f5fbf"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a7f5a"/></marker></defs>
-<rect x="1" y="1" width="958" height="390" rx="12" fill="#ffffff" stroke="#d9e2ec"/>
-<rect x="22.0" y="92" width="118" height="112" rx="8" fill="#eef4ff" stroke="#1f5fbf" stroke-width="1.4"/>
-<text x="81.0" y="120" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">1  備份</text>
-<text x="81.0" y="156" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">複製 .DSN</text>
-<text x="81.0" y="176" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">並比對 md5</text>
-<line x1="141.0" y1="148" x2="152.4" y2="148" stroke="#52606d" stroke-width="1.6" marker-end="url(#ak)"/>
-<rect x="153.4" y="92" width="118" height="112" rx="8" fill="#eef4ff" stroke="#1f5fbf" stroke-width="1.4"/>
-<text x="212.4" y="120" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">2  開設計</text>
-<text x="212.4" y="156" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">關掉所有</text>
-<text x="212.4" y="176" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">頁面視窗</text>
-<line x1="272.4" y1="148" x2="283.8" y2="148" stroke="#52606d" stroke-width="1.6" marker-end="url(#ak)"/>
-<rect x="284.8" y="92" width="118" height="112" rx="8" fill="#eef4ff" stroke="#1f5fbf" stroke-width="1.4"/>
-<text x="343.8" y="120" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">3  列清單</text>
-<text x="343.8" y="156" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">哪些頁留、</text>
-<text x="343.8" y="176" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">哪些頁刪</text>
-<line x1="403.8" y1="148" x2="415.2" y2="148" stroke="#52606d" stroke-width="1.6" marker-end="url(#ak)"/>
-<rect x="416.2" y="92" width="118" height="112" rx="8" fill="#eef4ff" stroke="#1f5fbf" stroke-width="1.4"/>
-<text x="475.2" y="120" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">4  刪頁</text>
-<text x="475.2" y="156" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">只改記憶體，</text>
-<text x="475.2" y="176" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">還沒存檔</text>
-<line x1="535.2" y1="148" x2="546.6" y2="148" stroke="#52606d" stroke-width="1.6" marker-end="url(#ak)"/>
-<rect x="547.6" y="92" width="118" height="112" rx="8" fill="#eef4ff" stroke="#1f5fbf" stroke-width="1.4"/>
-<text x="606.6" y="120" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">5  逐頁比對</text>
-<text x="606.6" y="156" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">零件數與線數</text>
-<text x="606.6" y="176" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">要和刪前相同</text>
-<line x1="666.6" y1="148" x2="678.0" y2="148" stroke="#52606d" stroke-width="1.6" marker-end="url(#ak)"/>
-<rect x="679.0" y="92" width="118" height="112" rx="8" fill="#e9f7f1" stroke="#1a7f5a" stroke-width="1.4"/>
-<text x="738.0" y="120" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">6  存檔</text>
-<text x="738.0" y="156" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">確認磁碟上的</text>
-<text x="738.0" y="176" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">檔真的變了</text>
-<line x1="798.0" y1="148" x2="809.4" y2="148" stroke="#52606d" stroke-width="1.6" marker-end="url(#ak)"/>
-<rect x="810.4" y="92" width="118" height="112" rx="8" fill="#e9f7f1" stroke="#1a7f5a" stroke-width="1.4"/>
-<text x="869.4" y="120" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">7  從磁碟驗收</text>
-<text x="869.4" y="156" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">重開 Capture</text>
-<text x="869.4" y="176" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">再比一次</text>
-<path d="M22.0 76V66H665.6V76" fill="none" stroke="#1f5fbf" stroke-width="1.6"/>
-<text x="343.8" y="52" font-size="14" fill="#1f5fbf" text-anchor="middle" font-weight="600" xml:space="preserve">磁碟上的原檔不會被工具改寫</text>
-<path d="M679.0 76V66H928.4000000000001V76" fill="none" stroke="#1a7f5a" stroke-width="1.6"/>
-<text x="803.7" y="52" font-size="14" fill="#1a7f5a" text-anchor="middle" font-weight="600" xml:space="preserve">已存檔</text>
-<line x1="343.8" y1="206" x2="343.8" y2="244" stroke="#52606d" stroke-width="1.6" marker-end="url(#ak)" stroke-dasharray="5 4"/>
-<rect x="167.8" y="248" width="286" height="56" rx="8" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.4" stroke-dasharray="5 4"/>
-<text x="310.8" y="272" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">沒加 --commit（dry run）</text>
-<text x="310.8" y="292" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">跳過第 1 步，到這裡就結束，不刪頁</text>
-<path d="M475.20000000000005 206V226H606.6V206" fill="none" stroke="#b42318" stroke-width="1.6"/>
-<line x1="540.9000000000001" y1="226" x2="540.9000000000001" y2="244" stroke="#b42318" stroke-width="1.6" marker-end="url(#ar)"/>
-<rect x="465.20000000000005" y="248" width="250" height="56" rx="8" fill="#fdecea" stroke="#b42318" stroke-width="1.4"/>
-<text x="590.2" y="272" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">讀不到，或對不上</text>
-<text x="590.2" y="292" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">不存檔；Capture 問要不要存時選否</text>
-<line x1="869.4000000000001" y1="206" x2="869.4000000000001" y2="244" stroke="#9a6700" stroke-width="1.6"/>
-<rect x="752.4000000000001" y="248" width="176" height="56" rx="8" fill="#fff8e6" stroke="#9a6700" stroke-width="1.4"/>
-<text x="840.4000000000001" y="272" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">Capture 關不掉時</text>
-<text x="840.4000000000001" y="292" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">回報尚未從磁碟驗收</text>
-<text x="22" y="344" font-size="13" fill="#52606d" text-anchor="start" xml:space="preserve">第 6、7 步要加 --save 才會做。第 2～3 步有資料讀不到，或頁面視窗關不掉，一頁都不刪就中止。</text>
-<text x="22" y="366" font-size="13" fill="#52606d" text-anchor="start" xml:space="preserve">沒加 --keep-open 時，結束後會請 Capture 正常關閉，包括你原本開著、被它接上的那一個；dry run 也一樣。</text>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker></defs>
+<rect x="1" y="1" width="958" height="390" rx="12" fill="#fff" stroke="#000"/>
+<rect x="22.0" y="92" width="118" height="112" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="81.0" y="120" font-size="15" fill="#000" text-anchor="middle" font-weight="600" xml:space="preserve">1  備份</text>
+<text x="81.0" y="156" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">複製 .DSN</text>
+<text x="81.0" y="176" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">並比對 md5</text>
+<line x1="141.0" y1="148" x2="152.4" y2="148" stroke="#000" stroke-width="1.6" marker-end="url(#ak)"/>
+<rect x="153.4" y="92" width="118" height="112" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="212.4" y="120" font-size="15" fill="#000" text-anchor="middle" font-weight="600" xml:space="preserve">2  開設計</text>
+<text x="212.4" y="156" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">關掉所有</text>
+<text x="212.4" y="176" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">頁面視窗</text>
+<line x1="272.4" y1="148" x2="283.8" y2="148" stroke="#000" stroke-width="1.6" marker-end="url(#ak)"/>
+<rect x="284.8" y="92" width="118" height="112" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="343.8" y="120" font-size="15" fill="#000" text-anchor="middle" font-weight="600" xml:space="preserve">3  列清單</text>
+<text x="343.8" y="156" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">哪些頁留、</text>
+<text x="343.8" y="176" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">哪些頁刪</text>
+<line x1="403.8" y1="148" x2="415.2" y2="148" stroke="#000" stroke-width="1.6" marker-end="url(#ak)"/>
+<rect x="416.2" y="92" width="118" height="112" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="475.2" y="120" font-size="15" fill="#000" text-anchor="middle" font-weight="600" xml:space="preserve">4  刪頁</text>
+<text x="475.2" y="156" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">只改記憶體，</text>
+<text x="475.2" y="176" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">還沒存檔</text>
+<line x1="535.2" y1="148" x2="546.6" y2="148" stroke="#000" stroke-width="1.6" marker-end="url(#ak)"/>
+<rect x="547.6" y="92" width="118" height="112" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="606.6" y="120" font-size="15" fill="#000" text-anchor="middle" font-weight="600" xml:space="preserve">5  逐頁比對</text>
+<text x="606.6" y="156" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">零件數與線數</text>
+<text x="606.6" y="176" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">要和刪前相同</text>
+<line x1="666.6" y1="148" x2="678.0" y2="148" stroke="#000" stroke-width="1.6" marker-end="url(#ak)"/>
+<rect x="679.0" y="92" width="118" height="112" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="738.0" y="120" font-size="15" fill="#000" text-anchor="middle" font-weight="600" xml:space="preserve">6  存檔</text>
+<text x="738.0" y="156" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">確認磁碟上的</text>
+<text x="738.0" y="176" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">檔真的變了</text>
+<line x1="798.0" y1="148" x2="809.4" y2="148" stroke="#000" stroke-width="1.6" marker-end="url(#ak)"/>
+<rect x="810.4" y="92" width="118" height="112" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="869.4" y="120" font-size="15" fill="#000" text-anchor="middle" font-weight="600" xml:space="preserve">7  從磁碟驗收</text>
+<text x="869.4" y="156" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">重開 Capture</text>
+<text x="869.4" y="176" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">再比一次</text>
+<path d="M22.0 76V66H665.6V76" fill="none" stroke="#000" stroke-width="1.6"/>
+<text x="343.8" y="52" font-size="14" fill="#000" text-anchor="middle" font-weight="600" xml:space="preserve">磁碟上的原檔不會被工具改寫</text>
+<path d="M679.0 76V66H928.4000000000001V76" fill="none" stroke="#000" stroke-width="1.6"/>
+<text x="803.7" y="52" font-size="14" fill="#000" text-anchor="middle" font-weight="600" xml:space="preserve">已存檔</text>
+<line x1="343.8" y1="206" x2="343.8" y2="244" stroke="#000" stroke-width="1.6" marker-end="url(#ak)" stroke-dasharray="5 4"/>
+<rect x="167.8" y="248" width="286" height="56" rx="8" fill="#fff" stroke="#000" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="310.8" y="272" font-size="14" fill="#000" text-anchor="middle" font-weight="600" xml:space="preserve">沒加 --commit（dry run）</text>
+<text x="310.8" y="292" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">跳過第 1 步，到這裡就結束，不刪頁</text>
+<path d="M475.20000000000005 206V226H606.6V206" fill="none" stroke="#000" stroke-width="2.6"/>
+<line x1="540.9000000000001" y1="226" x2="540.9000000000001" y2="244" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
+<rect x="465.20000000000005" y="248" width="250" height="56" rx="8" fill="#fff" stroke="#000" stroke-width="2.6"/>
+<text x="590.2" y="272" font-size="14" fill="#000" text-anchor="middle" font-weight="600" xml:space="preserve">讀不到，或對不上</text>
+<text x="590.2" y="292" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">不存檔；Capture 問要不要存時選否</text>
+<line x1="869.4000000000001" y1="206" x2="869.4000000000001" y2="244" stroke="#000" stroke-width="1.6"/>
+<rect x="752.4000000000001" y="248" width="176" height="56" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="840.4000000000001" y="272" font-size="14" fill="#000" text-anchor="middle" font-weight="600" xml:space="preserve">Capture 關不掉時</text>
+<text x="840.4000000000001" y="292" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">回報尚未從磁碟驗收</text>
+<text x="22" y="344" font-size="13" fill="#000" text-anchor="start" xml:space="preserve">第 6、7 步要加 --save 才會做。第 2～3 步有資料讀不到，或頁面視窗關不掉，一頁都不刪就中止。</text>
+<text x="22" y="366" font-size="13" fill="#000" text-anchor="start" xml:space="preserve">沒加 --keep-open 時，結束後會請 Capture 正常關閉，包括你原本開著、被它接上的那一個；dry run 也一樣。</text>
 </svg>
