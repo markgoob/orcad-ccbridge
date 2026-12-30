@@ -196,8 +196,8 @@ print("\nTEST 7: the version string in shipping text matches the shipping librar
 # a live session, so a reader following the documentation would have stopped a
 # healthy bring-up.  Prose cannot be relied on to be re-read; an assertion can.
 #
-# Scope is the text a human or a model FOLLOWS: the README, the cookbook entry
-# point and the runtime modules.  vendor/ is excluded deliberately: it is
+# Scope is the text a human or a model FOLLOWS: the README, the pages under
+# guide/, the cookbook entry point and the runtime modules.  vendor/ is excluded deliberately: it is
 # Cadence's own text, which this project does not get to edit.  Only the fully
 # qualified `capbridge_lib/N` is scanned, because that is the form a reader
 # compares against the lib_version row; a bare `/3` in a sentence about history
@@ -210,6 +210,9 @@ check("::ccbx::version is readable out of capbridge_lib.tcl", bool(vm),
       "the proc did not match -- fix this regex before trusting the check below")
 shipping = vm.group(1) if vm else ""
 targets = [os.path.join(ROOT, "README.md"), os.path.join(ROOT, "cookbook.py")]
+targets += [os.path.join(ROOT, "guide", f)
+            for f in sorted(os.listdir(os.path.join(ROOT, "guide")))
+            if f.endswith(".md")]
 for sub in ("tools", "cookbook", "views"):
     d = os.path.join(MODULES, sub)
     if os.path.isdir(d):

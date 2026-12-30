@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-labelledby="t d" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC','Segoe UI',sans-serif">
+<title id="t">orcad-ccbridge 怎麼接起來</title>
+<desc id="d">Claude Code 經由 stdio 呼叫 mcp_server.py，mcp_server.py 經由本機 TCP 埠 9925 把 Tcl 送進執行中的 OrCAD Capture，由 capbridge.tcl 執行並回傳結果。啟動 Capture 與處理對話框直接透過 Windows，不經過 bridge。</desc>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f5fbf"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a7f5a"/></marker></defs>
+<rect x="1" y="1" width="958" height="328" rx="12" fill="#ffffff" stroke="#d9e2ec"/>
+<rect x="28" y="96" width="176" height="104" rx="8" fill="#eef4ff" stroke="#1f5fbf" stroke-width="1.4"/>
+<text x="116" y="140" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">Claude Code</text>
+<text x="116" y="166" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">你用一句話下指令</text>
+<rect x="318" y="96" width="200" height="104" rx="8" fill="#eef4ff" stroke="#1f5fbf" stroke-width="1.4"/>
+<text x="418" y="134" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">mcp_server.py</text>
+<text x="418" y="158" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">MCP server，11 個工具</text>
+<text x="418" y="178" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">只用 Python 標準函式庫</text>
+<rect x="640" y="34" width="292" height="228" rx="12" fill="#fbfcfd" stroke="#52606d" stroke-width="1.4"/>
+<text x="786" y="62" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">OrCAD Capture</text>
+<text x="786" y="82" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">你開著的那個 session</text>
+<rect x="664" y="104" width="244" height="60" rx="8" fill="#e9f7f1" stroke="#1a7f5a" stroke-width="1.4"/>
+<text x="786" y="130" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">capbridge.tcl</text>
+<text x="786" y="150" font-size="12.5" fill="#52606d" text-anchor="middle" xml:space="preserve">收到 Tcl 就執行，把結果送回</text>
+<rect x="664" y="196" width="244" height="48" rx="8" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.4"/>
+<text x="786" y="225" font-size="14" fill="#1f2933" text-anchor="middle" xml:space="preserve">開著的設計（.DSN）</text>
+<line x1="786" y1="166" x2="786" y2="193" stroke="#1a7f5a" stroke-width="1.8" marker-end="url(#ag)" marker-start="url(#ag)"/>
+<line x1="207" y1="148" x2="315" y2="148" stroke="#1f5fbf" stroke-width="2" marker-end="url(#ab)" marker-start="url(#ab)"/>
+<text x="261" y="138" font-size="13" fill="#52606d" text-anchor="middle" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">stdio</text>
+<line x1="521" y1="134" x2="661" y2="134" stroke="#1f5fbf" stroke-width="2" marker-end="url(#ab)" marker-start="url(#ab)"/>
+<text x="580" y="108" font-size="13" fill="#52606d" text-anchor="middle" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">TCP</text>
+<text x="580" y="124" font-size="12.5" fill="#52606d" text-anchor="middle" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">127.0.0.1:9925</text>
+<path d="M418 202 V282 H700 V265" fill="none" stroke="#52606d" stroke-width="1.6" marker-end="url(#ak)" stroke-dasharray="6 5"/>
+<text x="436" y="302" font-size="13" fill="#52606d" text-anchor="start" xml:space="preserve">啟動 Capture、處理對話框：直接透過 Windows，不經過 bridge</text>
+<rect x="318" y="22" width="200" height="46" rx="8" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="418" y="42" font-size="13" fill="#1f2933" text-anchor="middle" xml:space="preserve">API 索引、應用說明</text>
+<text x="418" y="59" font-size="12" fill="#52606d" text-anchor="middle" xml:space="preserve">選用，在你的電腦上產生</text>
+<line x1="418" y1="70" x2="418" y2="93" stroke="#52606d" stroke-width="1.4" marker-end="url(#ak)" stroke-dasharray="5 4"/>
+</svg>

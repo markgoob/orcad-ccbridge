@@ -825,7 +825,7 @@ proc drain {{pMs 300}} { after $pMs {set ::gTick 1} ; vwait ::gTick }
 
 # A bridge older than the connection cap has neither variable.  Reading one
 # directly aborts the suite before the total line, which is the outcome
-# README.md singles out as the worse one when a baseline is being driven -- so
+# guide/testing.md singles out as the worse one when a baseline is being driven -- so
 # absence is reported as a value that FAILS a check, and every comparison
 # below is a string comparison for that reason.
 proc ccbvar {pName} {

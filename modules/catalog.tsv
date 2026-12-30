@@ -1,9 +1,9 @@
 id	kind	path	title	summary	tags	sections	bytes
 session	cookbook	cookbook/session.md	接上 session、拿到「現在這個」design（★ GetActiveDesign 不可信）	接上 session、拿到「現在這個」design（★ GetActiveDesign 不可信）	recipe	Verified|Signatures|Code|Gotchas	8871
-inspect	cookbook	cookbook/inspect.md	用 capture_inspect 取代手寫 marshalling（建議首選）	用 captureinspect 取代手寫 marshalling（建議首選）	recipe	Verified|Signatures|Code|Gotchas	9461
+inspect	cookbook	cookbook/inspect.md	用 capture_inspect 取代手寫 marshalling（建議首選）	用 captureinspect 取代手寫 marshalling（建議首選）	recipe	Verified|Signatures|Code|Gotchas	9478
 netparts	cookbook	cookbook/netparts.md	數「某條 net 上有幾顆某 footprint 的零件」（capture_netparts）	數「某條 net 上有幾顆某 footprint 的零件」（capturenetparts）	recipe	Verified|Signatures|Code|Gotchas	5503
 discovery	cookbook	cookbook/discovery.md	不靠手冊，直接問這個 build 真正的簽名	不靠手冊，直接問這個 build 真正的簽名	recipe	Verified|Signatures|Code|Gotchas	1922
-useraction	cookbook	cookbook/useraction.md	user-action 指令（PlaceWire / PlacePart / SelectObject）與它們的前提	user-action 指令（PlaceWire / PlacePart / SelectObject）與它們的前提	recipe	Verified|Signatures|Code|Gotchas	20949
+useraction	cookbook	cookbook/useraction.md	user-action 指令（PlaceWire / PlacePart / SelectObject）與它們的前提	user-action 指令（PlaceWire / PlacePart / SelectObject）與它們的前提	recipe	Verified|Signatures|Code|Gotchas	20966
 gui	cookbook	cookbook/gui.md	★ 從行程外面驅動 Capture 視窗（弄出 schematic view、把 modal dialog 按掉）	★ 從行程外面驅動 Capture 視窗（弄出 schematic view、把 modal dialog 按掉）	recipe	Verified|Signatures|Code|Gotchas	15054
 create	cookbook	cookbook/create.md	純資料庫路徑建 design（不碰 GUI、不彈 dialog）	純資料庫路徑建 design（不碰 GUI、不彈 dialog）	recipe	Verified|Signatures|Code|Gotchas	7290
 props	cookbook	cookbook/props.md	讀寫 property（user / display / effective）	讀寫 property（user / display / effective）	recipe	Verified|Signatures|Code|Gotchas	7317

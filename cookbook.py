@@ -54,7 +54,7 @@ belief about a Dbo* call passes offline exactly as cleanly as a right one.
 Most of the 2026-08-01 protocol round (record escaping, the capture_command
 allow-list, the degraded status, the bounded socket reads) was still measured
 offline, in Cadence tclsh 8.6.0 and a stock CPython.  What remains unproven is
-listed in README〈沒有真機驗過的〉.
+listed in guide/verification.md〈沒有真機驗過的〉.
 
 The sharpest lesson of the live day is in `session`: capbridge shipped for a
 day answering `#status ok` with ZERO ROWS for every design-reading view, while
@@ -276,8 +276,8 @@ mcp_server 每次 `capture_inspect` 都把整個 helper library 重新推一遍
 （見 `inspect` 的坑）。**先量再修**，這一輪的教訓就是這個。
 
 ⚠ 仍然成立的部分：`cleanup_commands_missing` 只抓得到「名字不存在」，
-抓不到「名字存在但釋放錯東西」—— 後者要量記憶體，做法見 README
-〈還沒關掉的關卡〉第 2 條。
+抓不到「名字存在但釋放錯東西」—— 後者要量記憶體，做法見
+`guide/verification.md`〈還沒關掉的關卡〉第 2 條。
 離線測試也仍然**結構上**抓不到名字寫錯（stub 自己定義了它要呼叫的
 名字），所以這個 live 預檢是唯一便宜的把關。
 

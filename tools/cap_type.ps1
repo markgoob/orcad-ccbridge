@@ -1,5 +1,5 @@
 # cap_type.ps1 - an attempt to run a Tcl command in the OrCAD Capture Command
-# Window; it did not work reliably (see the README).
+# Window; it did not work reliably (see guide/gotchas.md).
 #
 # WARNING: this drives a REAL, running Capture. Without -ProcessId it picks the
 # first running Capture that has a main window, brings it to the foreground,

@@ -160,7 +160,7 @@ return "placed, not saved"
   `NO`（浮空 port）需要 state 是 OK 才成立，所以它會整片塌成 `unknown`；而那正是這個 view 存在的唯一理由。
   **好消息是它不會安靜**：回覆會是 `degraded`，每個受影響的 symbol 都有 note，而且 getter 回傳**真實物件**的 symbol 不受影響（非 NULL 直接算 `item`）。
   **要盯的形狀：一個真實失敗之後，後面每個 port 都 `unknown`、一個 `NO` 都沒有。**看到這個形狀，**不要下結論說這個設計沒有浮空 port** —— 先回報，那可能代表 state 是 sticky；如果是，`::ccbx::next` 就要改成每次呼叫前自己重設。
-  這已經**離線用刻意 sticky 的 stub 重現過**（`mock/lib_test.tcl` TEST 19d），**真機是不是這樣沒有量過**（量法見 README 的〈沒有真機驗過的〉）。
+  這已經**離線用刻意 sticky 的 stub 重現過**（`mock/lib_test.tcl` TEST 19d），**真機是不是這樣沒有量過**（量法見 `guide/verification.md` 的〈還沒關掉的關卡〉）。
 - ★★ **`SelectObject x y` 會選中「那個點上的所有東西」，接著 `Delete` 全刪。**live, 2026-08-01 的實際損害：想刪掉壓在導線上的 port，對著 hotspot `SelectObject 5.00 1.00 FALSE` → `GetSelectedObjects` 回 **2 個**（導線 + port），`Delete` 把**導線**刪掉了，五段變兩段。
   **要選到符號本身，對著它的 origin 點（那裡沒有導線），而且刪之前先用 `capture_inspect what=selection` 確認型別與名稱。**（對 origin 點選：`selected 1`、`type=Port name=PORT_C`，這時候刪才安全。）
 - ★★ **刪錯了可以救：Edit > Undo 走 bridge 有效。**沒有 Tcl 的 `Undo` 指令，但選單 command id **57643** 可以用 `SendMessage WM_COMMAND` 送。live, 2026-08-01：連送三次把誤刪的三段導線全部救回來（一次一段，每次之間用 `capture_inspect what=wires` 確認）。⚠ 但 `SetLocation` 這種**資料庫層**的改動不一定進 undo stack —— 沒驗過。⚠ 也不是每次都有效：`tricap` 2026-08-06 那次對 `PlacePart` 加 `PlaceWire` 的批次擺放送 Undo，數量完全沒變。送完一定要讀回確認。

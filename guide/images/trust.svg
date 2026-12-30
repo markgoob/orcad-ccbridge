@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 336" width="960" height="336" role="img" aria-labelledby="t d" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC','Segoe UI',sans-serif">
+<title id="t">哪些程式連得到 port 9925</title>
+<desc id="d">同一台電腦上的任何程式，不分 Windows 帳號，都能連到 127.0.0.1:9925，並以開 Capture 的人的身分執行任意 Tcl。網路上的其他電腦連不到。</desc>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f5fbf"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a7f5a"/></marker></defs>
+<rect x="1" y="1" width="958" height="334" rx="12" fill="#ffffff" stroke="#d9e2ec"/>
+<rect x="236" y="24" width="700" height="288" rx="12" fill="#fbfcfd" stroke="#52606d" stroke-width="1.4"/>
+<text x="256" y="50" font-size="15" fill="#1f2933" text-anchor="start" font-weight="600" xml:space="preserve">這台電腦</text>
+<rect x="256" y="70" width="254" height="58" rx="8" fill="#eef4ff" stroke="#1f5fbf" stroke-width="1.4"/>
+<text x="383" y="95" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">Claude Code 與 mcp_server.py</text>
+<text x="383" y="115" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">你要用的</text>
+<line x1="512" y1="99" x2="642" y2="166" stroke="#1f5fbf" stroke-width="1.8" marker-end="url(#ab)"/>
+<rect x="256" y="148" width="254" height="58" rx="8" fill="#fdecea" stroke="#b42318" stroke-width="1.4"/>
+<text x="383" y="173" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">你自己執行的其他程式</text>
+<text x="383" y="193" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">也連得到</text>
+<line x1="512" y1="177" x2="642" y2="177" stroke="#b42318" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="256" y="226" width="254" height="58" rx="8" fill="#fdecea" stroke="#b42318" stroke-width="1.4"/>
+<text x="383" y="251" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">其他 Windows 帳號、系統服務</text>
+<text x="383" y="271" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">也連得到</text>
+<line x1="512" y1="255" x2="642" y2="188" stroke="#b42318" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="646" y="122" width="270" height="110" rx="8" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="781" y="150" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">127.0.0.1:9925</text>
+<text x="781" y="176" font-size="15" fill="#b42318" text-anchor="middle" font-weight="600" xml:space="preserve">沒有任何認證</text>
+<text x="781" y="198" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">用開 Capture 的人的身分，</text>
+<text x="781" y="216" font-size="13" fill="#52606d" text-anchor="middle" xml:space="preserve">執行收到的任何 Tcl</text>
+<rect x="24" y="148" width="150" height="58" rx="8" fill="#f5f7fa" stroke="#9aa5b1" stroke-width="1.4"/>
+<text x="99" y="173" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">網路上的</text>
+<text x="99" y="193" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="600" xml:space="preserve">其他電腦</text>
+<line x1="176" y1="177" x2="222" y2="177" stroke="#52606d" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="214" y1="167" x2="234" y2="187" stroke="#b42318" stroke-width="2.6"/>
+<line x1="234" y1="167" x2="214" y2="187" stroke="#b42318" stroke-width="2.6"/>
+<text x="99" y="232" font-size="12.5" fill="#52606d" text-anchor="middle" xml:space="preserve">連不到：只綁在本機位址</text>
+</svg>

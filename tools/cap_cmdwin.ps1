@@ -1,5 +1,5 @@
 # cap_cmdwin.ps1 - an attempt to run a Tcl command in the OrCAD Capture Command
-# Window; it did not work reliably (see the README).
+# Window; it did not work reliably (see guide/gotchas.md).
 #
 # WARNING: this drives a REAL, running Capture. Without -ProcessId it picks the
 # first running Capture that has a main window, restores that window and brings
@@ -20,7 +20,7 @@
 #  * WM_SETTEXT is swallowed by Capture's subclass; EM_REPLACESEL, used here,
 #    updates the visible text only. cap_type.ps1 found that Enter then runs
 #    nothing. Both scripts are kept as records of attempts that did not work (see
-#    the README): do not rely on either one to run a command.
+#    guide/gotchas.md): do not rely on either one to run a command.
 #  * Enter cannot be faked with PostMessage/WM_COMMAND - Capture executes the
 #    line from PreTranslateMessage on real keyboard input, so the Enter key has
 #    to go through SendInput. That needs the frame foreground and the edit
