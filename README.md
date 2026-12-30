@@ -52,7 +52,7 @@ Capture 內建 Cadence 官方的 Tcl socket 伺服器，`capbridge.tcl`（以下
 git clone https://github.com/markgoob/orcad-ccbridge.git
 ```
 
-以下的 `<repo>` 換成你的 clone 位置，路徑一律用斜線，例如 `D:/tools/orcad-ccbridge`。程式只用 Python 標準函式庫，不必裝套件。
+以下的 `<repo>` 換成你的 clone 位置，路徑一律用斜線，例如 `<你的使用者資料夾>/mcp/orcad-ccbridge`。請 clone 到你自己的使用者資料夾底下：別的帳號改得了裡面的檔，就能用你的身分執行程式碼；磁碟根目錄底下新建的資料夾，預設同一台電腦的其他帳號也能修改。程式只用 Python 標準函式庫，不必裝套件。
 
 ### 2. 註冊 MCP server
 

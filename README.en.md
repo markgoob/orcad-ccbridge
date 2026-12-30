@@ -52,7 +52,7 @@ This is the shortest path. The [full installation guide](guide/install.md) cover
 git clone https://github.com/markgoob/orcad-ccbridge.git
 ```
 
-Below, replace `<repo>` with the location of your clone. Always use forward slashes in paths, for example `D:/tools/orcad-ccbridge`. The code uses only the Python standard library, so there are no packages to install.
+Below, replace `<repo>` with the location of your clone. Always use forward slashes in paths, for example `<your user folder>/mcp/orcad-ccbridge`. Clone it under your own user folder. Any account that can change these files can run code as you, and by default other accounts on the same PC can modify a new folder created at the root of a drive. The code uses only the Python standard library, so there are no packages to install.
 
 ### 2. Register the MCP server
 

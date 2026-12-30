@@ -138,7 +138,7 @@ def index_setup_hint() -> str:
             f"{RESTART_HINT}")
 
 DEFAULT_PROTOCOL = "2024-11-05"
-SERVER_INFO = {"name": "capture", "version": "0.1.0"}
+SERVER_INFO = {"name": "capture", "version": "0.1.1"}
 
 # Output caps.  A tool that dumps a 900 KB manual section destroys the session
 # it was meant to help.

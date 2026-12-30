@@ -14,8 +14,13 @@ git clone https://github.com/markgoob/orcad-ccbridge.git
 
 程式碼本身不需要你告訴它裝在哪。`capbridge.py`、`capbridgeInit.tcl` 與
 `mock/caparray_math_test.py` 都從自己的檔案位置推導（Python 用 `__file__`，Tcl 用
-`[info script]`），所以 clone 放哪裡都能跑。要寫實際路徑的只有三個進入點：`.mcp.json` 的
-`args`、在 Command Window 手動 `source` 的那一行，以及安裝樹裡的 shim。
+`[info script]`），所以 clone 放哪裡都能跑。
+
+請把它放在你自己的使用者資料夾底下：別的帳號改得了裡面的檔，就能用你的身分執行程式碼；磁碟根目錄
+底下新建的資料夾，預設同一台電腦的其他帳號也能修改。
+
+要寫實際路徑的只有三個進入點：`.mcp.json` 的 `args`、在 Command Window 手動 `source` 的那一行，
+以及安裝樹裡的 shim。
 
 ## 2. 註冊 MCP server
 
@@ -33,7 +38,7 @@ git clone https://github.com/markgoob/orcad-ccbridge.git
 `<python>` 要是直譯器的絕對路徑（測試時用的是 Python 3.13）。或 `claude mcp add capture -- python
 <repo>\mcp_server.py`。要重開 Claude Code 才生效。只用標準函式庫，沒有 venv、沒有 pip 步驟。
 
-JSON 裡的反斜線要寫成兩個；嫌麻煩就一律用斜線，例如 `D:/tools/orcad-ccbridge/mcp_server.py`。
+JSON 裡的反斜線要寫成兩個；嫌麻煩就一律用斜線，例如 `<你的使用者資料夾>/mcp/orcad-ccbridge/mcp_server.py`。
 
 `CAPBRIDGE_PORT` 覆蓋預設的 9925，只讀環境變數、不接受 per-call 參數，免得一個壞參數把 bridge
 指到別的本機服務。9925 被沒退乾淨的 Capture 佔住時，在 Capture 裡 `::ccb::start 9926`，然後在
