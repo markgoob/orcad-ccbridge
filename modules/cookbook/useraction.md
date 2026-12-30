@@ -9,7 +9,7 @@ tags: recipe
 
 ## Verified
 
-**實測通過 (live, TEST.opj)**：PlaceWire / PlacePort / PlacePart 三個都真的下去了，而且用 `capture_inspect` 讀得回來（座標、refdes、value、net 全對）；連通性也有傳播（五段 wire 加上零件 pin 1 都報同一個 net N00031，pin 2 正確地是空 net）。File > Save 也真的寫進磁碟了。另 實測通過 (live): 只開 Start Page 時 GetActivePage 丟 `RuntimeError Command Requires SchematicView`（可 catch，不會 crash）。下面 Code 的第 1、2 段先前跑過（live，17.2，測試設計；當時只換掉路徑）：第 1 段印出作用中的設計與頁名，第 2 段用私有 session 讀回 device 名字（`THERMISTOR` 是空字串）。現在多了幾個檢查：拿到空字串或 `NULL` 就報錯（`NextDevice` 除外：當成清單走完，沒有看它的狀態，中途讀取失敗時清單會少），device 超過 100 筆也報錯。加了檢查的這兩段後來又跑過（live，17.2，測試設計），結果相同；報錯的情況只在 tclsh 用替身測過，例外是下面讀 port hotspot 的範例：在沒有 port 的頁面上跑，回 Tcl 錯誤，Capture 沒有當掉。⚠ 第 3 段動手前的設計與頁面比對沒有在真機跑過；`PlaceWire` 那一行是 live 跑過的寫法，`PlacePart` 那一行現在改用 `::ua_pkg`、`::ua_dev` 變數，預設值代入後的參數和 live 跑過的相同；第 3 段在 `PlaceWire` 之前還會核對零件庫與 package 是不是第 2 段查過的那一組，這個核對只在 tclsh 用替身測過
+**實測通過 (live, TEST.opj)**：PlaceWire / PlacePort / PlacePart 三個都真的下去了，而且用 `capture_inspect` 讀得回來（座標、refdes、value、net 全對）；連通性也有傳播（五段 wire 加上零件 pin 1 都報同一個 net N00031，pin 2 正確地是空 net）。File > Save 也真的寫進磁碟了。另 實測通過 (live, 舊版通道 v1): 只開 Start Page 時 GetActivePage 丟 `RuntimeError Command Requires SchematicView`（可 catch，不會 crash）。下面 Code 的第 1、2 段先前跑過（live，17.2，測試設計；當時只換掉路徑）：第 1 段印出作用中的設計與頁名，第 2 段用私有 session 讀回 device 名字（`THERMISTOR` 是空字串）。現在多了幾個檢查：拿到空字串或 `NULL` 就報錯（`NextDevice` 除外：當成清單走完，沒有看它的狀態，中途讀取失敗時清單會少），device 超過 100 筆也報錯。加了檢查的這兩段後來又跑過（live，17.2，測試設計），結果相同；報錯的情況只在 tclsh 用替身測過，例外是下面讀 port hotspot 的範例：在沒有 port 的頁面上跑，回 Tcl 錯誤，Capture 沒有當掉。⚠ 第 3 段動手前的設計與頁面比對沒有在真機跑過；`PlaceWire` 那一行是 live 跑過的寫法，`PlacePart` 那一行現在改用 `::ua_pkg`、`::ua_dev` 變數，預設值代入後的參數和 live 跑過的相同；第 3 段在 `PlaceWire` 之前還會核對零件庫與 package 是不是第 2 段查過的那一組，這個核對只在 tclsh 用替身測過
 
 ## Signatures
 

@@ -1,6 +1,6 @@
 # orcad-ccbridge
 
-[繁體中文](README.md) · English
+[繁體中文](README.md) · English (the pages linked from here are in Traditional Chinese)
 
 Let Claude Code read and operate the OrCAD Capture running on your computer. Ask it how many capacitors are on a power net, have it build a full page of decoupling capacitors, or have it delete unwanted pages from a design.
 
@@ -110,8 +110,6 @@ These were run on Capture 17.2, and the results were read back and checked:
 For the environment, methods and full list, see [Verification status](guide/verification.md).
 
 ## Documentation
-
-The pages linked from here are in Traditional Chinese.
 
 | Page | Contents |
 |---|---|

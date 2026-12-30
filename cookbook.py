@@ -31,7 +31,9 @@ what each one covers is what the topic's own text says was run:
                        not, because the protocol was then rewritten to v2
                        (verb-checked frames, non-blocking reads, one request
                        per connection, a reentrancy refusal).
-    live               live over wire protocol v2.  The first of these sessions
+    live               measured in the real program.  Where the bridge was used, it
+                       spoke wire protocol v2; topics about other programs say
+                       what they ran in.  The first of these sessions
                        was Capture 17.2 with a test project open, through the
                        capture_* tools themselves.
                        THAT WAS THE FIRST TIME the tools completed round trips
@@ -421,7 +423,7 @@ def topics() -> str:
         "（涵蓋範圍以各 topic 寫的為準）：",
         "  live（舊版通道 v1）  在**已經不存在**的 session、wire protocol v1 上量的。"
         "Dbo* 的部分仍然成立，protocol 的部分不成立（之後改寫成 v2）。",
-        "  live  在 wire protocol v2 上量的。第一次是 Capture 17.2 加一個測試專案，"
+        "  live  在真的程式裡量的；有用到 bridge 的，走的是 wire protocol v2。第一次是 Capture 17.2 加一個測試專案，"
         "而且是**透過 capture_* 工具本身**跑的。",
         "  offline  在 Cadence tclsh 或 Python 上跑過，沒有進 Capture。"
         "語法、控制流程與 framing 成立，Dbo* 的語意沒有證明。",

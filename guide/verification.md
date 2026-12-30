@@ -71,7 +71,7 @@ stub 是照 app note 寫的，所以對真實 API 的誤解會被 stub 忠實重
   `ABORT`，設計不變。`TRI` 型別沒有測。
 * **刪頁**（live，17.2，測試設計）。`::ccbp::clearpages` 不帶 `expect`、給空白或給錯都回
   `ERR`，一頁都不刪；給對才刪掉全部頁面並存檔。`tools/page_filter.tcl` 照
-  `capture_cookbook(topic="pagedelete")` 的四段跑完，只刪掉不符合 pattern 的頁；重測過一次，
+  `capture_cookbook(topic="pagedelete")` 的四段跑完，只刪掉不符合 pattern 的頁；之後用當時的版本又跑過，
   打錯的 `-limit`、`-mark` 在刪除之前就報錯。之後第 1～3 段加的核對只用替身測過。
 * **`standalone/` 刪頁工具兩版**（live，17.2，測試設計）。正常情況存檔後重開 Capture，從磁碟
   驗收通過。接上既有的 Capture 而另有設計沒存檔時，兩版都不強制關閉、不清鎖檔，回報「已存檔，尚未從

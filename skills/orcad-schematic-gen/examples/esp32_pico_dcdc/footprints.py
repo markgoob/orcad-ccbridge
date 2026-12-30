@@ -17,8 +17,8 @@ SW = 0.15  # silk width
 SOURCES = {
     "qfn-48_h0p94_p0p50_ep": "ESP32-PICO Series Datasheet v1.5, Fig.16 PCB Land Pattern (p.59)",
     "vson-10_h1p00_p0p50_ep": "TI SLVS577E (TPS6120x), DRC0010J Example Board Layout",
-    "ant_3p20x1p60xh1p30_smd_2p": "Johanson 2450AT18A100E-AEC datasheet 12/22/2017, Mounting Considerations",
-    "ufl_2p60x3p00xh1p25_smd_3p": "Hirose U.FL series catalog Feb.1.2023 p.3, U.FL-R-SMT-1 Recommended PCB Mounting Pattern",
+    "ant_3p20x1p60xh1p30_smd_2p": "Johanson 2450AT18A100E-AEC datasheet, Mounting Considerations",
+    "ufl_2p60x3p00xh1p25_smd_3p": "Hirose U.FL series catalog p.3, U.FL-R-SMT-1 Recommended PCB Mounting Pattern",
 }
 
 
