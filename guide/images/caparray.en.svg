@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 868" width="960" height="868" role="img" aria-labelledby="t d" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC','Segoe UI',sans-serif">
+<title id="t">One call builds the whole set of capacitor pages</title>
+<desc id="d">Top left is the spec given to caparray, top right the SUMMARY page it builds. Below is part of the VDD_CORE page: three columns of capacitors, one value and package per column, with the thick power line on the left and the thin ground line on the right.</desc>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker></defs>
+<rect x="1" y="1" width="958" height="866" rx="12" fill="#fff" stroke="#000"/>
+<text x="28" y="38" font-size="15" fill="#000" text-anchor="start" font-weight="600" xml:space="preserve">The spec you give</text>
+<rect x="28" y="50" width="400" height="176" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="44" y="80" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">::ccbp::caparray {</text>
+<text x="44" y="105" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">    {VDD_CORE  C1   12  0.1u}</text>
+<text x="44" y="130" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">    {VDD_CORE  C13   8  0.01u}</text>
+<text x="44" y="155" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">    {VDD_CORE  C21   5  1u    C0402}</text>
+<text x="44" y="180" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">    {VDD_IO    C26   6  0.1u}</text>
+<text x="44" y="205" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">} C0201 VSS {…\MY_DESIGN.DSN}</text>
+<line x1="434" y1="138" x2="470" y2="138" stroke="#000" stroke-width="2.4" marker-end="url(#ab)"/>
+<text x="482" y="38" font-size="15" fill="#000" text-anchor="start" font-weight="600" xml:space="preserve">Page 1 it builds: SUMMARY</text>
+<rect x="482" y="50" width="450" height="266" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="502" y="78" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">SUMMARY  (2 nets, 31 caps)</text>
+<text x="502" y="103" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">VDD_CORE    total = 6.28u</text>
+<text x="502" y="128" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">|- C0201</text>
+<text x="502" y="153" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">  |- 0.1u x12 (C1~C12)</text>
+<text x="502" y="178" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">  |- 0.01u x8 (C13~C20)</text>
+<text x="502" y="203" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">|- C0402</text>
+<text x="502" y="228" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">  |- 1u x5 (C21~C25)</text>
+<text x="502" y="253" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">VDD_IO    total = 600n</text>
+<text x="502" y="278" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">|- C0201</text>
+<text x="502" y="303" font-size="14" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">  |- 0.1u x6 (C26~C31)</text>
+<text x="28" y="262" font-size="13.5" fill="#000" text-anchor="start" xml:space="preserve">One set of pages per power net, named after the net.</text>
+<text x="28" y="284" font-size="13.5" fill="#000" text-anchor="start" xml:space="preserve">One value and package per column, then the next column.</text>
+<text x="28" y="306" font-size="13.5" fill="#000" text-anchor="start" xml:space="preserve">Ports with the same name connect the pages.</text>
+<text x="932" y="356" font-size="13" fill="#000" text-anchor="end" xml:space="preserve">Page 3, VDD_IO, is drawn the same way</text>
+<text x="28" y="356" font-size="15" fill="#000" text-anchor="start" font-weight="600" xml:space="preserve">Page 2: VDD_CORE (part)</text>
+<rect x="28" y="368" width="904" height="476" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="83.32" y="400.3" font-size="16" fill="#000" text-anchor="start" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">VDD_CORE</text>
+<line x1="83.32" y1="471.8" x2="539.3199999999999" y2="471.8" stroke="#000" stroke-width="3.6"/>
+<line x1="83.32" y1="471.8" x2="83.32" y2="779.5999999999999" stroke="#000" stroke-width="3.6"/>
+<line x1="117.52" y1="506.0" x2="117.52" y2="813.8" stroke="#000" stroke-width="1.6"/>
+<line x1="311.32" y1="471.8" x2="311.32" y2="665.5999999999999" stroke="#000" stroke-width="3.6"/>
+<line x1="345.52" y1="506.0" x2="345.52" y2="699.8" stroke="#000" stroke-width="1.6"/>
+<line x1="539.3199999999999" y1="471.8" x2="539.3199999999999" y2="597.2" stroke="#000" stroke-width="3.6"/>
+<line x1="573.52" y1="506.0" x2="573.52" y2="631.4" stroke="#000" stroke-width="1.6"/>
+<line x1="83.32" y1="506.0" x2="97.41999999999999" y2="506.0" stroke="#000" stroke-width="1.2"/>
+<line x1="97.41999999999999" y1="499.0" x2="97.41999999999999" y2="513.0" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="499.0" x2="103.41999999999999" y2="513.0" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="506.0" x2="117.52" y2="506.0" stroke="#000" stroke-width="1.2"/>
+<text x="127.52" y="510.5" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C1  0.1u</text>
+<line x1="83.32" y1="528.8" x2="97.41999999999999" y2="528.8" stroke="#000" stroke-width="1.2"/>
+<line x1="97.41999999999999" y1="521.8" x2="97.41999999999999" y2="535.8" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="521.8" x2="103.41999999999999" y2="535.8" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="528.8" x2="117.52" y2="528.8" stroke="#000" stroke-width="1.2"/>
+<text x="127.52" y="533.3" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C2  0.1u</text>
+<line x1="83.32" y1="551.6" x2="97.41999999999999" y2="551.6" stroke="#000" stroke-width="1.2"/>
+<line x1="97.41999999999999" y1="544.6" x2="97.41999999999999" y2="558.6" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="544.6" x2="103.41999999999999" y2="558.6" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="551.6" x2="117.52" y2="551.6" stroke="#000" stroke-width="1.2"/>
+<text x="127.52" y="556.1" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C3  0.1u</text>
+<line x1="83.32" y1="574.4" x2="97.41999999999999" y2="574.4" stroke="#000" stroke-width="1.2"/>
+<line x1="97.41999999999999" y1="567.4" x2="97.41999999999999" y2="581.4" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="567.4" x2="103.41999999999999" y2="581.4" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="574.4" x2="117.52" y2="574.4" stroke="#000" stroke-width="1.2"/>
+<text x="127.52" y="578.9" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C4  0.1u</text>
+<line x1="83.32" y1="597.2" x2="97.41999999999999" y2="597.2" stroke="#000" stroke-width="1.2"/>
+<line x1="97.41999999999999" y1="590.2" x2="97.41999999999999" y2="604.2" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="590.2" x2="103.41999999999999" y2="604.2" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="597.2" x2="117.52" y2="597.2" stroke="#000" stroke-width="1.2"/>
+<text x="127.52" y="601.7" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C5  0.1u</text>
+<line x1="83.32" y1="620.0" x2="97.41999999999999" y2="620.0" stroke="#000" stroke-width="1.2"/>
+<line x1="97.41999999999999" y1="613.0" x2="97.41999999999999" y2="627.0" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="613.0" x2="103.41999999999999" y2="627.0" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="620.0" x2="117.52" y2="620.0" stroke="#000" stroke-width="1.2"/>
+<text x="127.52" y="624.5" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C6  0.1u</text>
+<line x1="83.32" y1="642.8" x2="97.41999999999999" y2="642.8" stroke="#000" stroke-width="1.2"/>
+<line x1="97.41999999999999" y1="635.8" x2="97.41999999999999" y2="649.8" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="635.8" x2="103.41999999999999" y2="649.8" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="642.8" x2="117.52" y2="642.8" stroke="#000" stroke-width="1.2"/>
+<text x="127.52" y="647.3" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C7  0.1u</text>
+<line x1="83.32" y1="665.5999999999999" x2="97.41999999999999" y2="665.5999999999999" stroke="#000" stroke-width="1.2"/>
+<line x1="97.41999999999999" y1="658.5999999999999" x2="97.41999999999999" y2="672.5999999999999" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="658.5999999999999" x2="103.41999999999999" y2="672.5999999999999" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="665.5999999999999" x2="117.52" y2="665.5999999999999" stroke="#000" stroke-width="1.2"/>
+<text x="127.52" y="670.0999999999999" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C8  0.1u</text>
+<line x1="83.32" y1="688.4" x2="97.41999999999999" y2="688.4" stroke="#000" stroke-width="1.2"/>
+<line x1="97.41999999999999" y1="681.4" x2="97.41999999999999" y2="695.4" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="681.4" x2="103.41999999999999" y2="695.4" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="688.4" x2="117.52" y2="688.4" stroke="#000" stroke-width="1.2"/>
+<text x="127.52" y="692.9" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C9  0.1u</text>
+<line x1="83.32" y1="711.2" x2="97.41999999999999" y2="711.2" stroke="#000" stroke-width="1.2"/>
+<line x1="97.41999999999999" y1="704.2" x2="97.41999999999999" y2="718.2" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="704.2" x2="103.41999999999999" y2="718.2" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="711.2" x2="117.52" y2="711.2" stroke="#000" stroke-width="1.2"/>
+<text x="127.52" y="715.7" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C10  0.1u</text>
+<line x1="83.32" y1="756.8" x2="97.41999999999999" y2="756.8" stroke="#000" stroke-width="1.2"/>
+<line x1="97.41999999999999" y1="749.8" x2="97.41999999999999" y2="763.8" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="749.8" x2="103.41999999999999" y2="763.8" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="756.8" x2="117.52" y2="756.8" stroke="#000" stroke-width="1.2"/>
+<text x="127.52" y="761.3" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C11  0.1u</text>
+<line x1="83.32" y1="779.5999999999999" x2="97.41999999999999" y2="779.5999999999999" stroke="#000" stroke-width="1.2"/>
+<line x1="97.41999999999999" y1="772.5999999999999" x2="97.41999999999999" y2="786.5999999999999" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="772.5999999999999" x2="103.41999999999999" y2="786.5999999999999" stroke="#000" stroke-width="2"/>
+<line x1="103.41999999999999" y1="779.5999999999999" x2="117.52" y2="779.5999999999999" stroke="#000" stroke-width="1.2"/>
+<text x="127.52" y="784.0999999999999" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C12  0.1u</text>
+<line x1="311.32" y1="506.0" x2="325.41999999999996" y2="506.0" stroke="#000" stroke-width="1.2"/>
+<line x1="325.41999999999996" y1="499.0" x2="325.41999999999996" y2="513.0" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="499.0" x2="331.41999999999996" y2="513.0" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="506.0" x2="345.52" y2="506.0" stroke="#000" stroke-width="1.2"/>
+<text x="355.52" y="510.5" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C13  0.01u</text>
+<line x1="311.32" y1="528.8" x2="325.41999999999996" y2="528.8" stroke="#000" stroke-width="1.2"/>
+<line x1="325.41999999999996" y1="521.8" x2="325.41999999999996" y2="535.8" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="521.8" x2="331.41999999999996" y2="535.8" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="528.8" x2="345.52" y2="528.8" stroke="#000" stroke-width="1.2"/>
+<text x="355.52" y="533.3" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C14  0.01u</text>
+<line x1="311.32" y1="551.6" x2="325.41999999999996" y2="551.6" stroke="#000" stroke-width="1.2"/>
+<line x1="325.41999999999996" y1="544.6" x2="325.41999999999996" y2="558.6" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="544.6" x2="331.41999999999996" y2="558.6" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="551.6" x2="345.52" y2="551.6" stroke="#000" stroke-width="1.2"/>
+<text x="355.52" y="556.1" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C15  0.01u</text>
+<line x1="311.32" y1="574.4" x2="325.41999999999996" y2="574.4" stroke="#000" stroke-width="1.2"/>
+<line x1="325.41999999999996" y1="567.4" x2="325.41999999999996" y2="581.4" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="567.4" x2="331.41999999999996" y2="581.4" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="574.4" x2="345.52" y2="574.4" stroke="#000" stroke-width="1.2"/>
+<text x="355.52" y="578.9" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C16  0.01u</text>
+<line x1="311.32" y1="597.2" x2="325.41999999999996" y2="597.2" stroke="#000" stroke-width="1.2"/>
+<line x1="325.41999999999996" y1="590.2" x2="325.41999999999996" y2="604.2" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="590.2" x2="331.41999999999996" y2="604.2" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="597.2" x2="345.52" y2="597.2" stroke="#000" stroke-width="1.2"/>
+<text x="355.52" y="601.7" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C17  0.01u</text>
+<line x1="311.32" y1="620.0" x2="325.41999999999996" y2="620.0" stroke="#000" stroke-width="1.2"/>
+<line x1="325.41999999999996" y1="613.0" x2="325.41999999999996" y2="627.0" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="613.0" x2="331.41999999999996" y2="627.0" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="620.0" x2="345.52" y2="620.0" stroke="#000" stroke-width="1.2"/>
+<text x="355.52" y="624.5" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C18  0.01u</text>
+<line x1="311.32" y1="642.8" x2="325.41999999999996" y2="642.8" stroke="#000" stroke-width="1.2"/>
+<line x1="325.41999999999996" y1="635.8" x2="325.41999999999996" y2="649.8" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="635.8" x2="331.41999999999996" y2="649.8" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="642.8" x2="345.52" y2="642.8" stroke="#000" stroke-width="1.2"/>
+<text x="355.52" y="647.3" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C19  0.01u</text>
+<line x1="311.32" y1="665.5999999999999" x2="325.41999999999996" y2="665.5999999999999" stroke="#000" stroke-width="1.2"/>
+<line x1="325.41999999999996" y1="658.5999999999999" x2="325.41999999999996" y2="672.5999999999999" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="658.5999999999999" x2="331.41999999999996" y2="672.5999999999999" stroke="#000" stroke-width="2"/>
+<line x1="331.41999999999996" y1="665.5999999999999" x2="345.52" y2="665.5999999999999" stroke="#000" stroke-width="1.2"/>
+<text x="355.52" y="670.0999999999999" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C20  0.01u</text>
+<line x1="539.3199999999999" y1="506.0" x2="553.42" y2="506.0" stroke="#000" stroke-width="1.2"/>
+<line x1="553.42" y1="499.0" x2="553.42" y2="513.0" stroke="#000" stroke-width="2"/>
+<line x1="559.42" y1="499.0" x2="559.42" y2="513.0" stroke="#000" stroke-width="2"/>
+<line x1="559.42" y1="506.0" x2="573.52" y2="506.0" stroke="#000" stroke-width="1.2"/>
+<text x="583.52" y="510.5" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C21  1u</text>
+<line x1="539.3199999999999" y1="528.8" x2="553.42" y2="528.8" stroke="#000" stroke-width="1.2"/>
+<line x1="553.42" y1="521.8" x2="553.42" y2="535.8" stroke="#000" stroke-width="2"/>
+<line x1="559.42" y1="521.8" x2="559.42" y2="535.8" stroke="#000" stroke-width="2"/>
+<line x1="559.42" y1="528.8" x2="573.52" y2="528.8" stroke="#000" stroke-width="1.2"/>
+<text x="583.52" y="533.3" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C22  1u</text>
+<line x1="539.3199999999999" y1="551.6" x2="553.42" y2="551.6" stroke="#000" stroke-width="1.2"/>
+<line x1="553.42" y1="544.6" x2="553.42" y2="558.6" stroke="#000" stroke-width="2"/>
+<line x1="559.42" y1="544.6" x2="559.42" y2="558.6" stroke="#000" stroke-width="2"/>
+<line x1="559.42" y1="551.6" x2="573.52" y2="551.6" stroke="#000" stroke-width="1.2"/>
+<text x="583.52" y="556.1" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C23  1u</text>
+<line x1="539.3199999999999" y1="574.4" x2="553.42" y2="574.4" stroke="#000" stroke-width="1.2"/>
+<line x1="553.42" y1="567.4" x2="553.42" y2="581.4" stroke="#000" stroke-width="2"/>
+<line x1="559.42" y1="567.4" x2="559.42" y2="581.4" stroke="#000" stroke-width="2"/>
+<line x1="559.42" y1="574.4" x2="573.52" y2="574.4" stroke="#000" stroke-width="1.2"/>
+<text x="583.52" y="578.9" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C24  1u</text>
+<line x1="539.3199999999999" y1="597.2" x2="553.42" y2="597.2" stroke="#000" stroke-width="1.2"/>
+<line x1="553.42" y1="590.2" x2="553.42" y2="604.2" stroke="#000" stroke-width="2"/>
+<line x1="559.42" y1="590.2" x2="559.42" y2="604.2" stroke="#000" stroke-width="2"/>
+<line x1="559.42" y1="597.2" x2="573.52" y2="597.2" stroke="#000" stroke-width="1.2"/>
+<text x="583.52" y="601.7" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">C25  1u</text>
+<line x1="106.52" y1="816.8" x2="128.51999999999998" y2="816.8" stroke="#000" stroke-width="1.6"/>
+<line x1="110.52" y1="821.3" x2="124.52" y2="821.3" stroke="#000" stroke-width="1.6"/>
+<line x1="114.52" y1="825.8" x2="120.52" y2="825.8" stroke="#000" stroke-width="1.6"/>
+<text x="134.51999999999998" y="826.8" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">VSS</text>
+<line x1="334.52" y1="702.8" x2="356.52" y2="702.8" stroke="#000" stroke-width="1.6"/>
+<line x1="338.52" y1="707.3" x2="352.52" y2="707.3" stroke="#000" stroke-width="1.6"/>
+<line x1="342.52" y1="711.8" x2="348.52" y2="711.8" stroke="#000" stroke-width="1.6"/>
+<text x="362.52" y="712.8" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">VSS</text>
+<line x1="562.52" y1="634.4" x2="584.52" y2="634.4" stroke="#000" stroke-width="1.6"/>
+<line x1="566.52" y1="638.9" x2="580.52" y2="638.9" stroke="#000" stroke-width="1.6"/>
+<line x1="570.52" y1="643.4" x2="576.52" y2="643.4" stroke="#000" stroke-width="1.6"/>
+<text x="590.52" y="644.4" font-size="12.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">VSS</text>
+<path d="M47.12 463.8h22l14.199999999999996 8l-14.199999999999996 8h-22z" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<line x1="664.7199999999999" y1="384" x2="664.7199999999999" y2="830" stroke="#000" stroke-width="1.4" stroke-dasharray="3 6"/>
+<text x="678.7199999999999" y="404" font-size="13" fill="#000" text-anchor="start" xml:space="preserve">Totals in the top right corner</text>
+<text x="678.7199999999999" y="434" font-size="13.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">0.1u (C0201) x12 (C1-C12)</text>
+<text x="678.7199999999999" y="459" font-size="13.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">0.01u (C0201) x8 (C13-C20)</text>
+<text x="678.7199999999999" y="484" font-size="13.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">1u (C0402) x5 (C21-C25)</text>
+<text x="678.7199999999999" y="509" font-size="13.5" fill="#000" text-anchor="start" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">TOTAL x25</text>
+<line x1="678.7199999999999" y1="562" x2="708.7199999999999" y2="562" stroke="#000" stroke-width="3.6"/>
+<text x="718.7199999999999" y="567" font-size="13" fill="#000" text-anchor="start" xml:space="preserve">Power line (thick)</text>
+<line x1="678.7199999999999" y1="590" x2="708.7199999999999" y2="590" stroke="#000" stroke-width="1.6"/>
+<text x="718.7199999999999" y="595" font-size="13" fill="#000" text-anchor="start" xml:space="preserve">Ground line (thin)</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-labelledby="t d" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC','Segoe UI',sans-serif">
+<title id="t">How orcad-ccbridge connects</title>
+<desc id="d">Claude Code calls mcp_server.py over stdio. mcp_server.py sends Tcl through local TCP port 9925 into the running OrCAD Capture, where capbridge.tcl runs it and returns the result. Starting Capture and handling dialogs go directly through Windows, not through the bridge.</desc>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker></defs>
+<rect x="1" y="1" width="958" height="328" rx="12" fill="#fff" stroke="#000"/>
+<rect x="28" y="96" width="176" height="104" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="116" y="140" font-size="18" fill="#000" text-anchor="middle" font-weight="600" xml:space="preserve">Claude Code</text>
+<text x="116" y="166" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">You ask in plain words</text>
+<rect x="318" y="96" width="200" height="104" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="418" y="134" font-size="17" fill="#000" text-anchor="middle" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">mcp_server.py</text>
+<text x="418" y="158" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">MCP server, 11 tools</text>
+<text x="418" y="178" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">Python standard library only</text>
+<rect x="640" y="34" width="292" height="228" rx="12" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<text x="786" y="62" font-size="18" fill="#000" text-anchor="middle" font-weight="600" xml:space="preserve">OrCAD Capture</text>
+<text x="786" y="82" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">The session you have open</text>
+<rect x="664" y="104" width="244" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="786" y="130" font-size="16" fill="#000" text-anchor="middle" font-weight="600" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">capbridge.tcl</text>
+<text x="786" y="150" font-size="12.5" fill="#000" text-anchor="middle" xml:space="preserve">Runs the Tcl, returns the result</text>
+<rect x="664" y="196" width="244" height="48" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="786" y="225" font-size="14" fill="#000" text-anchor="middle" xml:space="preserve">Open design (.DSN)</text>
+<line x1="786" y1="166" x2="786" y2="193" stroke="#000" stroke-width="1.8" marker-end="url(#ag)" marker-start="url(#ag)"/>
+<line x1="207" y1="148" x2="315" y2="148" stroke="#000" stroke-width="2" marker-end="url(#ab)" marker-start="url(#ab)"/>
+<text x="261" y="138" font-size="13" fill="#000" text-anchor="middle" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">stdio</text>
+<line x1="521" y1="134" x2="661" y2="134" stroke="#000" stroke-width="2" marker-end="url(#ab)" marker-start="url(#ab)"/>
+<text x="580" y="108" font-size="13" fill="#000" text-anchor="middle" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">TCP</text>
+<text x="580" y="124" font-size="12.5" fill="#000" text-anchor="middle" font-family="Consolas,'SFMono-Regular',Menlo,monospace" xml:space="preserve">127.0.0.1:9925</text>
+<path d="M418 202 V282 H700 V265" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#ak)" stroke-dasharray="6 5"/>
+<text x="436" y="302" font-size="13" fill="#000" text-anchor="start" xml:space="preserve">Starting Capture, handling dialogs: through Windows, not the bridge</text>
+<rect x="318" y="22" width="200" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="418" y="42" font-size="13" fill="#000" text-anchor="middle" xml:space="preserve">API index, application note</text>
+<text x="418" y="59" font-size="12" fill="#000" text-anchor="middle" xml:space="preserve">Optional, built on your computer</text>
+<line x1="418" y1="70" x2="418" y2="93" stroke="#000" stroke-width="1.4" marker-end="url(#ak)" stroke-dasharray="5 4"/>
+</svg>

@@ -1,5 +1,7 @@
 # orcad-ccbridge
 
+繁體中文 · [English](README.en.md)
+
 讓 Claude Code 讀取和操作你電腦上正在執行的 OrCAD Capture。你可以問它某條電源網上有幾顆電容、請它建一整頁去耦電容，或把不要的頁從設計裡刪掉。
 
 適合用 OrCAD Capture 畫電路圖、也在用 Claude Code 的工程師。需要 Windows、OrCAD Capture 和 Python；實測環境是 Capture 17.2 與 Python 3.13。
