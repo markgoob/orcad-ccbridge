@@ -13,6 +13,16 @@ names) contain Cadence material. They are not part of this product and are
 not covered by its license. Neither are the designs that a user opens or
 creates with it.
 
+guide/commands describes user-action Tcl commands of OrCAD Capture. The
+command names belong to the Cadence programming interface and are used to
+document interoperability. The explanations and examples were written for this
+project; they are not Cadence documentation and do not reproduce it.
+
+Short Cadence message and dialog texts quoted in tests and documentation (for
+example the ORCAP-36018 message in mock/fake_pstswp.py) are reproduced only to
+test and document interoperability. They remain the property of Cadence Design
+Systems, Inc. and are not licensed under the Apache License.
+
 Cadence, Allegro, OrCAD, PSpice and Sigrity are trademarks or registered
 trademarks of Cadence Design Systems, Inc.
 Espressif and ESP32 are trademarks or registered trademarks of Espressif

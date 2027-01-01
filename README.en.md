@@ -18,7 +18,7 @@ Capture has a built-in official Tcl socket server from Cadence. `capbridge.tcl` 
 | Read parts, pins, connections and pages | `capture_inspect` |
 | Build a full page of decoupling capacitors, numbered automatically and connected to power and ground | [`::ccbp::caparray`](guide/caparray.md) |
 | Delete pages in a batch by page name, then save and check the result by rereading it from disk | [`standalone/page-tool/`](standalone/page-tool/README.md) (Python); there is also a [VB.NET version](standalone/page-tool-vbnet/README.md) |
-| Look up Capture's Tcl commands and parameters | `capture_api`, `capture_doc` (do installation step 5 first) |
+| Look up Capture's Tcl commands and parameters | [Reference for 220 commands](guide/commands/README.md) (in Chinese); for database methods, `capture_api` and `capture_doc` (do installation step 5 first) |
 | Generate a complete design and BOM from a Python spec (Capture 17.2), and export a PDF (also needs 25.1) | [`skills/orcad-schematic-gen/`](skills/orcad-schematic-gen/SKILL.md). ⚠ The flow force-quits every running Capture 17.2, without asking and without saving |
 
 There are 11 tools. Ask Claude for what you want in one sentence; you do not need to memorize the names. The full list is in [Tools](guide/tools.md).
@@ -85,10 +85,14 @@ Say to Claude: "Check the connection with capture_status, then read the summary 
 
 ### 5. Local Cadence material (optional)
 
-The tools that look up Tcl commands need data that you prepare yourself. This repo does not include Cadence documents:
+This repo does not include Cadence documents. To use all the features of `capture_api`, `capture_doc`, `capture_guide` and `capture_command`, first run these commands in the repo root, in this order:
 
-- `capture_api`: build the index on your computer from your Capture installation.
-- `capture_doc`, `capture_guide`, `capture_command`: these also need Cadence's Capture Tcl application note. You have to convert it to Markdown yourself; the repo does not include a conversion tool.
+```bash
+python appnote_convert.py
+python indexer.py --stats
+```
+
+The first command converts the Tcl application note PDF that ships with Capture to Markdown; the second builds the index. If more than one version of Capture is installed, specify it in the second command, for example with `--release 17.2`. Restart Claude Code afterwards.
 
 The files you generate contain Cadence content. You must not commit or distribute them. For instructions, see [installation step 5](guide/install.md#5-本機的-cadence-材料).
 
@@ -115,6 +119,7 @@ For the environment, methods and full list, see [Verification status](guide/veri
 |---|---|
 | [Installation](guide/install.md) | Full steps, changing the port, autoload, options for building the index |
 | [Tools](guide/tools.md) | The 11 tools, return formats, what `modules/` is for |
+| [Command reference](guide/commands/README.md) | Syntax, purpose and examples for 220 user-action Tcl commands (in Chinese) |
 | [Capacitor page generator](guide/caparray.md) | Spec and rules for `::ccbp::caparray` |
 | [Known problems and limits](guide/gotchas.md) | Six things to know before you start, and what to do when the bridge does not reply |
 | [Security and data](guide/security.md) | Risks of port 9925, which files must not be distributed, what content is sent to the model |

@@ -45,6 +45,7 @@ $tclsh = 'C:\Cadence\SPB_17.2\tools\bin\tclsh.exe'   # 換成你的 Cadence 安�
 <python> <repo>\mock\libdir_test.py         # ::ccbp::libDir 挑到哪一個 release 的 Discrete.olb
 <python> <repo>\mock\tricap_test.py         # capbridge_tricap.tcl 的驗證區塊
 <python> <repo>\mock\indexer_test.py        # indexer.py：app note 解析、換行宣告、挑 install、寫入守衛
+<python> <repo>\mock\appnote_convert_test.py # appnote_convert.py：章節標題、附錄檢查、挑 PDF、不蓋掉既有的檔
 <python> <repo>\mock\caparray_refdes_test.py # refdes 文法：帶底線前綴的 refdes（例如 A_C56）怎麼拆
 ```
 

@@ -14,10 +14,12 @@
 | `capbridge_caparray.tcl` | `::ccbp::caparray`，電容陣列產生器。不經 MCP 註冊，用 `capture_eval` 手動 source |
 | `capbridge_tricap.tcl` | `::ccbt::mixarray`，把 2 pin 電容與 4 pad 饋通電容排在同一條電源網上。兩者的 rail 間距不同（30 對 100），不能共用欄位幾何，所以每筆 spec 各佔自己的欄。要先 source `capbridge_caparray.tcl`，不然一律 `ABORT`；零件庫、package 或符號缺任何一項，也會在建立頁面之前 `ABORT`。饋通電容的符號庫 `TRI_CAP.OLB` 不隨 repo 提供，要用 `TRI` 型別得自己建一個放在這個檔旁邊，建法見 `capture_cookbook(topic="libpart")` |
 | `capbridgeInit.tcl` | autoload 掛勾。安裝樹裡放的是指向它的 shim |
+| `appnote_convert.py` | 在本機把 Capture 安裝裡的 Tcl 應用說明 PDF 轉成 `docs/` 底下的 Markdown（見[安裝第 5 步](install.md#5-本機的-cadence-材料)） |
 | `indexer.py` | 在本機產生 `api_index.json`（見[安裝第 5 步](install.md#5-本機的-cadence-材料)） |
 | `cookbook.py` | `capture_cookbook` 的進入點：`basics` topic 寫在裡面，其餘 recipe 從 `modules/cookbook/` 載入 |
 | `modules_io.py` | module 檔案格式的讀與寫，兩個方向放在同一個檔，讓來回轉換測試有意義 |
 | `modules_build.py` | 重建 `catalog.tsv` 與 `index.md`，並在本機轉出 `modules/vendor/`。也能重寫 `modules/` 現有的模組，但遺失的 tools 與 cookbook 建不回來（見[安裝第 5 步](install.md#5-本機的-cadence-材料)） |
+| `guide/commands/` | [220 個 user action 指令的參考](commands/README.md)，說明與範例是本專案自己寫的 |
 | `modules/` | 執行期真實來源，見[工具](tools.md#modules-是執行期的真實來源) |
 | `mock/` | 離線 suite，見[測試](testing.md) |
 | `tools/*.ps1` | 幾類，不要混著讀。⚠ 對象都是執行中的 Capture 視窗，每一支會動到什麼、有哪些限制，寫在各自的檔頭，用之前先讀。`capdlg.ps1` / `capmdi.ps1` / `capmenu.ps1` / `captree.ps1` 是能用的行程外 Win32 工具，分別讀寫對話框、MDI 子視窗、選單 id 與 Project Manager 樹；`capclosepages.ps1` 關掉開著的頁面視窗並等它們真的關掉，同時開著兩個以上的 Capture 時會說明原因並以 exit 3 結束，不動任何視窗；`capwatch.ps1` 輪詢 Capture 的 modal dialog，預設只記錄，加 `-Mode auto` 才會把對話框拉到前景、替你按下允許清單上的按鈕，存檔問句與當機復原（`ORCAP-1680`）一律留給你回答；`cap_cmdwin.ps1` / `cap_type.ps1` 是驅動 Command Window 的失敗紀錄，保留當反面教材，但執行起來一樣會搶前景、清掉輸入列原有的內容、送按鍵並執行 Tcl，中途切換視窗的話按鍵與 Enter 會落到別的程式 |

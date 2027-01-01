@@ -43,10 +43,13 @@
 `.gitignore` 已經排除上面這些。索引換檔名時，要以 `_index.json` 結尾，或是放在 repo 根目錄、檔名裡有
 `index` 而且副檔名是 `.json`，才會被排除。
 
+`guide/commands/` 的[指令參考](commands/README.md)不在上面那份清單裡。指令名稱屬於 Cadence 的介面，說明與範例是本專案自己寫的，沒有
+收錄 Cadence 的原文。
+
 有 `modules/vendor/` 的時候不要重建目錄再提交：`modules_build.py` 不管帶不帶 `--index`，都會把 vendor
 模組寫進有版本控制的 `modules/catalog.tsv` 與 `modules/index.md`，別人的 clone 裡就會多出打不開的連結。
 
-`indexer.py` 會讀 Cadence 的執行檔，`modules_build.py` 會讀 Cadence 的文件，只對你自己合法取得的安裝
+`indexer.py` 會讀 Cadence 的執行檔，`appnote_convert.py` 與 `modules_build.py` 會讀 Cadence 的文件，只對你自己合法取得的安裝
 執行。授權條款允不允許這樣使用，請自行確認。
 
 另外，`skills/orcad-schematic-gen/` 範例裡四個 footprint 的尺寸取自零件廠商的 datasheet，出處寫在範例的

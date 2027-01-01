@@ -21,6 +21,8 @@ server name 是 `capture`，所以工具叫 `mcp__capture__capture_*`。十一�
 | `capture_guide` | app note 的長篇章節。需要安裝第 5 步的 app note |
 | `capture_cookbook` | 有出處標記的 recipe 與坑 |
 
+Appendix A 的 220 個 user action 指令各自做什麼、參數怎麼給，見[指令參考](commands/README.md)，不必先做安裝第 5 步。
+
 沒有呼叫 `capture_launch`，Capture 也可能被**自動啟動**：任何需要 bridge 的工具，發現一個 Capture 行程都沒有時
 就會啟動一個。只有裝了 shim 的安裝會被啟動；只用手動載入的話，要自己先開 Capture。這個自動啟動只在預設埠成立（所以離線 suite 永遠起不了真的 Capture），
 `CAPBRIDGE_NO_LAUNCH=1` 可以整個關掉。`capture_status` 不會觸發它，只回報狀態。

@@ -110,16 +110,18 @@ APPNOTE = os.path.join(HERE, "docs", "OrCAD_Capture_TclTk_Script.md")
 
 # Same reasoning as capbridge.SOURCE_HINT: the command is derived from this
 # file's location, so it stays runnable wherever the repo was cloned.
-REBUILD_HINT = f"python {os.path.join(HERE, 'indexer.py')} --stats"
+REBUILD_HINT = f"python \"{os.path.join(HERE, 'indexer.py')}\" --stats"
+CONVERT_HINT = f"python \"{os.path.join(HERE, 'appnote_convert.py')}\""
 
 # Neither the app note nor api_index.json ships with this project: the user
 # places or builds them locally (README, install step 5).  These messages say
 # so and point there.
 APPNOTE_NOT_SET_UP = (
     "the app note is not set up: docs\\OrCAD_Capture_TclTk_Script.md is "
-    "absent. It is local material you convert from your own copy of Cadence's "
-    "Capture Tcl application documentation; see README, install step 5 "
-    "(local Cadence material). Restart this MCP server after placing it: "
+    "absent. It is local material, converted from the PDF in your own Capture "
+    f"install; see README, install step 5 (local Cadence material).\n"
+    f"Convert it:  {CONVERT_HINT}\n"
+    "Restart this MCP server afterwards: "
     "capture_guide keeps its first answer for as long as the server runs.")
 
 

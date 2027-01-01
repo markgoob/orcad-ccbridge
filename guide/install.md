@@ -115,7 +115,8 @@ capture_inspect(what="summary")
 ## 5. 本機的 Cadence 材料
 
 bridge 本身、`capture_status`、`capture_inspect`、`capture_netparts`、`capture_eval` 與
-`capture_cookbook` 不需要這一步。下面三樣由你從自己的 Cadence 安裝在本機產生或放置，`.gitignore`
+`capture_cookbook` 不需要這一步。只想知道某個指令怎麼用，可以先看
+[指令參考](commands/README.md)，也不需要這一步。下面三樣由你在本機從自己的 Cadence 安裝產生，`.gitignore`
 已經把它們排除在版本控制之外。這些檔案含有 Cadence 的內容，處理方式見[Cadence 內容與設計資料](security.md#cadence-內容與設計資料)。
 
 索引與 app note 只在 server 第一次用到時讀一次，連讀取失敗也會記住。所以建好或更新之後，都要重新
@@ -123,32 +124,43 @@ bridge 本身、`capture_status`、`capture_inspect`、`capture_netparts`、`cap
 
 | 路徑 | 怎麼來 | 缺少時 |
 |---|---|---|
-| `docs/OrCAD_Capture_TclTk_Script.md` | Cadence 的 Capture Tcl 應用說明，由你自己轉成 Markdown 放在這個路徑。repo 沒有附轉換工具，三個附錄的標題列要照表格下面的寫法 | `capture_doc`、`capture_guide` 無法使用；建出來的索引沒有參數名與回傳型別，也沒有 user action 名單，所以 `capture_command` 一律拒絕 |
-| `api_index.json` | 在 repo 根目錄執行 `python indexer.py --stats`，讀 Capture 安裝裡的模組與上面那份 Markdown | `capture_api` 無法回答；`capture_command` 一律拒絕（fail closed，不會退化成 deny-list）；`capture_doc` 靠它找條目，會回答沒有 app note 條目，即使手冊裡有 |
-| `modules/vendor/*.md` | `python modules_build.py`（不帶 `--index`）會把 `modules_build.py` 裡 `VENDOR` 表列出的 Cadence 安裝 doc 資料夾轉成模組；資料夾不存在就印 `SKIP` 跳過，路徑跟你的安裝不同時改那張表 | 少一層參考資料，其他工具照常運作 |
+| `docs/OrCAD_Capture_TclTk_Script.md` | 在 repo 根目錄執行 `python appnote_convert.py`，把 Capture 安裝裡的 Tcl 應用說明 PDF 轉成 Markdown | `capture_doc`、`capture_guide` 無法使用；建出來的索引沒有參數名與回傳型別，也沒有 user action 名單，所以 `capture_command` 一律拒絕 |
+| `api_index.json` | 轉好上面那份之後，在 repo 根目錄執行 `python indexer.py --stats`，讀 Capture 安裝裡的模組與那份 Markdown | `capture_api` 無法回答；`capture_command` 一律拒絕（fail closed，不會退化成 deny-list）；`capture_doc` 靠它找條目，手冊裡有的條目也會回報找不到 |
+| `modules/vendor/*.md` | 執行 `python modules_build.py`（不帶 `--index`），把 `modules_build.py` 裡 `VENDOR` 表列出的資料夾轉成模組，這些資料夾在 Cadence 安裝目錄的 `doc` 底下。資料夾不存在就印 `SKIP` 跳過，路徑跟你的安裝不同時改那張表 | 少一層參考資料，其他工具照常運作 |
 
-`indexer.py` 靠標題列找出三個附錄的範圍，行首要正好是 `## 18 Appendix A`、`## 19 Appendix B`、
-`## 20 Appendix C`，前面不能有空白。找不到時它會改用寫死的行號，不會警告：可能解析到錯的段落，文件
-比較短時還會直接以 `IndexError` 結束。建完先用 `capture_doc` 抽查幾個指令，確認內容對得上。
+`appnote_convert.py` 讀的是 `<Cadence 安裝>\tools\capture\tclscripts\OrCAD_Capture_TclTk_Extensions.pdf`，
+用 `pdftotext` 取出文字。Git for Windows 附有這個程式，不必另外裝。17.2、17.4 與 25.1 附的是同一份
+PDF。寫檔之前會先檢查頁碼有沒有缺漏、三個附錄的標題是否各出現一次、順序對不對，以及每個附錄讀不讀得到內容，
+有一項不符就什麼都不寫。
+
+* `--release <版號>`：裝了不只一套、附的 PDF 又不相同時，指定要哪一套。
+* `--pdf <檔案>`：直接指定 PDF，不能和 `--release` 一起用。
+* `--pdftotext <程式>`：找不到 `pdftotext` 時指定它的位置。
+* `--force`：蓋掉已經存在的 Markdown；不加就不會蓋。
+
+自己用別的方式轉檔時，注意 `indexer.py` 靠標題列找出三個附錄的範圍，行首要正好是 `## 18 Appendix A`、
+`## 19 Appendix B`、`## 20 Appendix C`，前面不能有空白。找不到時它會改用寫死的行號，而且不會警告，所以可能
+解析到錯的段落，文件比較短時還會直接以 `IndexError` 結束。建完重新啟動 MCP server，再用 `capture_doc` 抽查幾個
+指令，確認內容對得上。
 
 `indexer.py` 的選項：
 
 * `--stats`：寫完印出摘要。
 * `--release <版號>`：裝了不只一套時指定要哪一套（例如 `17.2`）；不指定會被擋下來。
 * `--bin-dir <tools\bin>`：跳過探測，照給的目錄讀。
-* `--live`：用執行中 Capture 的命令清單，取代從執行檔讀到的那一份，不是附加。所以列舉常數，以及
-  當時還沒載入的命令，之後都會查不到。bridge 要活著，連的固定是 9925，不讀 `CAPBRIDGE_PORT`。
+* `--live`：用執行中 Capture 的指令清單，取代從執行檔讀到的那一份，兩份不會合併。所以列舉常數，以及
+  當時還沒載入的指令，之後都無法從索引查到。bridge 要先在執行，`indexer.py` 固定連 9925 埠，不讀 `CAPBRIDGE_PORT`。
   執行中的 Capture 必須和 `--release` 是同一版；程式不檢查這一點，不同版就會得到標錯版本的索引。
-* `--allow-no-binary`：模組沒有全部讀到也照樣寫出只有 app note 的索引。這種索引的存在性答案不可信。
-* `--out <檔名>`：寫到別的檔名，預設是 repo 根目錄的 `api_index.json`，MCP server 也只讀那一個。它
-  只拒絕寫進正在讀的 `tools\bin` 與 `C:\Cadence` 底下，不解析 junction 或符號連結；Cadence 裝在別處
+* `--allow-no-binary`：模組沒有全部讀到時，仍然寫出只有 app note 的索引。不能用這種索引判斷某個指令在你那一版存不存在。
+* `--out <檔名>`：寫到別的檔名，預設是 repo 根目錄的 `api_index.json`，MCP server 也只讀這個檔。
+  `indexer.py` 只拒絕寫進正在讀的 `tools\bin` 與 `C:\Cadence` 底下，不解析 junction 或符號連結；Cadence 裝在別處
   時，`tools\bin` 以外的安裝目錄都不擋。
 
 `python modules_build.py` 不帶 `--index` 時，除了轉出 vendor，也會重新產生 `modules/` 底下的 tools、
 cookbook 與 views；已經存在而內容不同的檔一律略過（印 `SKIP`），除非加 `--force`。改過 module 之後不需要
-這樣跑，只要 `python modules_build.py --index`：
+這樣跑，執行 `python modules_build.py --index` 就好。不帶 `--index` 時要注意：
 
-* tools 與 cookbook 的內容就是從 `modules/` 現有的檔讀來的。資料夾遺失時這支建不回來，要用 git 還原。
+* tools 與 cookbook 的內容就是從 `modules/` 現有的檔讀來的。資料夾遺失時 `modules_build.py` 建不回來，要用 git 還原。
 * tools 與 cookbook 的檔都有手寫的 `order`，重新產生的沒有，所以不加 `--force` 時全部略過，內容不變。
 * `--force` 會丟掉手寫的 `order`、`tags` 與摘要，工具與 topic 的順序也會跟著變；tools 與 cookbook 的
   內文保留，views 手改過的文字會被蓋掉。

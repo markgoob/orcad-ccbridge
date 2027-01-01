@@ -14,8 +14,8 @@ this file, mock/ held nine suites and none of them imported indexer.py.
 
 WHAT WAS MEASURED, AND AGAINST WHAT.  Every number pinned below was produced
 by running the parser in-process against the app note
-(docs/OrCAD_Capture_TclTk_Script.md, 37,704 lines), with bin_dir pointed at a
-directory that does not exist:
+(docs/OrCAD_Capture_TclTk_Script.md), with bin_dir pointed at a directory that
+does not exist:
 
     current        userActions 220   dbClasses 372   dbMethods 8,361
                    overloadSets 391  staticKnown 532   parse 0.07 s
@@ -546,12 +546,22 @@ else:
           f"missing={bsrc.get('modulesMissing', MISSING)!r}")
     if APPNOTE_PRESENT:
         ap_src = d["sources"]["appnote"]
-        check("the document is 37,704 lines", ap_src["lines"] == 37704,
-              f"got {ap_src['lines']!r}")
+        # Line numbers depend on how the PDF was converted, so they are read
+        # from the document instead of being pinned.  Each heading has to be
+        # there exactly once: find_line falls back to a constant without it.
+        with open(APPNOTE, encoding="utf-8", errors="replace") as fh:
+            doc = fh.read().splitlines()
+        at = [[n for n, ln in enumerate(doc) if ln.startswith(h)]
+              for h in ("## 18 Appendix A", "## 19 Appendix B",
+                        "## 20 Appendix C")]
+        check("the document has each appendix heading once",
+              [len(hits) for hits in at] == [1, 1, 1], f"got {at!r}")
+        a0, b0, c0 = [hits[0] if hits else -1 for hits in at]
         check("the three appendix spans are contiguous and in order",
-              ap_src["spans"] == {"A": [4087, 5479], "B": [5480, 33697],
-                                  "C": [33698, 37704]},
-              f"got {ap_src['spans']!r}")
+              a0 < b0 < c0 < len(doc) and ap_src["lines"] == len(doc)
+              and ap_src["spans"] == {"A": [a0 + 1, b0], "B": [b0 + 1, c0],
+                                      "C": [c0 + 1, len(doc)]},
+              f"got {ap_src!r}")
         check("Appendix C really is parsed -- 21 classes, not thrown away as a "
               "boundary marker",
               sum(1 for v in d["dbClasses"].values() if v["appendix"] == "C") == 21,
